@@ -64,6 +64,16 @@
       display: inline-block;
     }
 
+    /* كانفاس الاحتفال العلوي */
+    #celebrationCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 400;
+    }
+
     /* الحاوية المتجاوبة للجوال والآيباد */
     .app-shell {
       width: 100%;
@@ -129,7 +139,6 @@
       flex-wrap: wrap;
     }
 
-    /* شارة الشخص المتقدم في الأعلى */
     .top-leader-pill {
       display: inline-flex;
       align-items: center;
@@ -539,6 +548,87 @@
       margin-top: 10px;
     }
 
+    /* الرسوم البيانية (منحنى السباق + تحليل مصادر الدخل) */
+    .chart-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-left: 5px;
+    }
+
+    .race-chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .donut-layout {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    @media (max-width: 400px) {
+      .donut-layout {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+    }
+
+    .donut-legend-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .donut-legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      padding: 5px 8px;
+      border-radius: 9px;
+      background: rgba(17, 17, 17, 0.025);
+    }
+
+    .donut-legend-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .donut-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
     /* ملخص البنوك والحسابات داخل بطاقة المتنافس في الساحة */
     .arena-banks-box {
       margin-top: 10px;
@@ -761,7 +851,7 @@
       color: var(--ink-primary);
     }
 
-    /* سجلات العمليات المنفصلة */
+    /* سجلات العمليات والتفاعلات السريعة */
     .section-head {
       display: flex;
       align-items: center;
@@ -884,12 +974,51 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-top: 7px;
+      margin-top: 8px;
+      flex-wrap: wrap;
     }
 
     .op-time {
       font-size: 0.73rem;
       color: var(--ink-muted);
+    }
+
+    /* أزرار التفاعل التشجيعي المصغرة */
+    .reaction-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .react-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(17, 17, 17, 0.1);
+      background: rgba(255, 255, 255, 0.85);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .react-chip:active {
+      transform: scale(0.92);
+    }
+
+    .react-chip.reacted {
+      background: var(--accent-dark);
+      color: #FFFFFF;
+      border-color: var(--accent-dark);
+    }
+
+    .react-chip.readonly {
+      cursor: default;
+      background: rgba(17, 17, 17, 0.04);
     }
 
     /* تبويب الخطط + التقييم + الاقتراحات المتبادلة */
@@ -1951,6 +2080,9 @@
 </head>
 <body>
 
+  <!-- كانفاس الاحتفال عند الصدارة والمحطات -->
+  <canvas id="celebrationCanvas"></canvas>
+
   <div id="toast" class="toast">تم الحفظ</div>
 
   <div class="app-shell">
@@ -1965,7 +2097,6 @@
       </div>
 
       <div class="topbar-right-cluster">
-        <!-- شارة اسم المتقدم في الأعلى -->
         <div class="top-leader-pill hidden" id="topLeaderBadge">
           <span class="crown-dot"></span>
           <span id="topLeaderText">المتقدم: —</span>
@@ -2056,10 +2187,24 @@
           <div class="goals-dual-grid" id="arenaGoalsDualGrid"></div>
         </div>
 
-        <!-- بطاقتا المتنافسين (تتضمنان ملخص البنوك والحسابات لكل طرف) -->
+        <!-- بطاقتا المتنافسين -->
         <div class="two-col-grid" id="competitorsGrid"></div>
 
-        <!-- السجلان المنفصلان -->
+        <!-- منحنى مسار السباق (الميزة 3: الرسم البياني المقارن) -->
+        <div class="glass-card paper-note-corner">
+          <div class="chart-header-row">
+            <div>
+              <h3 style="font-size: 0.96rem; font-weight: 700;">منحنى مسار السباق</h3>
+              <p style="font-size: 0.76rem; color: var(--ink-secondary);">مقارنة سرعة نمو الرصيدين نحو 100,000 ريال</p>
+            </div>
+            <div class="chart-legend" id="raceChartLegend"></div>
+          </div>
+          <div id="raceChartContainer">
+            <div class="empty-state">سيظهر منحنى السباق تلقائياً مع تسجيل أول عملية</div>
+          </div>
+        </div>
+
+        <!-- السجلان المنفصلان مع أزرار التفاعل السريع -->
         <div class="two-col-grid">
           <div class="col-stack">
             <div class="section-head">
@@ -2074,7 +2219,7 @@
           <div class="col-stack">
             <div class="section-head">
               <div class="section-title" id="friendFeedHeading">آخر عمليات الطرف الثاني</div>
-              <span class="badge-tag">سجل مباشر</span>
+              <span class="badge-tag">تفاعل مباشر</span>
             </div>
             <div class="glass-card" id="friendPublicFeedContainer">
               <div class="empty-state">لا توجد عمليات مسجلة</div>
@@ -2143,7 +2288,7 @@
         </div>
       </section>
 
-      <!-- التبويب 3: الخطط الفعلية + التقييم + الاقتراحات المتبادلة -->
+      <!-- التبويب 3: الخطط الفعلية + التقييم + الاقتراحات + تفاعلات التدوينات -->
       <section id="view-plans" class="hidden">
 
         <div id="crossRecsContainer" class="glass-card recommendations-banner hidden">
@@ -2221,7 +2366,7 @@
         </div>
       </section>
 
-      <!-- التبويب 4: مساحتي الخاصة (البنوك والحسابات المتعددة + مصاريف الشهر + النسب + الأدوات) -->
+      <!-- التبويب 4: مساحتي الخاصة -->
       <section id="view-vault" class="hidden">
 
         <div id="monthlyExpenseCompleteAlert" class="expense-alert-banner hidden">
@@ -2334,7 +2479,7 @@
 
               <div class="toggle-row">
                 <div>
-                  <div class="toggle-title">إظفاء إجمالي الرصيد وأرصدة الحسابات</div>
+                  <div class="toggle-title">إخفاء إجمالي الرصيد وأرصدة الحسابات</div>
                   <div class="toggle-desc">يظهر السكور والنسبة المئوية وأسماء الحسابات دون الأرقام</div>
                 </div>
                 <label class="switch">
@@ -2345,9 +2490,18 @@
             </div>
           </div>
 
-          <!-- العمود الثاني في مساحتي: الأدوات + سجل عملياتي الكامل -->
+          <!-- العمود الثاني في مساحتي: تحليل المصادر + الأدوات + سجل عملياتي -->
           <div class="col-stack">
+            <!-- تحليل مصادر الدخل (الميزة 3: المخطط الدائري) -->
             <div class="section-head" style="margin-top:0;">
+              <div class="section-title">تحليل مصادر الدخل</div>
+              <span class="badge-tag">نسبة كل مصدر</span>
+            </div>
+            <div class="glass-card paper-note-corner" id="incomeSourcesChartContainer">
+              <div class="empty-state">أضف أول إيداع لعرض تحليل مصادر دخلك</div>
+            </div>
+
+            <div class="section-head">
               <div class="section-title">أدوات المتابعة والحساب</div>
             </div>
 
@@ -2540,7 +2694,7 @@
       <div class="input-group" id="txTargetBankGroup">
         <label class="input-label">الحساب البنكي المرتبط (اختياري — يحدث رصيده تلقائياً)</label>
         <select id="txTargetAccountSelect" class="input-field">
-          <option value="">بدون ربط بحساب معين</option>
+          <option value="">بدون تحديد حساب بنكي</option>
         </select>
       </div>
 
@@ -2732,6 +2886,14 @@
     const PLUS_SOURCES = ["عمل حر", "مشروع / براند", "ادخار", "استثمار", "راتب / مكافأة", "أخرى"];
     const MINUS_SOURCES = ["التزام ضروري", "رأس مال / بضاعة", "طوارئ", "مصاريف شخصية", "تصحيح رقم", "أخرى"];
 
+    const REACTION_TYPES = [
+      { key: "fire", emoji: "🔥" },
+      { key: "clap", emoji: "👏" },
+      { key: "muscle", emoji: "💪" }
+    ];
+
+    const DONUT_PALETTE = ["#18181B", "#15803D", "#52525B", "#0D9488", "#A1A1AA", "#D4D4D8"];
+
     const DEFAULT_ALLOCATIONS = [
       { id: "challenge", label: "تحدي الـ 100 ألف", pct: 50, isChallenge: true },
       { id: "growth", label: "تطوير ومشاريع", pct: 20, isChallenge: false },
@@ -2772,6 +2934,7 @@
       },
       planMobileView: "mine",
       feedOps: {},
+      journalReactions: {},
       charter: {
         rules: "",
         weeklyTarget: 0
@@ -2795,11 +2958,17 @@
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2700);
+      setTimeout(() => el.classList.remove("show"), 2900);
     }
 
     function formatNumber(n) {
       return Math.round(Number(n) || 0).toLocaleString("en-US");
+    }
+
+    function formatShortK(n) {
+      const num = Number(n) || 0;
+      if (num >= 1000) return `${(num / 1000).toFixed(num % 1000 === 0 ? 0 : 1)}K`;
+      return `${Math.round(num)}`;
     }
 
     function formatTimeAgo(ts) {
@@ -2824,6 +2993,66 @@
       return String(str || "").replace(/[&<>"']/g, m => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[m]));
+    }
+
+    // =========================================================================
+    // محرك الاحتفال الهادئ عند تجاوز الصدارة أو بلوغ المحطات (الميزة 5)
+    // =========================================================================
+    function triggerCelebration(bannerMsg) {
+      if (bannerMsg) showToast(bannerMsg);
+      const canvas = document.getElementById("celebrationCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.scale(dpr, dpr);
+
+      const palette = ["#18181B", "#15803D", "#4ADE80", "#D4D4D8", "#F59E0B"];
+      const particles = Array.from({ length: 75 }, () => ({
+        x: window.innerWidth * (0.2 + Math.random() * 0.6),
+        y: window.innerHeight * 0.35,
+        vx: (Math.random() - 0.5) * 11,
+        vy: -Math.random() * 10 - 3,
+        size: 5 + Math.random() * 6,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.25,
+        alpha: 1
+      }));
+
+      let frame = 0;
+      function animate() {
+        frame++;
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        let activeCount = 0;
+
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.32;
+          p.vx *= 0.985;
+          p.rot += p.vrot;
+          if (frame > 85) p.alpha -= 0.025;
+          if (p.alpha <= 0) continue;
+          activeCount++;
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.6);
+          ctx.restore();
+        }
+
+        if (activeCount > 0 && frame < 150) {
+          requestAnimationFrame(animate);
+        } else {
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        }
+      }
+      requestAnimationFrame(animate);
     }
 
     function compressImageFile(file, maxDim = 800, quality = 0.68) {
@@ -3078,6 +3307,7 @@
           state.feedOps = obj;
         } else {
           state.feedOps = val.ops || {};
+          state.journalReactions = val.journalReactions || {};
           state.charter = {
             rules: val.charter?.rules || "",
             weeklyTarget: Number(val.charter?.weeklyTarget) || 0
@@ -3193,13 +3423,69 @@
       renderSettings();
     }
 
-    function renderOperationCardHtml(item, allowDelete = false) {
+    // بناء شريط التفاعلات السريعة (🔥 👏 💪)
+    function renderReactionsBarHtml(reactionsMap, interactive, onclickFnName, targetId) {
+      const myUid = state.user?.uid || "";
+      const map = reactionsMap || {};
+
+      return `
+        <div class="reaction-bar">
+          ${REACTION_TYPES.map(rt => {
+            let count = 0;
+            let iReacted = false;
+            Object.entries(map).forEach(([u, rObj]) => {
+              if (rObj && rObj[rt.key]) {
+                count++;
+                if (u === myUid) iReacted = true;
+              }
+            });
+            if (!interactive && count === 0) return "";
+            return `
+              <button type="button"
+                class="react-chip ${iReacted ? "reacted" : ""} ${!interactive ? "readonly" : ""}"
+                ${interactive ? `onclick="${onclickFnName}('${targetId}', '${rt.key}')"` : ""}>
+                <span>${rt.emoji}</span>
+                ${count > 0 ? `<span class="num">${count}</span>` : ""}
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    window.toggleOpReaction = async function(opId, key) {
+      if (!state.user || !state.feedOps[opId]) return;
+      const uid = state.user.uid;
+      const current = !!(state.feedOps[opId].reactions?.[uid]?.[key]);
+      await update(ref(db, `challenge100k/feed/ops/${opId}/reactions/${uid}`), {
+        [key]: current ? null : true
+      });
+    };
+
+    window.toggleJournalReaction = async function(postId, key) {
+      if (!state.user || !postId) return;
+      const uid = state.user.uid;
+      const current = !!(state.journalReactions?.[postId]?.[uid]?.[key]);
+      await update(ref(db, `challenge100k/feed/journalReactions/${postId}/${uid}`), {
+        [key]: current ? null : true
+      });
+    };
+
+    function renderOperationCardHtml(item, options = {}) {
+      const { allowDelete = false, allowReact = false, showReactionsReadonly = false } = options;
       const isPlus = item.type !== "minus";
       const sourceLabel = isPlus ? "المصدر:" : "وجهة السحب:";
       const reasonText = item.reason || item.note || "";
       const amountDisplay = item.hiddenAmount
         ? "تم التحديث"
         : `${isPlus ? "+" : "-"}${formatNumber(item.amount)} ر.س`;
+
+      let reactionHtml = "";
+      if (allowReact) {
+        reactionHtml = renderReactionsBarHtml(item.reactions, true, "toggleOpReaction", item.id);
+      } else if (showReactionsReadonly) {
+        reactionHtml = renderReactionsBarHtml(item.reactions, false, "", "");
+      }
 
       return `
         <div class="op-card">
@@ -3238,13 +3524,117 @@
 
           <div class="op-footer">
             <span class="op-time">${formatTimeAgo(item.ts)}</span>
+            ${reactionHtml}
           </div>
         </div>
       `;
     }
 
     // =========================================================================
-    // 1. ساحة المنافسة + تحديث شارة اسم المتقدم في الأعلى
+    // منحنى مسار السباق (الميزة 3: SVG Line Chart)
+    // =========================================================================
+    function buildTrajectorySeries(opsList, currentTotal) {
+      const sorted = [...opsList].sort((a, b) => (a.ts || 0) - (b.ts || 0));
+      if (!sorted.length && currentTotal <= 0) return [];
+
+      const points = [];
+      let running = 0;
+      const startTs = sorted.length ? (sorted[0].ts - 3600000) : (Date.now() - 86400000);
+      points.push({ ts: startTs, val: 0 });
+
+      for (const op of sorted) {
+        running += op.type === "minus" ? -(Number(op.amount) || 0) : (Number(op.amount) || 0);
+        if (running < 0) running = 0;
+        points.push({ ts: op.ts || Date.now(), val: Math.min(GOAL_AMOUNT, running) });
+      }
+
+      const lastVal = points[points.length - 1].val;
+      if (Math.abs(lastVal - currentTotal) > 1 || points.length === 1) {
+        points.push({ ts: Date.now(), val: Math.min(GOAL_AMOUNT, currentTotal) });
+      } else {
+        points.push({ ts: Date.now(), val: lastVal });
+      }
+      return points;
+    }
+
+    function renderRaceTrajectoryChart(myName, friendName, myExact, friendTotal, myOps, friendOps, friendHideExact) {
+      const legendEl = document.getElementById("raceChartLegend");
+      const container = document.getElementById("raceChartContainer");
+
+      legendEl.innerHTML = `
+        <span><span class="legend-dot" style="background:#18181B;"></span>${escapeHtml(myName)}</span>
+        <span><span class="legend-dot" style="background:#15803D;"></span>${escapeHtml(friendName)}</span>
+      `;
+
+      const mySeries = buildTrajectorySeries(myOps, myExact);
+      const frSeries = buildTrajectorySeries(friendOps, friendTotal);
+
+      if (!mySeries.length && !frSeries.length) {
+        container.innerHTML = `<div class="empty-state">سيظهر منحنى السباق تلقائياً مع تسجيل أول عملية</div>`;
+        return;
+      }
+
+      const allTs = [...mySeries, ...frSeries].map(p => p.ts);
+      const minTs = Math.min(...allTs);
+      const maxTs = Math.max(...allTs, minTs + 60000);
+      const maxVal = Math.max(25000, myExact, friendTotal);
+      const yCeiling = Math.min(GOAL_AMOUNT, Math.ceil(maxVal / 25000) * 25000);
+
+      const W = 600;
+      const H = 205;
+      const padL = 44;
+      const padR = 16;
+      const padT = 16;
+      const padB = 28;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const mapX = (ts) => padL + ((ts - minTs) / (maxTs - minTs)) * plotW;
+      const mapY = (val) => padT + plotH - (Math.min(yCeiling, val) / yCeiling) * plotH;
+
+      const gridSteps = [0, 0.25, 0.5, 0.75, 1];
+      const gridHtml = gridSteps.map(step => {
+        const val = yCeiling * step;
+        const y = mapY(val);
+        return `
+          <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(17,17,17,0.08)" stroke-dasharray="4 4" stroke-width="1" />
+          <text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#8E8E93" font-family="IBM Plex Sans Arabic, sans-serif">${formatShortK(val)}</text>
+        `;
+      }).join("");
+
+      const buildLineSvg = (series, color, isDashed = false) => {
+        if (!series.length) return "";
+        const coords = series.map(p => `${mapX(p.ts).toFixed(1)},${mapY(p.val).toFixed(1)}`);
+        const areaCoords = `${mapX(series[0].ts).toFixed(1)},${padT + plotH} ${coords.join(" ")} ${mapX(series[series.length - 1].ts).toFixed(1)},${padT + plotH}`;
+        const lastPt = series[series.length - 1];
+        return `
+          ${!isDashed ? `<polygon points="${areaCoords}" fill="rgba(24,24,27,0.05)" />` : ""}
+          <polyline fill="none" stroke="${color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" ${isDashed ? 'stroke-dasharray="6 4"' : ""} points="${coords.join(" ")}" />
+          ${series.map(p => `<circle cx="${mapX(p.ts).toFixed(1)}" cy="${mapY(p.val).toFixed(1)}" r="3.4" fill="#FFFFFF" stroke="${color}" stroke-width="2" />`).join("")}
+          <circle cx="${mapX(lastPt.ts).toFixed(1)}" cy="${mapY(lastPt.val).toFixed(1)}" r="5" fill="${color}" />
+        `;
+      };
+
+      const startLabel = new Date(minTs).toLocaleDateString("ar-SA", { month: "short", day: "numeric" });
+      const endLabel = "الآن";
+
+      container.innerHTML = `
+        <svg class="race-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="منحنى مسار السباق">
+          ${gridHtml}
+          ${buildLineSvg(frSeries, "#15803D", true)}
+          ${buildLineSvg(mySeries, "#18181B", false)}
+          <text x="${padL}" y="${H - 6}" text-anchor="start" font-size="10" fill="#8E8E93" font-family="IBM Plex Sans Arabic, sans-serif">${startLabel}</text>
+          <text x="${W - padR}" y="${H - 6}" text-anchor="end" font-size="10" fill="#8E8E93" font-family="IBM Plex Sans Arabic, sans-serif">${endLabel}</text>
+        </svg>
+        <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--ink-secondary); margin-top:6px; padding-top:6px; border-top:1px dashed rgba(17,17,17,0.08);">
+          <span>${escapeHtml(myName)}: <strong class="num">${formatNumber(myExact)} ر.س</strong></span>
+          <span>${escapeHtml(friendName)}: <strong class="num">${friendHideExact ? "••••" : formatNumber(friendTotal) + " ر.س"}</strong></span>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 1. ساحة المنافسة + شارة المتقدم في الأعلى
     // =========================================================================
     function renderArena() {
       if (!state.user) return;
@@ -3364,7 +3754,6 @@
           ? `<div class="ref-badges-row">${c.badges.map(b => `<span class="badge-tag ${b.tone}">${b.text}</span>`).join("")}</div>`
           : "";
 
-        // بناء ملخص البنوك والحسابات لكل طرف
         let banksBlockHtml = "";
         if (c.banks && c.banks.length > 0) {
           const totalAccCount = c.banks.reduce((sum, b) => sum + (b.accounts?.length || 0), 0);
@@ -3457,6 +3846,17 @@
         headline.textContent = `${friendShownName} في الصدارة بفارق ${(friendPct - myPct).toFixed(1)}%`;
       }
 
+      // رسم منحنى مسار السباق
+      renderRaceTrajectoryChart(
+        myPub.name || "حسابي",
+        friendShownName,
+        myExact,
+        friendTotal,
+        mySharedOps.length ? mySharedOps : (state.myVault.transactions || []),
+        friendSharedOps,
+        !!friend?.hideExact
+      );
+
       document.getElementById("myFeedHeading").textContent = `آخر عمليات ${myPub.name || "حسابي"}`;
       document.getElementById("friendFeedHeading").textContent = `آخر عمليات ${friendShownName}`;
 
@@ -3464,14 +3864,18 @@
       if (!mySharedOps.length) {
         myFeedEl.innerHTML = `<div class="empty-state">لا توجد عمليات مسجلة</div>`;
       } else {
-        myFeedEl.innerHTML = mySharedOps.slice(0, 15).map(op => renderOperationCardHtml(op, false)).join("");
+        myFeedEl.innerHTML = mySharedOps.slice(0, 15).map(op =>
+          renderOperationCardHtml(op, { allowDelete: false, allowReact: false, showReactionsReadonly: true })
+        ).join("");
       }
 
       const friendFeedEl = document.getElementById("friendPublicFeedContainer");
       if (!friendSharedOps.length) {
         friendFeedEl.innerHTML = `<div class="empty-state">لا توجد عمليات مسجلة</div>`;
       } else {
-        friendFeedEl.innerHTML = friendSharedOps.slice(0, 15).map(op => renderOperationCardHtml(op, false)).join("");
+        friendFeedEl.innerHTML = friendSharedOps.slice(0, 15).map(op =>
+          renderOperationCardHtml(op, { allowDelete: false, allowReact: true, showReactionsReadonly: false })
+        ).join("");
       }
     }
 
@@ -3611,7 +4015,7 @@
     };
 
     // =========================================================================
-    // 3. تبويب الخطط الفعلية + التقييم + الاقتراحات المتبادلة
+    // 3. تبويب الخطط الفعلية + التقييم + الاقتراحات + تفاعلات التدوينات
     // =========================================================================
     window.switchPlanView = function(view) {
       state.planMobileView = view;
@@ -3761,16 +4165,21 @@
       if (!pd.journal.length) {
         jrEl.innerHTML = `<div class="empty-state" style="padding:10px;">لا توجد تدوينات حالياً</div>`;
       } else {
-        jrEl.innerHTML = pd.journal.map((post, idx) => `
-          <div class="journal-post-card">
-            <div class="journal-post-head">
-              <div class="journal-post-title">${escapeHtml(post.title)}</div>
-              <button type="button" class="del-btn" onclick="removeJournalPost(${idx})">✕</button>
+        jrEl.innerHTML = pd.journal.map((post, idx) => {
+          const postId = post.id || "";
+          const rxHtml = postId ? renderReactionsBarHtml(state.journalReactions?.[postId], false, "", "") : "";
+          return `
+            <div class="journal-post-card">
+              <div class="journal-post-head">
+                <div class="journal-post-title">${escapeHtml(post.title)}</div>
+                <button type="button" class="del-btn" onclick="removeJournalPost(${idx})">✕</button>
+              </div>
+              <div class="journal-post-date">${formatFullDate(post.ts)} • ${formatTimeAgo(post.ts)}</div>
+              <div class="journal-post-body">${escapeHtml(post.body)}</div>
+              ${rxHtml ? `<div style="margin-top:8px;">${rxHtml}</div>` : ""}
             </div>
-            <div class="journal-post-date">${formatFullDate(post.ts)} • ${formatTimeAgo(post.ts)}</div>
-            <div class="journal-post-body">${escapeHtml(post.body)}</div>
-          </div>
-        `).join("");
+          `;
+        }).join("");
       }
 
       document.getElementById("friendPlanTitle").textContent = `خطة ${friendName}`;
@@ -3853,15 +4262,22 @@
 
         if (frData.journal.length) {
           html += `<div class="sub-block-title"><span>التدوينات</span></div>`;
-          html += frData.journal.map(post => `
-            <div class="journal-post-card">
-              <div class="journal-post-head">
-                <div class="journal-post-title">${escapeHtml(post.title)}</div>
+          html += frData.journal.map(post => {
+            const postId = post.id || "";
+            const rxBar = postId
+              ? renderReactionsBarHtml(state.journalReactions?.[postId], true, "toggleJournalReaction", postId)
+              : "";
+            return `
+              <div class="journal-post-card">
+                <div class="journal-post-head">
+                  <div class="journal-post-title">${escapeHtml(post.title)}</div>
+                </div>
+                <div class="journal-post-date">${formatFullDate(post.ts)} • ${formatTimeAgo(post.ts)}</div>
+                <div class="journal-post-body">${escapeHtml(post.body)}</div>
+                ${rxBar ? `<div style="margin-top:8px;">${rxBar}</div>` : ""}
               </div>
-              <div class="journal-post-date">${formatFullDate(post.ts)} • ${formatTimeAgo(post.ts)}</div>
-              <div class="journal-post-body">${escapeHtml(post.body)}</div>
-            </div>
-          `).join("");
+            `;
+          }).join("");
         }
 
         frViewer.innerHTML = html;
@@ -4036,7 +4452,7 @@
         return;
       }
       state.myPlanData.journal.unshift({
-        id: "jr_" + Date.now(),
+        id: "jr_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
         title,
         body,
         ts: Date.now()
@@ -4053,7 +4469,7 @@
     };
 
     // =========================================================================
-    // 4. نظام البنوك والحسابات المتعددة (في صفحتك وصفحة صديقتك)
+    // 4. نظام البنوك والحسابات المتعددة
     // =========================================================================
     async function persistMyBanks(nextBanks) {
       if (!state.user) return;
@@ -4233,8 +4649,82 @@
     };
 
     // =========================================================================
-    // 5. مصاريف الشهر + التنبيه + النسب + الأدوات
+    // 5. تحليل مصادر الدخل (الميزة 3: SVG Donut Chart) + مصاريف الشهر + الأدوات
     // =========================================================================
+    function renderIncomeSourcesChart() {
+      const container = document.getElementById("incomeSourcesChartContainer");
+      const plusTxs = (state.myVault.transactions || []).filter(t => t.type === "plus");
+
+      if (!plusTxs.length) {
+        container.innerHTML = `<div class="empty-state">أضف أول إيداع لعرض تحليل مصادر دخلك</div>`;
+        return;
+      }
+
+      const totalsByCat = {};
+      let grandTotal = 0;
+      for (const tx of plusTxs) {
+        const cat = tx.category || "أخرى";
+        const amt = Number(tx.amount) || 0;
+        totalsByCat[cat] = (totalsByCat[cat] || 0) + amt;
+        grandTotal += amt;
+      }
+
+      const entries = Object.entries(totalsByCat)
+        .map(([label, amount], i) => ({
+          label,
+          amount,
+          pct: grandTotal > 0 ? (amount / grandTotal) * 100 : 0,
+          color: DONUT_PALETTE[i % DONUT_PALETTE.length]
+        }))
+        .sort((a, b) => b.amount - a.amount);
+
+      const radius = 48;
+      const circumference = 2 * Math.PI * radius;
+      let cumulativeOffset = 0;
+
+      const slicesSvg = entries.map(item => {
+        const strokeLen = (item.pct / 100) * circumference;
+        const dashArray = `${strokeLen.toFixed(2)} ${circumference.toFixed(2)}`;
+        const dashOffset = (-cumulativeOffset).toFixed(2);
+        cumulativeOffset += strokeLen;
+        return `
+          <circle cx="65" cy="65" r="${radius}"
+            fill="transparent"
+            stroke="${item.color}"
+            stroke-width="18"
+            stroke-dasharray="${dashArray}"
+            stroke-dashoffset="${dashOffset}"
+            transform="rotate(-90 65 65)" />
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="donut-layout">
+          <svg width="130" height="130" viewBox="0 0 130 130" role="img" aria-label="تحليل مصادر الدخل">
+            <circle cx="65" cy="65" r="${radius}" fill="transparent" stroke="rgba(17,17,17,0.06)" stroke-width="18" />
+            ${slicesSvg}
+            <text x="65" y="61" text-anchor="middle" font-size="10" fill="#8E8E93" font-family="IBM Plex Sans Arabic, sans-serif">الإيداعات</text>
+            <text x="65" y="77" text-anchor="middle" font-size="13" font-weight="700" fill="#111111" font-family="IBM Plex Sans Arabic, sans-serif">${formatShortK(grandTotal)}</text>
+          </svg>
+
+          <div class="donut-legend-list">
+            ${entries.map(item => `
+              <div class="donut-legend-item">
+                <div class="donut-legend-left">
+                  <span class="donut-swatch" style="background:${item.color};"></span>
+                  <span>${escapeHtml(item.label)}</span>
+                </div>
+                <div style="text-align:left;">
+                  <strong class="num">${item.pct.toFixed(0)}%</strong>
+                  <span style="font-size:0.73rem; color:var(--ink-muted);" class="num">(${formatNumber(item.amount)})</span>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
     function renderMonthlyExpensesCard() {
       const exp = state.myVault.monthlyExpenses || { monthKey: getCurrentMonthKey(), target: 0, covered: 0 };
       const targetInput = document.getElementById("monthlyExpTargetInput");
@@ -4530,6 +5020,7 @@
       renderMyBanksSection();
       renderMonthlyExpensesCard();
       renderAllocationEditor();
+      renderIncomeSourcesChart();
       renderVaultTools();
 
       const txListEl = document.getElementById("myTransactionsList");
@@ -4537,7 +5028,9 @@
       if (!txs.length) {
         txListEl.innerHTML = `<div class="empty-state">لا توجد عمليات مسجلة</div>`;
       } else {
-        txListEl.innerHTML = txs.map(tx => renderOperationCardHtml(tx, true)).join("");
+        txListEl.innerHTML = txs.map(tx =>
+          renderOperationCardHtml(tx, { allowDelete: true, allowReact: false, showReactionsReadonly: false })
+        ).join("");
       }
     }
 
@@ -4563,7 +5056,7 @@
       renderAll();
     };
 
-    // نافذة إضافة / سحب مبلغ مع ربط اختياري بالحساب البنكي
+    // نافذة إضافة / سحب مبلغ + كشف تجاوز الصدارة والمحطات للاحتفال
     window.openTxModal = function(type) {
       state.txType = type;
       state.depositMode = "split";
@@ -4576,7 +5069,6 @@
         ? "مثال: دفعة مشروع تصميم متجر..."
         : "مثال: سحب لسداد التزام طارئ...";
 
-      // تعبئة قائمة الحسابات البنكية المتاحة للاختيار
       const accSelect = document.getElementById("txTargetAccountSelect");
       const banks = state.myVault.banks || [];
       let optionsHtml = `<option value="">بدون تحديد حساب بنكي</option>`;
@@ -4697,7 +5189,6 @@
         }
       }
 
-      // التحقق من وجود حساب بنكي مختار لتحديث رصيده
       const selectedAccRef = document.getElementById("txTargetAccountSelect").value;
       const nextBanks = JSON.parse(JSON.stringify(state.myVault.banks || []));
       let bankAccountLabel = "";
@@ -4724,6 +5215,10 @@
         const now = Date.now();
         const opId = "op_" + now + "_" + Math.random().toString(36).slice(2, 6);
         const myPub = state.publicProfiles[uid] || {};
+        const friend = getFriendEntry();
+
+        const prevTotal = state.myVault.exactTotal || 0;
+        const friendTotal = friend ? (friend.total || 0) : 0;
 
         const record = {
           id: opId,
@@ -4782,12 +5277,24 @@
         document.getElementById("txModal").classList.remove("open");
         clearSelectedImage();
 
-        if (justCompletedExpenses) {
-          showToast("اكتملت مصاريف الشهر! عدّل النسب لرفع حصة التحدي");
+        // التحقق من الاحتفال (تجاوز الصدارة أو بلوغ محطة جديدة)
+        if (state.txType === "plus") {
+          const crossedMilestone = [...MILESTONES].reverse().find(m => prevTotal < m && newTotal >= m);
+          const overtookLead = friend && prevTotal <= friendTotal && newTotal > friendTotal;
+
+          if (newTotal >= GOAL_AMOUNT && prevTotal < GOAL_AMOUNT) {
+            triggerCelebration("🏆 مبروك! اكتمل هدف الـ 100,000 ريال!");
+          } else if (crossedMilestone) {
+            triggerCelebration(`🎉 إنجاز جديد: الوصول إلى ${formatNumber(crossedMilestone)} ر.س!`);
+          } else if (overtookLead) {
+            triggerCelebration("🔥 تم تجاوز الصدارة الآن!");
+          } else if (justCompletedExpenses) {
+            showToast("اكتملت مصاريف الشهر! عدّل النسب لرفع حصة التحدي");
+          } else {
+            showToast(`تمت إضافة ${formatNumber(finalDepositAmount)} ر.س للتحدي`);
+          }
         } else {
-          showToast(state.txType === "plus"
-            ? `تمت إضافة ${formatNumber(finalDepositAmount)} ر.س للتحدي`
-            : "تم تسجيل السحب ونشر التفاصيل");
+          showToast("تم تسجيل السحب ونشر التفاصيل");
         }
       } catch (err) {
         console.error(err);
