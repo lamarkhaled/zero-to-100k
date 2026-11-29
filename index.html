@@ -73,9 +73,9 @@
       transition: max-width 0.25s ease;
     }
 
-    @media (min-width: 740px) {
+    @media (min-width: 760px) {
       .app-shell {
-        max-width: 980px;
+        max-width: 1020px;
         padding: calc(28px + env(safe-area-inset-top)) 28px 40px;
       }
     }
@@ -187,7 +187,7 @@
       margin-bottom: 0;
     }
 
-    @media (min-width: 740px) {
+    @media (min-width: 760px) {
       .two-col-grid {
         grid-template-columns: 1fr 1fr;
         gap: 16px;
@@ -255,7 +255,7 @@
       gap: 10px;
     }
 
-    @media (min-width: 740px) {
+    @media (min-width: 760px) {
       .goals-dual-grid {
         grid-template-columns: 1fr 1fr;
       }
@@ -604,11 +604,176 @@
       color: var(--ink-muted);
     }
 
-    /* التايم لاين البصري في صفحة الخطط */
+    /* تبويب الخطط: تقسيمة الخطة / براند + To-Do + تايم لاين + تدوينات */
+    .mobile-plan-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: rgba(17, 17, 17, 0.06);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 760px) {
+      .mobile-plan-switcher {
+        display: none;
+      }
+      .plan-col-hidden-mobile {
+        display: block !important;
+      }
+    }
+
+    @media (max-width: 759px) {
+      .plan-col-hidden-mobile {
+        display: none !important;
+      }
+    }
+
+    .sub-block-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin: 16px 0 8px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(17, 17, 17, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sub-block-title.first {
+      margin-top: 4px;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    /* بطاقة مسار / براند في الخطة */
+    .track-card {
+      background: #FCFBF9;
+      border: 1px solid rgba(17, 17, 17, 0.1);
+      border-right: 3px solid var(--accent-dark);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
+    }
+
+    .track-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .track-card-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .track-card-desc {
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    /* قائمة المهام (To-Do List) */
+    .todo-add-bar {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .todo-input {
+      min-height: 40px;
+      padding: 0 11px;
+      border-radius: 11px;
+      border: 1px solid rgba(17, 17, 17, 0.14);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.84rem;
+      outline: none;
+      width: 100%;
+    }
+
+    .todo-tag-select {
+      min-height: 40px;
+      padding: 0 8px;
+      border-radius: 11px;
+      border: 1px solid rgba(17, 17, 17, 0.14);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      max-width: 105px;
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(17, 17, 17, 0.07);
+      margin-bottom: 6px;
+      transition: opacity 0.2s ease;
+    }
+
+    .todo-item.done {
+      opacity: 0.65;
+      background: rgba(21, 128, 61, 0.04);
+      border-color: rgba(21, 128, 61, 0.18);
+    }
+
+    .todo-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .todo-checkbox {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid rgba(17, 17, 17, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      background: #FFFFFF;
+      color: transparent;
+    }
+
+    .todo-item.done .todo-checkbox {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #FFFFFF;
+    }
+
+    .todo-text {
+      font-size: 0.84rem;
+      color: var(--ink-primary);
+      word-break: break-word;
+    }
+
+    .todo-item.done .todo-text {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    /* التايم لاين البصري */
     .timeline-wrapper {
       position: relative;
       padding-right: 24px;
-      margin: 10px 0 14px;
+      margin: 8px 0 6px;
     }
 
     .timeline-wrapper::before {
@@ -627,8 +792,8 @@
       background: #FCFBF9;
       border: 1px solid rgba(17, 17, 17, 0.1);
       border-radius: 14px;
-      padding: 11px 13px;
-      margin-bottom: 10px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
     }
 
     .tl-node:last-child {
@@ -639,7 +804,7 @@
       content: "";
       position: absolute;
       right: -22px;
-      top: 15px;
+      top: 14px;
       width: 12px;
       height: 12px;
       border-radius: 50%;
@@ -667,7 +832,7 @@
     }
 
     .tl-node-title {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--ink-primary);
     }
@@ -681,32 +846,48 @@
     }
 
     .tl-node-desc {
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--ink-secondary);
       line-height: 1.5;
     }
 
-    .source-chip-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 9px 12px;
-      border-radius: 12px;
-      background: rgba(17, 17, 17, 0.035);
-      border: 1px solid rgba(17, 17, 17, 0.07);
-      margin-bottom: 7px;
-      font-size: 0.82rem;
+    /* التدوينات (يوميات الرحلة) */
+    .journal-post-card {
+      background: #FCFBF9;
+      background-image: linear-gradient(to bottom, transparent 27px, rgba(17, 17, 17, 0.04) 28px);
+      background-size: 100% 28px;
+      border: 1px solid rgba(17, 17, 17, 0.11);
+      border-radius: 16px;
+      padding: 13px 15px;
+      margin-bottom: 9px;
     }
 
-    .sub-block-title {
-      font-size: 0.83rem;
-      font-weight: 700;
-      color: var(--ink-secondary);
-      margin: 14px 0 8px;
+    .journal-post-head {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .journal-post-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .journal-post-date {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .journal-post-body {
+      font-size: 0.84rem;
+      color: var(--ink-primary);
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
     }
 
     /* حاسبة تقسيم النسب الفورية */
@@ -877,7 +1058,7 @@
     /* ورق مسطر */
     .paper-textarea {
       width: 100%;
-      min-height: 130px;
+      min-height: 120px;
       padding: 12px 14px;
       border-radius: var(--radius-md);
       border: 1px solid rgba(17, 17, 17, 0.14);
@@ -897,7 +1078,7 @@
     }
 
     .friend-plan-sheet {
-      min-height: 110px;
+      min-height: 90px;
       padding: 12px 14px;
       border-radius: var(--radius-md);
       border: 1px dashed rgba(17, 17, 17, 0.18);
@@ -1185,10 +1366,11 @@
       background: none;
       border: none;
       color: var(--ink-muted);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       cursor: pointer;
-      padding: 4px 7px;
+      padding: 4px 6px;
       border-radius: 6px;
+      flex-shrink: 0;
     }
 
     .del-btn:hover {
@@ -1269,7 +1451,7 @@
       animation: slideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @media (min-width: 740px) {
+    @media (min-width: 760px) {
       .modal-backdrop {
         align-items: center;
         padding: 20px;
@@ -1412,9 +1594,9 @@
 
     .empty-state {
       text-align: center;
-      padding: 20px 10px;
+      padding: 16px 10px;
       color: var(--ink-muted);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
     }
   </style>
 </head>
@@ -1514,14 +1696,10 @@
             <span class="goals-showcase-title">هدفنا من التحدي (ليش بنجمع الـ 100 ألف؟)</span>
             <button type="button" class="link-btn" onclick="openWhyGoalModal()">✎ تعديل هدفي</button>
           </div>
-          <div class="goals-dual-grid" id="arenaGoalsDualGrid">
-            <!-- يتم بناؤها ديناميكياً -->
-          </div>
+          <div class="goals-dual-grid" id="arenaGoalsDualGrid"></div>
         </div>
 
-        <div class="two-col-grid" id="competitorsGrid">
-          <!-- بطاقتا الطرفين -->
-        </div>
+        <div class="two-col-grid" id="competitorsGrid"></div>
 
         <!-- السجلان المنفصلان: آخر عملياتي لوحدها + آخر عمليات الطرف الثاني لوحدها -->
         <div class="two-col-grid">
@@ -1595,7 +1773,6 @@
             <button type="button" class="btn btn-primary" onclick="saveRulesCharter()">حفظ القواعد</button>
           </div>
 
-          <!-- أدوات التنافس (تحدي الأسبوع + حاسبة الفارق) -->
           <div class="col-stack">
             <div class="glass-card paper-note-corner">
               <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
@@ -1687,47 +1864,72 @@
         </div>
       </section>
 
-      <!-- التبويب 3: الخطط التفصيلية والتايم لاين -->
+      <!-- التبويب 3: الخطط الفعلية (تقسيمة المسارات والبراند + To-Do + التايم لاين + التدوينات) -->
       <section id="view-plans" class="hidden">
+
+        <!-- مبدّل سريع للجوال بين خطتي وخطة الطرف الثاني (على الآيباد يظهران جنباً إلى جنب) -->
+        <div class="mobile-plan-switcher">
+          <button type="button" class="seg-btn active" id="planTabMineBtn" onclick="switchPlanView('mine')">خطتي وتدويناتي</button>
+          <button type="button" class="seg-btn" id="planTabFriendBtn" onclick="switchPlanView('friend')">خطة الطرف الثاني</button>
+        </div>
+
         <div class="two-col-grid">
-          <!-- خطتي وتايم لاين الوصول -->
-          <div class="glass-card paper-note-corner">
+          <!-- العمود 1: خطتي -->
+          <div class="glass-card paper-note-corner" id="myPlanColumn">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
-              <h3 style="font-size: 1.02rem; font-weight: 700;">خطتي وتايم لاين الوصول</h3>
-              <span class="badge-tag" id="myPlanUpdatedTag">مشتركة</span>
+              <h3 style="font-size: 1.05rem; font-weight: 700;">خطتي الفعلية</h3>
+              <span class="badge-tag" id="myPlanUpdatedTag">تُحفظ تلقائياً</span>
             </div>
 
-            <div class="input-group">
-              <label class="input-label">ملخص الاستراتيجية وطريقة التنفيذ</label>
-              <textarea id="myPlanOverviewInput" class="paper-textarea" style="min-height:96px;" placeholder="مثال: التركيز على رفع مبيعات المتجر وتخصيص 50% من كل مشروع حر للتحدي..."></textarea>
+            <!-- 1. تقسيمة الخطة الفعلية (براند / متجر / عمل حر...) -->
+            <div class="sub-block-title first">
+              <span>1. تقسيمة الخطة الفعلية (براند / مسارات)</span>
+              <button type="button" class="link-btn" onclick="openTrackModal()">+ إضافة مسار / براند</button>
+            </div>
+            <div id="myTracksContainer">
+              <div class="empty-state" style="padding:10px;">لا توجد مسارات مضافة</div>
             </div>
 
-            <!-- التايم لاين الزمني -->
+            <!-- 2. خطوات التنفيذ (To-Do List) -->
             <div class="sub-block-title">
-              <span>التايم لاين الزمني (المراحل)</span>
+              <span>2. خطوات التنفيذ (To-Do List)</span>
+              <span class="badge-tag green num" id="myTodoProgressTag">0 / 0</span>
+            </div>
+            <div class="todo-add-bar">
+              <input type="text" id="newTodoInput" class="todo-input" placeholder="أضف خطوة جديدة للتنفيذ..." maxlength="100" onkeydown="if(event.key==='Enter'){event.preventDefault(); addQuickTodo();}" />
+              <select id="newTodoTrackSelect" class="todo-tag-select">
+                <option value="عام">عام</option>
+              </select>
+              <button type="button" class="btn btn-primary btn-sm" style="width:auto; min-height:40px;" onclick="addQuickTodo()">+</button>
+            </div>
+            <div id="myTodosContainer">
+              <div class="empty-state" style="padding:10px;">لا توجد خطوات مضافة</div>
+            </div>
+
+            <!-- 3. التايم لاين الزمني -->
+            <div class="sub-block-title">
+              <span>3. التايم لاين الزمني</span>
               <button type="button" class="link-btn" onclick="openTimelineStageModal()">+ إضافة مرحلة</button>
             </div>
             <div id="myTimelineContainer">
-              <div class="empty-state" style="padding:12px;">لا توجد مراحل في التايم لاين بعد</div>
+              <div class="empty-state" style="padding:10px;">لا توجد مراحل مضافة</div>
             </div>
 
-            <!-- مصادر الدخل المستهدفة -->
+            <!-- 4. التدوينات (يوميات الرحلة) -->
             <div class="sub-block-title">
-              <span>مصادر الدخل والالتزام الشهري</span>
-              <button type="button" class="link-btn" onclick="openIncomeSourceModal()">+ إضافة مصدر</button>
+              <span>4. تدوينات الرحلة</span>
+              <button type="button" class="btn btn-outline btn-sm" style="width:auto; min-height:32px; font-size:0.76rem;" onclick="openJournalModal()">+ كتابة تدوينة</button>
             </div>
-            <div id="mySourcesContainer">
-              <div class="empty-state" style="padding:12px;">لا توجد مصادر مضافة بعد</div>
+            <div id="myJournalContainer">
+              <div class="empty-state" style="padding:10px;">لا توجد تدوينات حالياً</div>
             </div>
-
-            <button type="button" class="btn btn-primary" style="margin-top: 14px;" onclick="saveDetailedPlan()">حفظ ونشر الخطة</button>
           </div>
 
-          <!-- خطة وتايم لاين الطرف الثاني -->
-          <div class="glass-card paper-note-corner">
+          <!-- العمود 2: خطة وتدوينات الطرف الثاني -->
+          <div class="glass-card paper-note-corner plan-col-hidden-mobile" id="friendPlanColumn">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
-              <h3 style="font-size: 1.02rem; font-weight: 700;" id="friendPlanTitle">خطة الطرف الثاني</h3>
-              <span class="badge-tag" id="friendPlanUpdatedTag">غير محدّثة</span>
+              <h3 style="font-size: 1.05rem; font-weight: 700;" id="friendPlanTitle">خطة الطرف الثاني</h3>
+              <span class="badge-tag" id="friendPlanUpdatedTag">مشتركة</span>
             </div>
 
             <div id="friendPlanViewer">
@@ -1930,6 +2132,27 @@
     </div>
   </div>
 
+  <!-- نافذة إضافة مسار / براند للخطة الفعلية -->
+  <div class="modal-backdrop" id="trackModal" onclick="closeModalOnBackdrop(event, 'trackModal')">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 12px;">إضافة مسار / براند في الخطة</h3>
+      <div class="input-group">
+        <label class="input-label">اسم البراند أو المسار</label>
+        <input type="text" id="trackNameInput" class="input-field" placeholder="مثال: براند عبايات / متجر سلة / تصميم مواقع" maxlength="50" />
+      </div>
+      <div class="input-group">
+        <label class="input-label">العائد المستهدف للتحدي من هذا المسار (ر.س)</label>
+        <input type="number" id="trackTargetInput" class="input-field num" placeholder="35000" />
+      </div>
+      <div class="input-group">
+        <label class="input-label">تقسيمة التنفيذ والتفاصيل</label>
+        <textarea id="trackDetailsInput" class="paper-textarea" style="min-height:100px;" placeholder="مثال: إطلاق أول مجموعة من 30 قطعة، تسعير القطعة 290 ريال، تخصيص صافي الربح للتحدي..."></textarea>
+      </div>
+      <button type="button" class="btn btn-primary" onclick="addPlanTrack()">إضافة وحفظ في الخطة</button>
+    </div>
+  </div>
+
   <!-- نافذة إضافة مرحلة للتايم لاين -->
   <div class="modal-backdrop" id="timelineStageModal" onclick="closeModalOnBackdrop(event, 'timelineStageModal')">
     <div class="bottom-sheet">
@@ -1937,7 +2160,7 @@
       <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 12px;">إضافة مرحلة في التايم لاين</h3>
       <div class="input-group">
         <label class="input-label">عنوان المرحلة</label>
-        <input type="text" id="tlStageTitle" class="input-field" placeholder="مثال: المرحلة الأولى — الوصول إلى 25,000 ريال" maxlength="60" />
+        <input type="text" id="tlStageTitle" class="input-field" placeholder="مثال: المرحلة الأولى — إطلاق البراند والوصول لـ 25K" maxlength="60" />
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <div class="input-group">
@@ -1951,30 +2174,29 @@
       </div>
       <div class="input-group">
         <label class="input-label">تفاصيل الخطوات المطلوبة في هذه المرحلة</label>
-        <input type="text" id="tlStageDetails" class="input-field" placeholder="مثال: إغلاق 4 مشاريع متاجر + استقطاع 50%" maxlength="140" />
+        <input type="text" id="tlStageDetails" class="input-field" placeholder="مثال: إنهاء العينات + تصوير المنتجات + إطلاق المتجر" maxlength="140" />
       </div>
       <button type="button" class="btn btn-primary" onclick="addTimelineStage()">إضافة للتايم لاين</button>
     </div>
   </div>
 
-  <!-- نافذة إضافة مصدر دخل للخطة -->
-  <div class="modal-backdrop" id="incomeSourceModal" onclick="closeModalOnBackdrop(event, 'incomeSourceModal')">
+  <!-- نافذة كتابة تدوينة جديدة -->
+  <div class="modal-backdrop" id="journalModal" onclick="closeModalOnBackdrop(event, 'journalModal')">
     <div class="bottom-sheet">
       <div class="sheet-handle"></div>
-      <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 12px;">إضافة مصدر دخل في الخطة</h3>
+      <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 6px;">كتابة تدوينة جديدة</h3>
+      <p style="font-size: 0.8rem; color: var(--ink-secondary); margin-bottom: 12px;">
+        دوّن تحديثاتك، أفكار البراند، الدروس المستفادة، أو ما أنجزته اليوم.
+      </p>
       <div class="input-group">
-        <label class="input-label">اسم المصدر</label>
-        <input type="text" id="srcNameInput" class="input-field" placeholder="مثال: مشاريع تصميم المواقع والمتاجر" maxlength="50" />
+        <label class="input-label">عنوان التدوينة</label>
+        <input type="text" id="journalTitleInput" class="input-field" placeholder="مثال: انطلاقة تجهيز هوية البراند" maxlength="70" />
       </div>
       <div class="input-group">
-        <label class="input-label">المبلغ الشهري المتوقع للتحدي (ر.س)</label>
-        <input type="number" id="srcAmountInput" class="input-field num" placeholder="5000" />
+        <label class="input-label">محتوى التدوينة</label>
+        <textarea id="journalBodyInput" class="paper-textarea" style="min-height:150px;" placeholder="اكتب تدوينتك هنا..."></textarea>
       </div>
-      <div class="input-group">
-        <label class="input-label">ملاحظة أو آلية الالتزام</label>
-        <input type="text" id="srcNoteInput" class="input-field" placeholder="مثال: تحويل فوري عند استلام الدفعة" maxlength="80" />
-      </div>
-      <button type="button" class="btn btn-primary" onclick="addIncomeSourceItem()">إضافة للخطة</button>
+      <button type="button" class="btn btn-primary" onclick="publishJournalPost()">نشر التدوينة</button>
     </div>
   </div>
 
@@ -2037,8 +2259,8 @@
       "ibrahimorlos@gmail.com"
     ];
 
-    const PLUS_SOURCES = ["عمل حر", "مشروع", "ادخار", "استثمار", "راتب / مكافأة", "أخرى"];
-    const MINUS_SOURCES = ["التزام ضروري", "استثمار / بضاعة", "طوارئ", "مصاريف شخصية", "تصحيح رقم", "أخرى"];
+    const PLUS_SOURCES = ["عمل حر", "مشروع / براند", "ادخار", "استثمار", "راتب / مكافأة", "أخرى"];
+    const MINUS_SOURCES = ["التزام ضروري", "رأس مال / بضاعة", "طوارئ", "مصاريف شخصية", "تصحيح رقم", "أخرى"];
 
     const DEFAULT_ALLOCATIONS = [
       { id: "challenge", label: "تحدي الـ 100 ألف", pct: 50, isChallenge: true },
@@ -2065,12 +2287,13 @@
         allocations: JSON.parse(JSON.stringify(DEFAULT_ALLOCATIONS))
       },
       draftAllocations: JSON.parse(JSON.stringify(DEFAULT_ALLOCATIONS)),
-      draftPlan: {
-        overview: "",
+      myPlanData: {
+        tracks: [],
+        todos: [],
         timeline: [],
-        sources: []
+        journal: []
       },
-      planDraftInitialized: false,
+      planMobileView: "mine",
       feedOps: {},
       charter: {
         deadline: "",
@@ -2081,7 +2304,6 @@
       txCategory: "عمل حر",
       depositMode: "split",
       pendingImageBase64: "",
-      urlShortcutHandled: false,
       listenersAttached: false
     };
 
@@ -2107,6 +2329,15 @@
       if (diff < 3600) return `منذ ${Math.floor(diff / 60)} دقيقة`;
       if (diff < 86400) return `منذ ${Math.floor(diff / 3600)} ساعة`;
       return new Date(ts).toLocaleDateString("ar-SA", { month: "short", day: "numeric" });
+    }
+
+    function formatFullDate(ts) {
+      if (!ts) return "";
+      return new Date(ts).toLocaleDateString("ar-SA", {
+        year: "numeric",
+        month: "short",
+        day: "numeric"
+      });
     }
 
     function escapeHtml(str) {
@@ -2287,6 +2518,19 @@
       attachDatabaseListeners(user.uid);
     });
 
+    function normalizePlanData(pubObj) {
+      if (!pubObj || !pubObj.planData) {
+        return { tracks: [], todos: [], timeline: [], journal: [] };
+      }
+      const pd = pubObj.planData;
+      return {
+        tracks: Array.isArray(pd.tracks) ? pd.tracks : [],
+        todos: Array.isArray(pd.todos) ? pd.todos : [],
+        timeline: Array.isArray(pd.timeline) ? pd.timeline : [],
+        journal: Array.isArray(pd.journal) ? pd.journal : []
+      };
+    }
+
     function attachDatabaseListeners(uid) {
       if (state.listenersAttached) return;
       state.listenersAttached = true;
@@ -2294,9 +2538,8 @@
       onValue(ref(db, "challenge100k/public"), (snap) => {
         state.publicProfiles = snap.val() || {};
         const myPub = state.publicProfiles[uid];
-        if (myPub && !state.planDraftInitialized) {
-          state.draftPlan = normalizePlanData(myPub);
-          state.planDraftInitialized = true;
+        if (myPub) {
+          state.myPlanData = normalizePlanData(myPub);
         }
         evaluateScreenState();
       });
@@ -2337,39 +2580,6 @@
       });
     }
 
-    function normalizePlanData(pubObj) {
-      if (!pubObj) return { overview: "", timeline: [], sources: [] };
-      if (pubObj.planData) {
-        return {
-          overview: pubObj.planData.overview || "",
-          timeline: Array.isArray(pubObj.planData.timeline) ? pubObj.planData.timeline : [],
-          sources: Array.isArray(pubObj.planData.sources) ? pubObj.planData.sources : []
-        };
-      }
-      return {
-        overview: pubObj.plan || "",
-        timeline: [],
-        sources: []
-      };
-    }
-
-    function checkUrlShortcutHook() {
-      if (state.urlShortcutHandled) return;
-      const params = new URLSearchParams(window.location.search);
-      const addVal = Number(params.get("add"));
-      if (addVal > 0) {
-        state.urlShortcutHandled = true;
-        openTxModal("plus");
-        document.getElementById("txAmountInput").value = addVal;
-        const reasonParam = params.get("reason");
-        if (reasonParam) {
-          document.getElementById("txReasonInput").value = reasonParam;
-        }
-        updateLiveSplitBox();
-        window.history.replaceState({}, "", window.location.pathname);
-      }
-    }
-
     function evaluateScreenState() {
       if (!state.user) return;
       const myPub = state.publicProfiles[state.user.uid];
@@ -2384,7 +2594,6 @@
         document.getElementById("screen-app").classList.remove("hidden");
         document.getElementById("bottomNav").classList.remove("hidden");
         renderAll();
-        checkUrlShortcutHook();
       }
     }
 
@@ -2402,7 +2611,7 @@
         total: state.myVault.exactTotal || 0,
         hideExact: false,
         hideFeed: false,
-        planData: { overview: "", timeline: [], sources: [] },
+        planData: { tracks: [], todos: [], timeline: [], journal: [] },
         planUpdatedAt: null,
         whyGoal: "",
         whyUpdatedAt: null,
@@ -2476,7 +2685,7 @@
       renderSettings();
     }
 
-    // بناء بطاقة عملية واحدة (بدون أزرار اعتماد أو مراجعة)
+    // بطاقة عملية واحدة
     function renderOperationCardHtml(item, allowDelete = false) {
       const isPlus = item.type !== "minus";
       const sourceLabel = isPlus ? "المصدر:" : "وجهة السحب:";
@@ -2578,7 +2787,7 @@
       const isMeLeading = myExact > friendTotal;
       const isFriendLeading = friend && friendTotal > myExact;
 
-      const myPlanObj = normalizePlanData(myPub);
+      const myPlanObj = state.myPlanData;
       const frPlanObj = normalizePlanData(friend);
       const myNextStage = myPlanObj.timeline.find(s => !s.done);
       const frNextStage = frPlanObj.timeline.find(s => !s.done);
@@ -2594,7 +2803,7 @@
           updatedAt: myPub.updatedAt,
           planSnippet: myNextStage
             ? `المرحلة الحالية: ${myNextStage.title}`
-            : (myPlanObj.overview ? myPlanObj.overview.split("\n")[0] : "لا توجد خطة حالياً"),
+            : (myPlanObj.tracks[0] ? `المسار: ${myPlanObj.tracks[0].name}` : "عرض المسارات والتدوينات"),
           leading: isMeLeading,
           hasNickname: false,
           badges: computeCompetitorBadges(myExact, mySharedOps)
@@ -2609,7 +2818,7 @@
           updatedAt: friend ? friend.updatedAt : null,
           planSnippet: frNextStage
             ? `المرحلة الحالية: ${frNextStage.title}`
-            : (frPlanObj.overview ? frPlanObj.overview.split("\n")[0] : "لا توجد خطة حالياً"),
+            : (frPlanObj.tracks[0] ? `المسار: ${frPlanObj.tracks[0].name}` : "عرض المسارات والتدوينات"),
           leading: isFriendLeading,
           hasNickname: !!(friend && state.myVault.friendNickname),
           badges: computeCompetitorBadges(friendTotal, friendSharedOps)
@@ -2659,7 +2868,7 @@
             ${badgesHtml}
             <div class="plan-preview-box">
               <span class="plan-preview-text">${escapeHtml(c.planSnippet)}</span>
-              <button type="button" class="link-btn" onclick="switchTab('plans')">التايم لاين</button>
+              <button type="button" class="link-btn" onclick="switchTab('plans')">الخطط</button>
             </div>
           </div>
         `;
@@ -2694,7 +2903,7 @@
       }
     }
 
-    // نافذة تعديل الهدف السريعة من ساحة المنافسة
+    // نافذة تعديل الهدف السريعة
     window.openWhyGoalModal = function() {
       const myPub = state.publicProfiles[state.user.uid] || {};
       document.getElementById("modalWhyInput").value = myPub.whyGoal || "";
@@ -2721,7 +2930,6 @@
       const friend = getFriendEntry();
       const friendName = friend ? getDisplayNameFor(friend.uid, friend.name) : "الطرف الثاني";
 
-      // 1. هدفنا: ليش بنجمع؟
       const myWhyArea = document.getElementById("myWhyTextarea");
       if (document.activeElement !== myWhyArea) {
         myWhyArea.value = myPub.whyGoal || "";
@@ -2744,7 +2952,6 @@
         friendWhyBox.classList.add("is-empty");
       }
 
-      // 2. قواعد التحدي والجدول الزمني (بدون اعتماد)
       const deadlineInput = document.getElementById("charterDeadlineInput");
       const rulesInput = document.getElementById("charterRulesInput");
       if (document.activeElement !== deadlineInput) {
@@ -2754,7 +2961,6 @@
         rulesInput.value = state.charter.rules || "";
       }
 
-      // 3. تحدي الأسبوع السريع
       const weeklyInput = document.getElementById("weeklyTargetInput");
       if (document.activeElement !== weeklyInput) {
         weeklyInput.value = state.charter.weeklyTarget || "";
@@ -2801,7 +3007,6 @@
         `;
       }
 
-      // 4. حاسبة الفارق التنافسي
       const myExact = state.myVault.exactTotal || 0;
       const friendTotal = friend ? (friend.total || 0) : 0;
       const gap = Math.abs(myExact - friendTotal);
@@ -2815,7 +3020,6 @@
       }
       runCatchupCalculator();
 
-      // 5. سباق المحطات
       const mySharedOps = allOps.filter(op => op.uid === myUid);
       const friendSharedOps = friend ? allOps.filter(op => op.uid === friend.uid) : [];
       const myCross = getMilestoneCrossings(mySharedOps.length ? mySharedOps : (state.myVault.transactions || []), myExact);
@@ -2839,7 +3043,6 @@
         `;
       }).join("");
 
-      // 6. مؤشر السرعة والالتزام
       const remaining = Math.max(0, GOAL_AMOUNT - myExact);
       if (state.charter.deadline) {
         const today = new Date();
@@ -2986,35 +3189,101 @@
       }
     };
 
-    // تبويب الخطط التفصيلية والتايم لاين
+    // =========================================================================
+    // تبويب الخطط الفعلية: مسارات/براند + To-Do List + تايم لاين + تدوينات
+    // =========================================================================
+    window.switchPlanView = function(view) {
+      state.planMobileView = view;
+      document.getElementById("planTabMineBtn").classList.toggle("active", view === "mine");
+      document.getElementById("planTabFriendBtn").classList.toggle("active", view === "friend");
+      document.getElementById("myPlanColumn").classList.toggle("plan-col-hidden-mobile", view !== "mine");
+      document.getElementById("friendPlanColumn").classList.toggle("plan-col-hidden-mobile", view !== "friend");
+    };
+
+    async function persistMyPlanData() {
+      if (!state.user) return;
+      const uid = state.user.uid;
+      await update(ref(db, `challenge100k/public/${uid}`), {
+        planData: state.myPlanData,
+        planUpdatedAt: Date.now()
+      });
+    }
+
     function renderPlans() {
       if (!state.user) return;
       const myPub = state.publicProfiles[state.user.uid] || {};
       const friend = getFriendEntry();
+      const pd = state.myPlanData;
 
-      const overviewEl = document.getElementById("myPlanOverviewInput");
-      if (document.activeElement !== overviewEl) {
-        overviewEl.value = state.draftPlan.overview || "";
-      }
       document.getElementById("myPlanUpdatedTag").textContent = myPub.planUpdatedAt
         ? `محدّثة ${formatTimeAgo(myPub.planUpdatedAt)}`
         : "مشتركة";
 
-      // رسم التايم لاين الخاص بي
-      const myTlEl = document.getElementById("myTimelineContainer");
-      const myStages = state.draftPlan.timeline || [];
-      if (!myStages.length) {
-        myTlEl.innerHTML = `<div class="empty-state" style="padding:12px;">لا توجد مراحل في التايم لاين بعد</div>`;
+      // 1. تقسيمة الخطة الفعلية (مسارات / براند)
+      const tracksEl = document.getElementById("myTracksContainer");
+      const tagSelect = document.getElementById("newTodoTrackSelect");
+      const currentTagVal = tagSelect.value;
+
+      tagSelect.innerHTML = `<option value="عام">عام</option>` + pd.tracks.map(t =>
+        `<option value="${escapeHtml(t.name)}">${escapeHtml(t.name)}</option>`
+      ).join("");
+      if ([...tagSelect.options].some(o => o.value === currentTagVal)) {
+        tagSelect.value = currentTagVal;
+      }
+
+      if (!pd.tracks.length) {
+        tracksEl.innerHTML = `<div class="empty-state" style="padding:10px;">لا توجد مسارات مضافة</div>`;
       } else {
-        myTlEl.innerHTML = `
+        tracksEl.innerHTML = pd.tracks.map((tr, idx) => `
+          <div class="track-card">
+            <div class="track-card-head">
+              <span class="track-card-title">${escapeHtml(tr.name)}</span>
+              <div style="display:flex; align-items:center; gap:6px;">
+                ${tr.targetAmount ? `<span class="badge-tag green num">${formatNumber(tr.targetAmount)} ر.س</span>` : ""}
+                <button type="button" class="del-btn" onclick="removePlanTrack(${idx})">✕</button>
+              </div>
+            </div>
+            ${tr.details ? `<div class="track-card-desc">${escapeHtml(tr.details)}</div>` : ""}
+          </div>
+        `).join("");
+      }
+
+      // 2. قائمة المهام (To-Do List)
+      const todosEl = document.getElementById("myTodosContainer");
+      const doneCount = pd.todos.filter(t => t.done).length;
+      document.getElementById("myTodoProgressTag").textContent = `${doneCount} / ${pd.todos.length}`;
+
+      if (!pd.todos.length) {
+        todosEl.innerHTML = `<div class="empty-state" style="padding:10px;">لا توجد خطوات مضافة</div>`;
+      } else {
+        todosEl.innerHTML = pd.todos.map((td, idx) => `
+          <div class="todo-item ${td.done ? "done" : ""}">
+            <div class="todo-left" onclick="toggleTodoItem(${idx})">
+              <div class="todo-checkbox">✓</div>
+              <div class="todo-text">${escapeHtml(td.text)}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
+              ${td.tag && td.tag !== "عام" ? `<span class="badge-tag">${escapeHtml(td.tag)}</span>` : ""}
+              <button type="button" class="del-btn" onclick="removeTodoItem(${idx})">✕</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      // 3. التايم لاين الزمني
+      const tlEl = document.getElementById("myTimelineContainer");
+      if (!pd.timeline.length) {
+        tlEl.innerHTML = `<div class="empty-state" style="padding:10px;">لا توجد مراحل مضافة</div>`;
+      } else {
+        tlEl.innerHTML = `
           <div class="timeline-wrapper">
-            ${myStages.map((st, idx) => `
+            ${pd.timeline.map((st, idx) => `
               <div class="tl-node ${st.done ? "done" : ""}">
                 <div class="tl-node-head">
                   <span class="tl-node-title">${escapeHtml(st.title)}</span>
                   <div style="display:flex; align-items:center; gap:6px;">
                     <button type="button" class="badge-tag ${st.done ? "green" : ""}" style="border:none; cursor:pointer;" onclick="toggleTimelineStageDone(${idx})">
-                      ${st.done ? "مكتملة ✓" : "تحديد كمكتملة"}
+                      ${st.done ? "مكتملة ✓" : "إنجاز"}
                     </button>
                     <button type="button" class="del-btn" onclick="removeTimelineStage(${idx})">✕</button>
                   </div>
@@ -3030,44 +3299,74 @@
         `;
       }
 
-      // رسم مصادر الدخل الخاصة بي
-      const mySrcEl = document.getElementById("mySourcesContainer");
-      const mySources = state.draftPlan.sources || [];
-      if (!mySources.length) {
-        mySrcEl.innerHTML = `<div class="empty-state" style="padding:12px;">لا توجد مصادر مضافة بعد</div>`;
+      // 4. التدوينات
+      const jrEl = document.getElementById("myJournalContainer");
+      if (!pd.journal.length) {
+        jrEl.innerHTML = `<div class="empty-state" style="padding:10px;">لا توجد تدوينات حالياً</div>`;
       } else {
-        mySrcEl.innerHTML = mySources.map((src, idx) => `
-          <div class="source-chip-card">
-            <div>
-              <div style="font-weight:700;">${escapeHtml(src.name)} ${src.monthlyTarget ? `• <span class="num" style="color:var(--accent-green);">${formatNumber(src.monthlyTarget)} ر.س/شهر</span>` : ""}</div>
-              ${src.note ? `<div style="font-size:0.76rem; color:var(--ink-secondary);">${escapeHtml(src.note)}</div>` : ""}
+        jrEl.innerHTML = pd.journal.map((post, idx) => `
+          <div class="journal-post-card">
+            <div class="journal-post-head">
+              <div class="journal-post-title">${escapeHtml(post.title)}</div>
+              <button type="button" class="del-btn" onclick="removeJournalPost(${idx})">✕</button>
             </div>
-            <button type="button" class="del-btn" onclick="removeIncomeSource(${idx})">✕</button>
+            <div class="journal-post-date">${formatFullDate(post.ts)} • ${formatTimeAgo(post.ts)}</div>
+            <div class="journal-post-body">${escapeHtml(post.body)}</div>
           </div>
         `).join("");
       }
 
-      // عرض خطة وتايم لاين الطرف الثاني
+      // عرض خطة وتدوينات الطرف الثاني
       const friendName = friend ? getDisplayNameFor(friend.uid, friend.name) : "الطرف الثاني";
       document.getElementById("friendPlanTitle").textContent = `خطة ${friendName}`;
       document.getElementById("friendPlanUpdatedTag").textContent = friend?.planUpdatedAt
         ? `محدّثة ${formatTimeAgo(friend.planUpdatedAt)}`
-        : "غير محدّثة";
+        : "مشتركة";
 
       const frViewer = document.getElementById("friendPlanViewer");
       const frData = normalizePlanData(friend);
-      const hasAnyContent = frData.overview || frData.timeline.length > 0 || frData.sources.length > 0;
+      const hasAny = frData.tracks.length || frData.todos.length || frData.timeline.length || frData.journal.length;
 
-      if (!hasAnyContent) {
+      if (!hasAny) {
         frViewer.innerHTML = `<div class="friend-plan-sheet is-empty">لا توجد خطة حالياً.</div>`;
       } else {
         let html = "";
-        if (frData.overview) {
-          html += `<div class="friend-plan-sheet" style="min-height:auto; margin-bottom:12px;">${escapeHtml(frData.overview)}</div>`;
+
+        if (frData.tracks.length) {
+          html += `<div class="sub-block-title first"><span>تقسيمة الخطة والمسارات</span></div>`;
+          html += frData.tracks.map(tr => `
+            <div class="track-card">
+              <div class="track-card-head">
+                <span class="track-card-title">${escapeHtml(tr.name)}</span>
+                ${tr.targetAmount ? `<span class="badge-tag green num">${formatNumber(tr.targetAmount)} ر.س</span>` : ""}
+              </div>
+              ${tr.details ? `<div class="track-card-desc">${escapeHtml(tr.details)}</div>` : ""}
+            </div>
+          `).join("");
         }
-        if (frData.timeline.length > 0) {
+
+        if (frData.todos.length) {
+          const frDone = frData.todos.filter(t => t.done).length;
           html += `
-            <div class="sub-block-title"><span>التايم لاين الزمني</span></div>
+            <div class="sub-block-title ${!frData.tracks.length ? "first" : ""}">
+              <span>خطوات التنفيذ (To-Do)</span>
+              <span class="badge-tag green num">${frDone} / ${frData.todos.length}</span>
+            </div>
+          `;
+          html += frData.todos.map(td => `
+            <div class="todo-item ${td.done ? "done" : ""}">
+              <div class="todo-left" style="cursor:default;">
+                <div class="todo-checkbox">${td.done ? "✓" : ""}</div>
+                <div class="todo-text">${escapeHtml(td.text)}</div>
+              </div>
+              ${td.tag && td.tag !== "عام" ? `<span class="badge-tag">${escapeHtml(td.tag)}</span>` : ""}
+            </div>
+          `).join("");
+        }
+
+        if (frData.timeline.length) {
+          html += `<div class="sub-block-title"><span>التايم لاين الزمني</span></div>`;
+          html += `
             <div class="timeline-wrapper">
               ${frData.timeline.map(st => `
                 <div class="tl-node ${st.done ? "done" : ""}">
@@ -3085,23 +3384,85 @@
             </div>
           `;
         }
-        if (frData.sources.length > 0) {
-          html += `
-            <div class="sub-block-title"><span>مصادر الدخل والالتزام</span></div>
-            ${frData.sources.map(src => `
-              <div class="source-chip-card">
-                <div>
-                  <div style="font-weight:700;">${escapeHtml(src.name)} ${src.monthlyTarget ? `• <span class="num" style="color:var(--accent-green);">${formatNumber(src.monthlyTarget)} ر.س/شهر</span>` : ""}</div>
-                  ${src.note ? `<div style="font-size:0.76rem; color:var(--ink-secondary);">${escapeHtml(src.note)}</div>` : ""}
-                </div>
+
+        if (frData.journal.length) {
+          html += `<div class="sub-block-title"><span>التدوينات</span></div>`;
+          html += frData.journal.map(post => `
+            <div class="journal-post-card">
+              <div class="journal-post-head">
+                <div class="journal-post-title">${escapeHtml(post.title)}</div>
               </div>
-            `).join("")}
-          `;
+              <div class="journal-post-date">${formatFullDate(post.ts)} • ${formatTimeAgo(post.ts)}</div>
+              <div class="journal-post-body">${escapeHtml(post.body)}</div>
+            </div>
+          `).join("");
         }
+
         frViewer.innerHTML = html;
       }
     }
 
+    // مسارات الخطة / البراند
+    window.openTrackModal = function() {
+      document.getElementById("trackNameInput").value = "";
+      document.getElementById("trackTargetInput").value = "";
+      document.getElementById("trackDetailsInput").value = "";
+      document.getElementById("trackModal").classList.add("open");
+      setTimeout(() => document.getElementById("trackNameInput").focus(), 120);
+    };
+
+    window.addPlanTrack = async function() {
+      const name = document.getElementById("trackNameInput").value.trim();
+      if (!name) {
+        showToast("أدخل اسم البراند أو المسار");
+        return;
+      }
+      state.myPlanData.tracks.push({
+        id: "tr_" + Date.now(),
+        name,
+        targetAmount: Number(document.getElementById("trackTargetInput").value) || 0,
+        details: document.getElementById("trackDetailsInput").value.trim()
+      });
+      document.getElementById("trackModal").classList.remove("open");
+      await persistMyPlanData();
+      showToast("تمت إضافة المسار للخطة");
+    };
+
+    window.removePlanTrack = async function(idx) {
+      state.myPlanData.tracks.splice(idx, 1);
+      await persistMyPlanData();
+      showToast("تم حذف المسار");
+    };
+
+    // قائمة المهام (To-Do)
+    window.addQuickTodo = async function() {
+      const input = document.getElementById("newTodoInput");
+      const text = input.value.trim();
+      if (!text) return;
+      const tag = document.getElementById("newTodoTrackSelect").value || "عام";
+      state.myPlanData.todos.unshift({
+        id: "td_" + Date.now(),
+        text,
+        tag,
+        done: false,
+        ts: Date.now()
+      });
+      input.value = "";
+      await persistMyPlanData();
+    };
+
+    window.toggleTodoItem = async function(idx) {
+      if (!state.myPlanData.todos[idx]) return;
+      state.myPlanData.todos[idx].done = !state.myPlanData.todos[idx].done;
+      await persistMyPlanData();
+    };
+
+    window.removeTodoItem = async function(idx) {
+      state.myPlanData.todos.splice(idx, 1);
+      await persistMyPlanData();
+    };
+
+    // التايم لاين
     window.openTimelineStageModal = function() {
       document.getElementById("tlStageTitle").value = "";
       document.getElementById("tlStageDate").value = "";
@@ -3111,14 +3472,13 @@
       setTimeout(() => document.getElementById("tlStageTitle").focus(), 120);
     };
 
-    window.addTimelineStage = function() {
+    window.addTimelineStage = async function() {
       const title = document.getElementById("tlStageTitle").value.trim();
       if (!title) {
         showToast("أدخل عنوان المرحلة");
         return;
       }
-      state.draftPlan.overview = document.getElementById("myPlanOverviewInput").value;
-      state.draftPlan.timeline.push({
+      state.myPlanData.timeline.push({
         id: "tl_" + Date.now(),
         title,
         targetDate: document.getElementById("tlStageDate").value.trim(),
@@ -3127,65 +3487,51 @@
         done: false
       });
       document.getElementById("timelineStageModal").classList.remove("open");
-      renderPlans();
-      showToast("أُضيفت المرحلة — اضغط حفظ ونشر الخطة لاعتمادها");
+      await persistMyPlanData();
+      showToast("تمت إضافة المرحلة للتايم لاين");
     };
 
-    window.toggleTimelineStageDone = function(idx) {
-      if (!state.draftPlan.timeline[idx]) return;
-      state.draftPlan.overview = document.getElementById("myPlanOverviewInput").value;
-      state.draftPlan.timeline[idx].done = !state.draftPlan.timeline[idx].done;
-      renderPlans();
+    window.toggleTimelineStageDone = async function(idx) {
+      if (!state.myPlanData.timeline[idx]) return;
+      state.myPlanData.timeline[idx].done = !state.myPlanData.timeline[idx].done;
+      await persistMyPlanData();
     };
 
-    window.removeTimelineStage = function(idx) {
-      state.draftPlan.overview = document.getElementById("myPlanOverviewInput").value;
-      state.draftPlan.timeline.splice(idx, 1);
-      renderPlans();
+    window.removeTimelineStage = async function(idx) {
+      state.myPlanData.timeline.splice(idx, 1);
+      await persistMyPlanData();
     };
 
-    window.openIncomeSourceModal = function() {
-      document.getElementById("srcNameInput").value = "";
-      document.getElementById("srcAmountInput").value = "";
-      document.getElementById("srcNoteInput").value = "";
-      document.getElementById("incomeSourceModal").classList.add("open");
-      setTimeout(() => document.getElementById("srcNameInput").focus(), 120);
+    // التدوينات
+    window.openJournalModal = function() {
+      document.getElementById("journalTitleInput").value = "";
+      document.getElementById("journalBodyInput").value = "";
+      document.getElementById("journalModal").classList.add("open");
+      setTimeout(() => document.getElementById("journalTitleInput").focus(), 120);
     };
 
-    window.addIncomeSourceItem = function() {
-      const name = document.getElementById("srcNameInput").value.trim();
-      if (!name) {
-        showToast("أدخل اسم مصدر الدخل");
+    window.publishJournalPost = async function() {
+      const title = document.getElementById("journalTitleInput").value.trim() || "تدوينة جديدة";
+      const body = document.getElementById("journalBodyInput").value.trim();
+      if (!body) {
+        showToast("اكتب محتوى التدوينة أولاً");
         return;
       }
-      state.draftPlan.overview = document.getElementById("myPlanOverviewInput").value;
-      state.draftPlan.sources.push({
-        id: "src_" + Date.now(),
-        name,
-        monthlyTarget: Number(document.getElementById("srcAmountInput").value) || 0,
-        note: document.getElementById("srcNoteInput").value.trim()
+      state.myPlanData.journal.unshift({
+        id: "jr_" + Date.now(),
+        title,
+        body,
+        ts: Date.now()
       });
-      document.getElementById("incomeSourceModal").classList.remove("open");
-      renderPlans();
-      showToast("أُضيف المصدر — اضغط حفظ ونشر الخطة لاعتماده");
+      document.getElementById("journalModal").classList.remove("open");
+      await persistMyPlanData();
+      showToast("تم نشر التدوينة");
     };
 
-    window.removeIncomeSource = function(idx) {
-      state.draftPlan.overview = document.getElementById("myPlanOverviewInput").value;
-      state.draftPlan.sources.splice(idx, 1);
-      renderPlans();
-    };
-
-    window.saveDetailedPlan = async function() {
-      if (!state.user) return;
-      const uid = state.user.uid;
-      state.draftPlan.overview = document.getElementById("myPlanOverviewInput").value.trim();
-      await update(ref(db, `challenge100k/public/${uid}`), {
-        planData: state.draftPlan,
-        plan: state.draftPlan.overview,
-        planUpdatedAt: Date.now()
-      });
-      showToast("تم حفظ ونشر الخطة والتايم لاين");
+    window.removeJournalPost = async function(idx) {
+      state.myPlanData.journal.splice(idx, 1);
+      await persistMyPlanData();
+      showToast("تم حذف التدوينة");
     };
 
     // محرر النسب في تبويب مساحتي
