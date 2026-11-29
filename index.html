@@ -69,24 +69,26 @@
       width: 100%;
       max-width: 600px;
       margin: 0 auto;
-      padding: calc(18px + env(safe-area-inset-top)) 16px 28px;
+      padding: calc(16px + env(safe-area-inset-top)) 16px 28px;
       transition: max-width 0.25s ease;
     }
 
     @media (min-width: 740px) {
       .app-shell {
         max-width: 1020px;
-        padding: calc(28px + env(safe-area-inset-top)) 28px 40px;
+        padding: calc(26px + env(safe-area-inset-top)) 28px 40px;
       }
     }
 
-    /* الهيدر */
+    /* الهيدر العلوي مع شارة المتقدم */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 22px;
+      gap: 8px;
+      margin-bottom: 20px;
       padding: 4px 2px;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -96,7 +98,7 @@
     }
 
     .brand-eyebrow {
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 700;
       letter-spacing: 0.12em;
       color: var(--ink-muted);
@@ -105,7 +107,7 @@
     }
 
     .brand-title {
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       display: flex;
@@ -114,23 +116,53 @@
     }
 
     .sketch-underline {
-      width: 112px;
+      width: 108px;
       height: 8px;
       display: block;
       margin-top: -1px;
+    }
+
+    .topbar-right-cluster {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    /* شارة الشخص المتقدم في الأعلى */
+    .top-leader-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--accent-dark);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-soft);
+      white-space: nowrap;
+    }
+
+    .top-leader-pill .crown-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ADE80;
+      flex-shrink: 0;
     }
 
     .sync-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 13px;
+      padding: 6px 11px;
       border-radius: 999px;
       background: var(--glass-bg);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--glass-border);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 500;
       color: var(--ink-secondary);
       box-shadow: var(--shadow-soft);
@@ -507,6 +539,62 @@
       margin-top: 10px;
     }
 
+    /* ملخص البنوك والحسابات داخل بطاقة المتنافس في الساحة */
+    .arena-banks-box {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 13px;
+      background: rgba(17, 17, 17, 0.03);
+      border: 1px solid rgba(17, 17, 17, 0.06);
+    }
+
+    .arena-banks-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .arena-banks-list {
+      margin-top: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .arena-bank-mini {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(17, 17, 17, 0.06);
+      border-radius: 10px;
+      padding: 6px 9px;
+      font-size: 0.75rem;
+    }
+
+    .arena-bank-mini-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 3px;
+    }
+
+    .arena-acc-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .arena-acc-pill {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(17, 17, 17, 0.045);
+      color: var(--ink-secondary);
+    }
+
     .plan-preview-box {
       margin-top: 10px;
       padding-top: 9px;
@@ -524,6 +612,153 @@
       overflow: hidden;
       text-overflow: ellipsis;
       max-width: 72%;
+    }
+
+    /* نظام البنوك والحسابات المتعددة في مساحتي */
+    .banks-total-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 13px;
+      border-radius: 13px;
+      background: rgba(17, 17, 17, 0.04);
+      margin-bottom: 12px;
+      font-size: 0.83rem;
+    }
+
+    .bank-block-card {
+      background: #FCFBF9;
+      border: 1px solid rgba(17, 17, 17, 0.11);
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+    }
+
+    .bank-block-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .bank-block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 9px;
+      margin-bottom: 9px;
+      border-bottom: 1px dashed rgba(17, 17, 17, 0.12);
+      flex-wrap: wrap;
+    }
+
+    .bank-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bank-icon-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--accent-dark);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .bank-name-text {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .bank-sub-total {
+      font-size: 0.76rem;
+      color: var(--ink-secondary);
+    }
+
+    .bank-actions-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .add-acc-chip-btn {
+      border: 1px solid rgba(17, 17, 17, 0.16);
+      background: #FFFFFF;
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .add-acc-chip-btn:active {
+      background: var(--accent-dark);
+      color: #FFFFFF;
+    }
+
+    .sub-account-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: #FFFFFF;
+      border: 1px solid rgba(17, 17, 17, 0.07);
+      margin-bottom: 6px;
+    }
+
+    .sub-account-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .sub-acc-info {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .sub-acc-name {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .sub-acc-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .sub-acc-bal {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .icon-mini-btn {
+      background: rgba(17, 17, 17, 0.05);
+      border: none;
+      color: var(--ink-secondary);
+      font-size: 0.75rem;
+      padding: 4px 7px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .icon-mini-btn:hover {
+      background: rgba(17, 17, 17, 0.12);
+      color: var(--ink-primary);
     }
 
     /* سجلات العمليات المنفصلة */
@@ -718,7 +953,6 @@
       border-top: none;
     }
 
-    /* بطاقة مسار / براند في الخطة مع أزرار التقييم */
     .track-card {
       background: #FCFBF9;
       border: 1px solid rgba(17, 17, 17, 0.1);
@@ -1608,9 +1842,10 @@
       border: 1px solid rgba(17, 17, 17, 0.1);
       background: #FFFFFF;
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
+      padding: 0 4px;
     }
 
     .q-chip:active {
@@ -1719,7 +1954,7 @@
   <div id="toast" class="toast">تم الحفظ</div>
 
   <div class="app-shell">
-    <!-- الهيدر -->
+    <!-- الهيدر العلوي مع اسم المتقدم في الأعلى -->
     <header class="topbar">
       <div class="brand">
         <span class="brand-eyebrow">ZERO TO 100K</span>
@@ -1729,9 +1964,17 @@
         </svg>
       </div>
 
-      <div class="sync-pill">
-        <span class="sync-dot warn" id="syncDot"></span>
-        <span id="syncText">مغلق</span>
+      <div class="topbar-right-cluster">
+        <!-- شارة اسم المتقدم في الأعلى -->
+        <div class="top-leader-pill hidden" id="topLeaderBadge">
+          <span class="crown-dot"></span>
+          <span id="topLeaderText">المتقدم: —</span>
+        </div>
+
+        <div class="sync-pill">
+          <span class="sync-dot warn" id="syncDot"></span>
+          <span id="syncText">مغلق</span>
+        </div>
       </div>
     </header>
 
@@ -1813,6 +2056,7 @@
           <div class="goals-dual-grid" id="arenaGoalsDualGrid"></div>
         </div>
 
+        <!-- بطاقتا المتنافسين (تتضمنان ملخص البنوك والحسابات لكل طرف) -->
         <div class="two-col-grid" id="competitorsGrid"></div>
 
         <!-- السجلان المنفصلان -->
@@ -1839,10 +2083,9 @@
         </div>
       </main>
 
-      <!-- التبويب 2: القواعد (فقط: الأهداف + القواعد + تحدي الأسبوع) -->
+      <!-- التبويب 2: القواعد (الأهداف + القواعد + تحدي الأسبوع) -->
       <section id="view-rules" class="hidden">
 
-        <!-- 1. هدفنا: ليش بنجمع؟ -->
         <div class="section-head" style="margin-top:0;">
           <div class="section-title">هدفنا: ليش بنجمع الـ 100 ألف؟</div>
           <span class="badge-tag">يظهر في المنافسة</span>
@@ -1866,7 +2109,6 @@
           </div>
         </div>
 
-        <!-- 2. قواعد التحدي + تحدي الأسبوع السريع -->
         <div class="two-col-grid">
           <div class="glass-card paper-note-corner">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
@@ -1904,7 +2146,6 @@
       <!-- التبويب 3: الخطط الفعلية + التقييم + الاقتراحات المتبادلة -->
       <section id="view-plans" class="hidden">
 
-        <!-- بطاقة الاقتراحات الناجحة من الطرف الثاني (تظهر تلقائياً عند نجاح أي مسار عنده) -->
         <div id="crossRecsContainer" class="glass-card recommendations-banner hidden">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
             <div>
@@ -1915,21 +2156,18 @@
           <div id="crossRecsList"></div>
         </div>
 
-        <!-- مبدّل سريع للجوال بين خطتي وخطة الطرف الثاني -->
         <div class="mobile-plan-switcher">
           <button type="button" class="seg-btn active" id="planTabMineBtn" onclick="switchPlanView('mine')">خطتي وتقييماتي</button>
           <button type="button" class="seg-btn" id="planTabFriendBtn" onclick="switchPlanView('friend')">خطة الطرف الثاني</button>
         </div>
 
         <div class="two-col-grid">
-          <!-- العمود 1: خطتي -->
           <div class="glass-card paper-note-corner" id="myPlanColumn">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
               <h3 style="font-size: 1.05rem; font-weight: 700;">خطتي الفعلية</h3>
               <span class="badge-tag" id="myPlanUpdatedTag">تُحفظ تلقائياً</span>
             </div>
 
-            <!-- 1. تقسيمة الخطة الفعلية (براند / مسارات) + التقييم -->
             <div class="sub-block-title first">
               <span>1. تقسيمة الخطة الفعلية (براند / مسارات)</span>
               <button type="button" class="link-btn" onclick="openTrackModal()">+ إضافة مسار / براند</button>
@@ -1938,7 +2176,6 @@
               <div class="empty-state" style="padding:10px;">لا توجد مسارات مضافة</div>
             </div>
 
-            <!-- 2. خطوات التنفيذ (To-Do List) -->
             <div class="sub-block-title">
               <span>2. خطوات التنفيذ (To-Do List)</span>
               <span class="badge-tag green num" id="myTodoProgressTag">0 / 0</span>
@@ -1954,7 +2191,6 @@
               <div class="empty-state" style="padding:10px;">لا توجد خطوات مضافة</div>
             </div>
 
-            <!-- 3. التايم لاين الزمني -->
             <div class="sub-block-title">
               <span>3. التايم لاين الزمني</span>
               <button type="button" class="link-btn" onclick="openTimelineStageModal()">+ إضافة مرحلة</button>
@@ -1963,7 +2199,6 @@
               <div class="empty-state" style="padding:10px;">لا توجد مراحل مضافة</div>
             </div>
 
-            <!-- 4. التدوينات -->
             <div class="sub-block-title">
               <span>4. تدوينات الرحلة</span>
               <button type="button" class="btn btn-outline btn-sm" style="width:auto; min-height:32px; font-size:0.76rem;" onclick="openJournalModal()">+ كتابة تدوينة</button>
@@ -1973,7 +2208,6 @@
             </div>
           </div>
 
-          <!-- العمود 2: خطة وتدوينات الطرف الثاني -->
           <div class="glass-card paper-note-corner plan-col-hidden-mobile" id="friendPlanColumn">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
               <h3 style="font-size: 1.05rem; font-weight: 700;" id="friendPlanTitle">خطة الطرف الثاني</h3>
@@ -1987,10 +2221,9 @@
         </div>
       </section>
 
-      <!-- التبويب 4: مساحتي الخاصة (مصاريف الشهر + تنبيه النسب + النسب + جميع الأدوات) -->
+      <!-- التبويب 4: مساحتي الخاصة (البنوك والحسابات المتعددة + مصاريف الشهر + النسب + الأدوات) -->
       <section id="view-vault" class="hidden">
 
-        <!-- تنبيه اكتمال مصاريف الشهر لتعديل النسب -->
         <div id="monthlyExpenseCompleteAlert" class="expense-alert-banner hidden">
           <div>
             <div class="expense-alert-title">✓ اكتملت مصاريف هذا الشهر بالكامل</div>
@@ -2014,6 +2247,21 @@
               <div class="action-row">
                 <button type="button" class="btn btn-primary" onclick="openTxModal('plus')">+ إضافة مبلغ</button>
                 <button type="button" class="btn btn-outline" onclick="openTxModal('minus')">- سحب مبلغ</button>
+              </div>
+            </div>
+
+            <!-- قسم البنوك والحسابات المتعددة -->
+            <div class="section-head">
+              <div class="section-title">البنوك والحسابات</div>
+              <button type="button" class="btn btn-primary btn-sm" style="width:auto;" onclick="openAddBankModal()">+ إضافة بنك</button>
+            </div>
+            <div class="glass-card paper-note-corner">
+              <div class="banks-total-strip">
+                <span style="font-weight:600; color:var(--ink-secondary);">إجمالي أرصدة جميع البنوك</span>
+                <strong class="num" id="allBanksTotalText" style="font-size:0.98rem;">0 ر.س</strong>
+              </div>
+              <div id="myBanksListContainer">
+                <div class="empty-state">لا توجد بنوك مضافة — اضغط «+ إضافة بنك» للبدء</div>
               </div>
             </div>
 
@@ -2086,8 +2334,8 @@
 
               <div class="toggle-row">
                 <div>
-                  <div class="toggle-title">إخفاء إجمالي الرصيد فقط</div>
-                  <div class="toggle-desc">يظهر السكور والنسبة المئوية بدل المبلغ الإجمالي</div>
+                  <div class="toggle-title">إظفاء إجمالي الرصيد وأرصدة الحسابات</div>
+                  <div class="toggle-desc">يظهر السكور والنسبة المئوية وأسماء الحسابات دون الأرقام</div>
                 </div>
                 <label class="switch">
                   <input type="checkbox" id="toggleHideExact" onchange="updatePrivacySettings()">
@@ -2103,7 +2351,6 @@
               <div class="section-title">أدوات المتابعة والحساب</div>
             </div>
 
-            <!-- حاسبة تقسيم الدخل السريعة -->
             <div class="glass-card">
               <h3 style="font-size: 0.96rem; font-weight: 700; margin-bottom: 8px;">حاسبة تقسيم الدخل السريعة</h3>
               <div class="input-group" style="margin-bottom:8px;">
@@ -2112,7 +2359,6 @@
               <div id="quickSplitToolOutput"></div>
             </div>
 
-            <!-- حاسبة الفارق واللحاق + محاكي الوصول -->
             <div class="glass-card">
               <h3 style="font-size: 0.96rem; font-weight: 700; margin-bottom: 4px;">حاسبة الفارق ومحاكي الوصول</h3>
               <p style="font-size: 0.8rem; color: var(--ink-secondary); margin-bottom: 10px;" id="gapStatusSummary">
@@ -2132,7 +2378,6 @@
               </div>
             </div>
 
-            <!-- سباق المحطات (الأسبقية) -->
             <div class="glass-card">
               <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
                 <h3 style="font-size: 0.96rem; font-weight: 700;">سباق المحطات (الأسبقية)</h3>
@@ -2141,7 +2386,6 @@
               <div id="milestoneRaceList"></div>
             </div>
 
-            <!-- سجل عملياتي الكامل -->
             <div class="section-head">
               <div class="section-title">سجل عملياتي الكامل</div>
             </div>
@@ -2198,6 +2442,67 @@
     <button type="button" class="nav-btn" id="nav-settings" onclick="switchTab('settings')">الإعدادات</button>
   </nav>
 
+  <!-- نافذة إضافة بنك جديد -->
+  <div class="modal-backdrop" id="addBankModal" onclick="closeModalOnBackdrop(event, 'addBankModal')">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 10px;">إضافة بنك أو محفظة</h3>
+      <div class="quick-chips" style="margin-bottom:10px;">
+        <button type="button" class="q-chip" onclick="pickBankPreset('مصرف الراجحي')">الراجحي</button>
+        <button type="button" class="q-chip" onclick="pickBankPreset('مصرف الإنماء')">الإنماء</button>
+        <button type="button" class="q-chip" onclick="pickBankPreset('D360')">D360</button>
+        <button type="button" class="q-chip" onclick="pickBankPreset('برق')">برق</button>
+        <button type="button" class="q-chip" onclick="pickBankPreset('STC Bank')">STC Bank</button>
+        <button type="button" class="q-chip" onclick="pickBankPreset('البنك الأهلي')">الأهلي</button>
+        <button type="button" class="q-chip" onclick="pickBankPreset('بنك البلاد')">البلاد</button>
+        <button type="button" class="q-chip" onclick="pickBankPreset('بنك الرياض')">الرياض</button>
+      </div>
+      <div class="input-group">
+        <label class="input-label">اسم البنك</label>
+        <input type="text" id="newBankNameInput" class="input-field" placeholder="اكتب أو اختر اسم البنك..." maxlength="35" />
+      </div>
+      <button type="button" class="btn btn-primary" onclick="submitNewBank()">حفظ البنك</button>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة / تعديل حساب فرعي داخل بنك -->
+  <div class="modal-backdrop" id="bankAccountModal" onclick="closeModalOnBackdrop(event, 'bankAccountModal')">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <h3 id="bankAccModalTitle" style="font-size: 1.05rem; font-weight: 700; margin-bottom: 10px;">إضافة حساب داخل البنك</h3>
+
+      <div class="quick-chips" style="margin-bottom:10px;">
+        <button type="button" class="q-chip" onclick="pickAccountPreset('حساب التحدي')">التحدي</button>
+        <button type="button" class="q-chip" onclick="pickAccountPreset('حساب البراند')">البراند</button>
+        <button type="button" class="q-chip" onclick="pickAccountPreset('حساب المصروف')">المصروف</button>
+        <button type="button" class="q-chip" onclick="pickAccountPreset('حساب الطوارئ')">الطوارئ</button>
+      </div>
+
+      <div class="input-group">
+        <label class="input-label">اسم الحساب</label>
+        <input type="text" id="accNameInput" class="input-field" placeholder="مثال: حساب تحدي الـ 100 ألف" maxlength="35" />
+      </div>
+
+      <div class="input-group">
+        <label class="input-label">الرصيد الحالي في الحساب (ريال سعودي)</label>
+        <input type="number" id="accBalanceInput" class="input-field num" inputmode="decimal" placeholder="0" min="0" />
+      </div>
+
+      <div class="toggle-row" style="padding: 6px 0 14px; border:none;">
+        <div>
+          <div class="toggle-title">حساب مخصص للتحدي</div>
+          <div class="toggle-desc">تمييز الحساب بشارة خضراء كحساب ادخار للتحدي</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="accIsChallengeCheck" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <button type="button" class="btn btn-primary" onclick="submitBankAccount()">حفظ الحساب</button>
+    </div>
+  </div>
+
   <!-- نافذة إضافة / سحب مبلغ مع حساب النسب التلقائي -->
   <div class="modal-backdrop" id="txModal" onclick="closeModalOnBackdrop(event, 'txModal')">
     <div class="bottom-sheet">
@@ -2230,6 +2535,13 @@
             إيداع كامل المبلغ (<span class="num" id="fullAmountBtnAmt">0</span> ر.س)
           </button>
         </div>
+      </div>
+
+      <div class="input-group" id="txTargetBankGroup">
+        <label class="input-label">الحساب البنكي المرتبط (اختياري — يحدث رصيده تلقائياً)</label>
+        <select id="txTargetAccountSelect" class="input-field">
+          <option value="">بدون ربط بحساب معين</option>
+        </select>
       </div>
 
       <div class="input-group">
@@ -2295,7 +2607,7 @@
     </div>
   </div>
 
-  <!-- نافذة تقييم مسار / براند (نجحت / لم تنجح + ملاحظة التجربة) -->
+  <!-- نافذة تقييم مسار / براند -->
   <div class="modal-backdrop" id="evalTrackModal" onclick="closeModalOnBackdrop(event, 'evalTrackModal')">
     <div class="bottom-sheet">
       <div class="sheet-handle"></div>
@@ -2448,7 +2760,8 @@
         transactions: [],
         friendNickname: "",
         allocations: JSON.parse(JSON.stringify(DEFAULT_ALLOCATIONS)),
-        monthlyExpenses: { monthKey: getCurrentMonthKey(), target: 0, covered: 0 }
+        monthlyExpenses: { monthKey: getCurrentMonthKey(), target: 0, covered: 0 },
+        banks: []
       },
       draftAllocations: JSON.parse(JSON.stringify(DEFAULT_ALLOCATIONS)),
       myPlanData: {
@@ -2469,6 +2782,8 @@
       pendingImageBase64: "",
       evaluatingTrackIdx: null,
       evaluatingTargetStatus: "success",
+      editingBankIdx: null,
+      editingAccountIdx: null,
       listenersAttached: false
     };
 
@@ -2662,6 +2977,7 @@
         state.user = null;
         document.getElementById("syncDot").classList.add("warn");
         document.getElementById("syncText").textContent = "مغلق";
+        document.getElementById("topLeaderBadge").classList.add("hidden");
         document.getElementById("screen-auth").classList.remove("hidden");
         document.getElementById("screen-onboarding").classList.add("hidden");
         document.getElementById("screen-app").classList.add("hidden");
@@ -2696,6 +3012,22 @@
       };
     }
 
+    function normalizeBanksList(rawBanks) {
+      if (!Array.isArray(rawBanks)) return [];
+      return rawBanks.filter(Boolean).map(b => ({
+        id: b.id || ("bank_" + Date.now()),
+        name: b.name || "بنك",
+        accounts: Array.isArray(b.accounts)
+          ? b.accounts.filter(Boolean).map(a => ({
+              id: a.id || ("acc_" + Date.now()),
+              name: a.name || "حساب",
+              balance: Number(a.balance) || 0,
+              isChallenge: !!a.isChallenge
+            }))
+          : []
+      }));
+    }
+
     function attachDatabaseListeners(uid) {
       if (state.listenersAttached) return;
       state.listenersAttached = true;
@@ -2728,7 +3060,8 @@
           transactions: val.transactions || [],
           friendNickname: val.friendNickname || "",
           allocations: allocs,
-          monthlyExpenses: expObj
+          monthlyExpenses: expObj,
+          banks: normalizeBanksList(val.banks)
         };
         state.draftAllocations = JSON.parse(JSON.stringify(allocs));
         renderAll();
@@ -2785,6 +3118,7 @@
         total: state.myVault.exactTotal || 0,
         hideExact: false,
         hideFeed: false,
+        banksSummary: state.myVault.banks || [],
         planData: { tracks: [], todos: [], timeline: [], journal: [] },
         planUpdatedAt: null,
         whyGoal: "",
@@ -2873,6 +3207,7 @@
             <div class="op-actor">
               <span class="op-type-pill ${isPlus ? "plus" : "minus"}">${isPlus ? "إضافة" : "سحب"}</span>
               ${item.splitPct ? `<span class="badge-tag">نسبة ${item.splitPct}%</span>` : ""}
+              ${item.bankAccountLabel ? `<span class="badge-tag">${escapeHtml(item.bankAccountLabel)}</span>` : ""}
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
               <span class="op-amount num ${isPlus ? "plus" : "minus"}">${amountDisplay}</span>
@@ -2909,7 +3244,7 @@
     }
 
     // =========================================================================
-    // 1. ساحة المنافسة
+    // 1. ساحة المنافسة + تحديث شارة اسم المتقدم في الأعلى
     // =========================================================================
     function renderArena() {
       if (!state.user) return;
@@ -2929,6 +3264,21 @@
       const friendShownName = friend
         ? getDisplayNameFor(friend.uid, friend.name)
         : "الطرف الثاني";
+
+      // تحديث اسم المتقدم في الهيدر العلوي دائماً
+      const topLeaderBadge = document.getElementById("topLeaderBadge");
+      const topLeaderText = document.getElementById("topLeaderText");
+      topLeaderBadge.classList.remove("hidden");
+
+      if (myExact === 0 && friendTotal === 0) {
+        topLeaderText.textContent = "بداية السباق";
+      } else if (myExact === friendTotal) {
+        topLeaderText.textContent = "تعادل الآن";
+      } else if (myExact > friendTotal) {
+        topLeaderText.textContent = `المتقدم: ${myPub.name || "حسابي"}`;
+      } else {
+        topLeaderText.textContent = `المتقدم: ${friendShownName}`;
+      }
 
       // عرض الهدفين بوضوح في ساحة المنافسة
       const goalsGrid = document.getElementById("arenaGoalsDualGrid");
@@ -2960,6 +3310,9 @@
       const myNextStage = myPlanObj.timeline.find(s => !s.done);
       const frNextStage = frPlanObj.timeline.find(s => !s.done);
 
+      const myBanksList = state.myVault.banks || [];
+      const frBanksList = normalizeBanksList(friend?.banksSummary);
+
       const cards = [
         {
           isMe: true,
@@ -2969,6 +3322,7 @@
           totalShown: myExact,
           hideExact: false,
           updatedAt: myPub.updatedAt,
+          banks: myBanksList,
           planSnippet: myNextStage
             ? `المرحلة الحالية: ${myNextStage.title}`
             : (myPlanObj.tracks[0] ? `المسار: ${myPlanObj.tracks[0].name}` : "عرض المسارات والتدوينات"),
@@ -2984,6 +3338,7 @@
           totalShown: friendTotal,
           hideExact: friend ? !!friend.hideExact : false,
           updatedAt: friend ? friend.updatedAt : null,
+          banks: frBanksList,
           planSnippet: frNextStage
             ? `المرحلة الحالية: ${frNextStage.title}`
             : (frPlanObj.tracks[0] ? `المسار: ${frPlanObj.tracks[0].name}` : "عرض المسارات والتدوينات"),
@@ -3008,6 +3363,50 @@
         const badgesHtml = c.badges.length
           ? `<div class="ref-badges-row">${c.badges.map(b => `<span class="badge-tag ${b.tone}">${b.text}</span>`).join("")}</div>`
           : "";
+
+        // بناء ملخص البنوك والحسابات لكل طرف
+        let banksBlockHtml = "";
+        if (c.banks && c.banks.length > 0) {
+          const totalAccCount = c.banks.reduce((sum, b) => sum + (b.accounts?.length || 0), 0);
+          banksBlockHtml = `
+            <div class="arena-banks-box">
+              <div class="arena-banks-header" onclick="${c.isMe ? "switchTab('vault')" : ""}">
+                <span>البنوك والحسابات (${c.banks.length} بنك • ${totalAccCount} حساب)</span>
+                ${c.isMe ? `<span style="text-decoration:underline;">إدارة</span>` : ""}
+              </div>
+              <div class="arena-banks-list">
+                ${c.banks.map(b => {
+                  const bSum = (b.accounts || []).reduce((s, a) => s + (Number(a.balance) || 0), 0);
+                  const bSumText = (c.hideExact && !c.isMe) ? "••••" : `${formatNumber(bSum)} ر.س`;
+                  return `
+                    <div class="arena-bank-mini">
+                      <div class="arena-bank-mini-top">
+                        <span>${escapeHtml(b.name)}</span>
+                        <span class="num">${bSumText}</span>
+                      </div>
+                      <div class="arena-acc-pills">
+                        ${(b.accounts || []).length
+                          ? b.accounts.map(a => {
+                              const aBal = (c.hideExact && !c.isMe) ? "••••" : `${formatNumber(a.balance)} ر.س`;
+                              return `<span class="arena-acc-pill">${escapeHtml(a.name)}: <strong class="num">${aBal}</strong></span>`;
+                            }).join("")
+                          : `<span class="arena-acc-pill">بدون حسابات فرعية</span>`
+                        }
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `;
+        } else if (c.isMe) {
+          banksBlockHtml = `
+            <div class="arena-banks-box" style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:0.75rem; color:var(--ink-muted);">لم تُضف بنوك وحسابات بعد</span>
+              <button type="button" class="link-btn" style="font-size:0.74rem;" onclick="switchTab('vault')">+ إضافة بنك</button>
+            </div>
+          `;
+        }
 
         return `
           <div class="glass-card competitor-card ${c.leading ? "leader" : ""}">
@@ -3034,6 +3433,7 @@
             </div>
             <div class="milestones-row">${milesHtml}</div>
             ${badgesHtml}
+            ${banksBlockHtml}
             <div class="plan-preview-box">
               <span class="plan-preview-text">${escapeHtml(c.planSnippet)}</span>
               <button type="button" class="link-btn" onclick="switchTab('plans')">الخطط</button>
@@ -3094,7 +3494,7 @@
     };
 
     // =========================================================================
-    // 2. تبويب القواعد (فقط: الأهداف + القواعد + تحدي الأسبوع)
+    // 2. تبويب القواعد
     // =========================================================================
     function renderRulesTab() {
       if (!state.user) return;
@@ -3103,7 +3503,6 @@
       const friend = getFriendEntry();
       const friendName = friend ? getDisplayNameFor(friend.uid, friend.name) : "الطرف الثاني";
 
-      // 1. الأهداف
       const myWhyArea = document.getElementById("myWhyTextarea");
       if (document.activeElement !== myWhyArea) {
         myWhyArea.value = myPub.whyGoal || "";
@@ -3126,13 +3525,11 @@
         friendWhyBox.classList.add("is-empty");
       }
 
-      // 2. القواعد (بدون وقت محدد)
       const rulesInput = document.getElementById("charterRulesInput");
       if (document.activeElement !== rulesInput) {
         rulesInput.value = state.charter.rules || "";
       }
 
-      // 3. تحدي الأسبوع السريع
       const weeklyInput = document.getElementById("weeklyTargetInput");
       if (document.activeElement !== weeklyInput) {
         weeklyInput.value = state.charter.weeklyTarget || "";
@@ -3241,7 +3638,6 @@
       const frData = normalizePlanData(friend);
       const friendName = friend ? getDisplayNameFor(friend.uid, friend.name) : "الطرف الثاني";
 
-      // الاقتراحات التلقائية من تجارب الطرف الثاني الناجحة
       const friendSucceededTracks = (frData.tracks || []).filter(t => t.status === "success");
       const recsBanner = document.getElementById("crossRecsContainer");
       if (friendSucceededTracks.length > 0) {
@@ -3274,7 +3670,6 @@
         ? `محدّثة ${formatTimeAgo(myPub.planUpdatedAt)}`
         : "مشتركة";
 
-      // 1. تقسيمة الخطة الفعلية (مسارات / براند) + التقييم
       const tracksEl = document.getElementById("myTracksContainer");
       const tagSelect = document.getElementById("newTodoTrackSelect");
       const currentTagVal = tagSelect.value;
@@ -3313,7 +3708,6 @@
         }).join("");
       }
 
-      // 2. قائمة المهام (To-Do List)
       const todosEl = document.getElementById("myTodosContainer");
       const doneCount = pd.todos.filter(t => t.done).length;
       document.getElementById("myTodoProgressTag").textContent = `${doneCount} / ${pd.todos.length}`;
@@ -3335,7 +3729,6 @@
         `).join("");
       }
 
-      // 3. التايم لاين الزمني
       const tlEl = document.getElementById("myTimelineContainer");
       if (!pd.timeline.length) {
         tlEl.innerHTML = `<div class="empty-state" style="padding:10px;">لا توجد مراحل مضافة</div>`;
@@ -3364,7 +3757,6 @@
         `;
       }
 
-      // 4. التدوينات
       const jrEl = document.getElementById("myJournalContainer");
       if (!pd.journal.length) {
         jrEl.innerHTML = `<div class="empty-state" style="padding:10px;">لا توجد تدوينات حالياً</div>`;
@@ -3381,7 +3773,6 @@
         `).join("");
       }
 
-      // عرض خطة وتقييمات الطرف الثاني
       document.getElementById("friendPlanTitle").textContent = `خطة ${friendName}`;
       document.getElementById("friendPlanUpdatedTag").textContent = friend?.planUpdatedAt
         ? `محدّثة ${formatTimeAgo(friend.planUpdatedAt)}`
@@ -3477,7 +3868,6 @@
       }
     }
 
-    // مسارات الخطة وتقييمها
     window.openTrackModal = function() {
       document.getElementById("trackNameInput").value = "";
       document.getElementById("trackTargetInput").value = "";
@@ -3565,7 +3955,6 @@
       showToast("تم حذف المسار");
     };
 
-    // قائمة المهام (To-Do)
     window.addQuickTodo = async function() {
       const input = document.getElementById("newTodoInput");
       const text = input.value.trim();
@@ -3593,7 +3982,6 @@
       await persistMyPlanData();
     };
 
-    // التايم لاين
     window.openTimelineStageModal = function() {
       document.getElementById("tlStageTitle").value = "";
       document.getElementById("tlStageDate").value = "";
@@ -3633,7 +4021,6 @@
       await persistMyPlanData();
     };
 
-    // التدوينات
     window.openJournalModal = function() {
       document.getElementById("journalTitleInput").value = "";
       document.getElementById("journalBodyInput").value = "";
@@ -3666,7 +4053,187 @@
     };
 
     // =========================================================================
-    // 4. تبويب مساحتي: مصاريف الشهر + التنبيه + النسب + الأدوات
+    // 4. نظام البنوك والحسابات المتعددة (في صفحتك وصفحة صديقتك)
+    // =========================================================================
+    async function persistMyBanks(nextBanks) {
+      if (!state.user) return;
+      const uid = state.user.uid;
+      await update(ref(db, `challenge100k/vaults/${uid}`), {
+        banks: nextBanks
+      });
+      await update(ref(db, `challenge100k/public/${uid}`), {
+        banksSummary: nextBanks
+      });
+    }
+
+    function renderMyBanksSection() {
+      const banks = state.myVault.banks || [];
+      const container = document.getElementById("myBanksListContainer");
+      const allTotal = banks.reduce((sum, b) => {
+        return sum + (b.accounts || []).reduce((s, a) => s + (Number(a.balance) || 0), 0);
+      }, 0);
+
+      document.getElementById("allBanksTotalText").textContent = `${formatNumber(allTotal)} ر.س`;
+
+      if (!banks.length) {
+        container.innerHTML = `<div class="empty-state">لا توجد بنوك مضافة — اضغط «+ إضافة بنك» للبدء</div>`;
+        return;
+      }
+
+      container.innerHTML = banks.map((bank, bIdx) => {
+        const accs = bank.accounts || [];
+        const bankTotal = accs.reduce((s, a) => s + (Number(a.balance) || 0), 0);
+        return `
+          <div class="bank-block-card">
+            <div class="bank-block-head">
+              <div class="bank-title-group">
+                <div class="bank-icon-box">${escapeHtml((bank.name || "ب").trim().charAt(0))}</div>
+                <div>
+                  <div class="bank-name-text">${escapeHtml(bank.name)}</div>
+                  <div class="bank-sub-total">${accs.length} حساب • الإجمالي <strong class="num">${formatNumber(bankTotal)}</strong> ر.س</div>
+                </div>
+              </div>
+              <div class="bank-actions-row">
+                <button type="button" class="add-acc-chip-btn" onclick="openAccountModal(${bIdx}, null)">+ حساب</button>
+                <button type="button" class="del-btn" title="حذف البنك" onclick="deleteBank(${bIdx})">✕</button>
+              </div>
+            </div>
+
+            ${accs.length
+              ? accs.map((acc, aIdx) => `
+                  <div class="sub-account-row">
+                    <div class="sub-acc-info">
+                      <span class="sub-acc-name">${escapeHtml(acc.name)}</span>
+                      ${acc.isChallenge ? `<span class="badge-tag green">تحدي</span>` : `<span class="badge-tag">فرعي</span>`}
+                    </div>
+                    <div class="sub-acc-right">
+                      <span class="sub-acc-bal num">${formatNumber(acc.balance)} ر.س</span>
+                      <button type="button" class="icon-mini-btn" title="تعديل" onclick="openAccountModal(${bIdx}, ${aIdx})">✎</button>
+                      <button type="button" class="del-btn" title="حذف الحساب" onclick="deleteBankAccount(${bIdx}, ${aIdx})">✕</button>
+                    </div>
+                  </div>
+                `).join("")
+              : `<div style="font-size:0.78rem; color:var(--ink-muted); text-align:center; padding:6px 0;">لا توجد حسابات داخل هذا البنك بعد</div>`
+            }
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.openAddBankModal = function() {
+      document.getElementById("newBankNameInput").value = "";
+      document.getElementById("addBankModal").classList.add("open");
+      setTimeout(() => document.getElementById("newBankNameInput").focus(), 120);
+    };
+
+    window.pickBankPreset = function(name) {
+      document.getElementById("newBankNameInput").value = name;
+    };
+
+    window.submitNewBank = async function() {
+      const name = document.getElementById("newBankNameInput").value.trim();
+      if (!name) {
+        showToast("أدخل اسم البنك أولاً");
+        return;
+      }
+      const nextBanks = [
+        ...(state.myVault.banks || []),
+        {
+          id: "bank_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+          name,
+          accounts: []
+        }
+      ];
+      document.getElementById("addBankModal").classList.remove("open");
+      await persistMyBanks(nextBanks);
+      showToast(`تمت إضافة ${name}`);
+    };
+
+    window.deleteBank = async function(bIdx) {
+      const nextBanks = [...(state.myVault.banks || [])];
+      nextBanks.splice(bIdx, 1);
+      await persistMyBanks(nextBanks);
+      showToast("تم حذف البنك");
+    };
+
+    window.openAccountModal = function(bIdx, aIdx) {
+      const banks = state.myVault.banks || [];
+      const bank = banks[bIdx];
+      if (!bank) return;
+
+      state.editingBankIdx = bIdx;
+      state.editingAccountIdx = aIdx;
+
+      if (aIdx !== null && bank.accounts?.[aIdx]) {
+        const acc = bank.accounts[aIdx];
+        document.getElementById("bankAccModalTitle").textContent = `تعديل حساب في ${bank.name}`;
+        document.getElementById("accNameInput").value = acc.name;
+        document.getElementById("accBalanceInput").value = acc.balance;
+        document.getElementById("accIsChallengeCheck").checked = !!acc.isChallenge;
+      } else {
+        document.getElementById("bankAccModalTitle").textContent = `إضافة حساب في ${bank.name}`;
+        document.getElementById("accNameInput").value = "";
+        document.getElementById("accBalanceInput").value = "";
+        document.getElementById("accIsChallengeCheck").checked = true;
+      }
+
+      document.getElementById("bankAccountModal").classList.add("open");
+      setTimeout(() => document.getElementById("accNameInput").focus(), 120);
+    };
+
+    window.pickAccountPreset = function(name) {
+      document.getElementById("accNameInput").value = name;
+    };
+
+    window.submitBankAccount = async function() {
+      const bIdx = state.editingBankIdx;
+      const aIdx = state.editingAccountIdx;
+      const nextBanks = JSON.parse(JSON.stringify(state.myVault.banks || []));
+      if (!nextBanks[bIdx]) return;
+
+      const name = document.getElementById("accNameInput").value.trim();
+      if (!name) {
+        showToast("أدخل اسم الحساب");
+        return;
+      }
+      const balance = Math.max(0, Number(document.getElementById("accBalanceInput").value) || 0);
+      const isChallenge = document.getElementById("accIsChallengeCheck").checked;
+
+      if (!Array.isArray(nextBanks[bIdx].accounts)) {
+        nextBanks[bIdx].accounts = [];
+      }
+
+      if (aIdx !== null && nextBanks[bIdx].accounts[aIdx]) {
+        nextBanks[bIdx].accounts[aIdx] = {
+          ...nextBanks[bIdx].accounts[aIdx],
+          name,
+          balance,
+          isChallenge
+        };
+      } else {
+        nextBanks[bIdx].accounts.push({
+          id: "acc_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+          name,
+          balance,
+          isChallenge
+        });
+      }
+
+      document.getElementById("bankAccountModal").classList.remove("open");
+      await persistMyBanks(nextBanks);
+      showToast(aIdx !== null ? "تم تحديث الحساب" : "تمت إضافة الحساب");
+    };
+
+    window.deleteBankAccount = async function(bIdx, aIdx) {
+      const nextBanks = JSON.parse(JSON.stringify(state.myVault.banks || []));
+      if (!nextBanks[bIdx]?.accounts) return;
+      nextBanks[bIdx].accounts.splice(aIdx, 1);
+      await persistMyBanks(nextBanks);
+      showToast("تم حذف الحساب");
+    };
+
+    // =========================================================================
+    // 5. مصاريف الشهر + التنبيه + النسب + الأدوات
     // =========================================================================
     function renderMonthlyExpensesCard() {
       const exp = state.myVault.monthlyExpenses || { monthKey: getCurrentMonthKey(), target: 0, covered: 0 };
@@ -3819,7 +4386,6 @@
       const friend = getFriendEntry();
       const friendName = friend ? getDisplayNameFor(friend.uid, friend.name) : "الطرف الثاني";
 
-      // حاسبة الفارق
       const myExact = state.myVault.exactTotal || 0;
       const friendTotal = friend ? (friend.total || 0) : 0;
       const gap = Math.abs(myExact - friendTotal);
@@ -3835,7 +4401,6 @@
       runGoalSimulator();
       renderQuickSplitTool();
 
-      // سباق المحطات
       const allOps = getAllFeedOpsArray();
       const mySharedOps = allOps.filter(op => op.uid === myUid);
       const friendSharedOps = friend ? allOps.filter(op => op.uid === friend.uid) : [];
@@ -3962,6 +4527,7 @@
       document.getElementById("toggleShareOps").checked = !myPub.hideFeed;
       document.getElementById("toggleHideExact").checked = !!myPub.hideExact;
 
+      renderMyBanksSection();
       renderMonthlyExpensesCard();
       renderAllocationEditor();
       renderVaultTools();
@@ -3997,7 +4563,7 @@
       renderAll();
     };
 
-    // نافذة إضافة / سحب مبلغ مع حساب النسب الفوري وتحديث تغطية مصاريف الشهر تلقائياً
+    // نافذة إضافة / سحب مبلغ مع ربط اختياري بالحساب البنكي
     window.openTxModal = function(type) {
       state.txType = type;
       state.depositMode = "split";
@@ -4009,6 +4575,17 @@
       document.getElementById("txReasonInput").placeholder = isPlus
         ? "مثال: دفعة مشروع تصميم متجر..."
         : "مثال: سحب لسداد التزام طارئ...";
+
+      // تعبئة قائمة الحسابات البنكية المتاحة للاختيار
+      const accSelect = document.getElementById("txTargetAccountSelect");
+      const banks = state.myVault.banks || [];
+      let optionsHtml = `<option value="">بدون تحديد حساب بنكي</option>`;
+      banks.forEach((b, bIdx) => {
+        (b.accounts || []).forEach((a, aIdx) => {
+          optionsHtml += `<option value="${bIdx}:${aIdx}">${escapeHtml(b.name)} — ${escapeHtml(a.name)} (${formatNumber(a.balance)} ر.س)</option>`;
+        });
+      });
+      accSelect.innerHTML = optionsHtml;
 
       const sources = isPlus ? PLUS_SOURCES : MINUS_SOURCES;
       state.txCategory = sources[0];
@@ -4120,6 +4697,26 @@
         }
       }
 
+      // التحقق من وجود حساب بنكي مختار لتحديث رصيده
+      const selectedAccRef = document.getElementById("txTargetAccountSelect").value;
+      const nextBanks = JSON.parse(JSON.stringify(state.myVault.banks || []));
+      let bankAccountLabel = "";
+
+      if (selectedAccRef && selectedAccRef.includes(":")) {
+        const [bStr, aStr] = selectedAccRef.split(":");
+        const bIdx = Number(bStr);
+        const aIdx = Number(aStr);
+        if (nextBanks[bIdx]?.accounts?.[aIdx]) {
+          const targetAcc = nextBanks[bIdx].accounts[aIdx];
+          bankAccountLabel = `${nextBanks[bIdx].name} • ${targetAcc.name}`;
+          if (state.txType === "plus") {
+            targetAcc.balance = (Number(targetAcc.balance) || 0) + finalDepositAmount;
+          } else {
+            targetAcc.balance = Math.max(0, (Number(targetAcc.balance) || 0) - finalDepositAmount);
+          }
+        }
+      }
+
       const btn = document.getElementById("submitTxBtn");
       btn.disabled = true;
 
@@ -4136,6 +4733,7 @@
           amount: finalDepositAmount,
           grossAmount,
           splitPct,
+          bankAccountLabel,
           category: state.txCategory,
           reason,
           imageData: state.pendingImageBase64 || "",
@@ -4148,7 +4746,6 @@
           return item.type === "plus" ? acc + item.amount : acc - item.amount;
         }, 0));
 
-        // تحديث تغطية مصاريف الشهر تلقائياً من الجزء المخصص للمصاريف عند التقسيم
         const curMonth = getCurrentMonthKey();
         const exp = state.myVault.monthlyExpenses || { monthKey: curMonth, target: 0, covered: 0 };
         let nextExp = {
@@ -4168,11 +4765,13 @@
         await update(ref(db, `challenge100k/vaults/${uid}`), {
           exactTotal: newTotal,
           transactions: nextTxs,
-          monthlyExpenses: nextExp
+          monthlyExpenses: nextExp,
+          banks: nextBanks
         });
 
         await update(ref(db, `challenge100k/public/${uid}`), {
           total: newTotal,
+          banksSummary: nextBanks,
           updatedAt: now
         });
 
