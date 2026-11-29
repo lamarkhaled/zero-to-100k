@@ -195,7 +195,7 @@
       }
     }
 
-    /* شريط حالة التحكيم والمنافسة */
+    /* شريط حالة المنافسة */
     .arena-banner {
       display: flex;
       align-items: center;
@@ -381,7 +381,7 @@
       border: 1px solid rgba(21, 128, 61, 0.25);
     }
 
-    /* شريط شارات التحكيم المصغرة */
+    /* شريط الشارات وبطاقة الهدف المصغرة */
     .ref-badges-row {
       display: flex;
       flex-wrap: wrap;
@@ -389,15 +389,35 @@
       margin-top: 10px;
     }
 
+    .why-goal-pill {
+      margin-top: 10px;
+      padding: 7px 11px;
+      border-radius: 11px;
+      background: rgba(17, 17, 17, 0.035);
+      border-right: 2.5px solid var(--accent-dark);
+      font-size: 0.78rem;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .why-goal-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .plan-preview-box {
       margin-top: 10px;
-      padding-top: 10px;
+      padding-top: 9px;
       border-top: 1px dashed rgba(17, 17, 17, 0.1);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--ink-secondary);
     }
 
@@ -678,7 +698,7 @@
       color: var(--ink-primary);
     }
 
-    /* أدوات التحكيم */
+    /* أدوات القواعد والتنافس */
     .stat-mini-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -695,7 +715,7 @@
     }
 
     .stat-mini-val {
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 700;
       color: var(--ink-primary);
     }
@@ -731,7 +751,56 @@
       font-weight: 600;
     }
 
-    /* صفحة الخطط */
+    /* تحدي الأسبوع السريع */
+    .sprint-player-row {
+      margin-top: 10px;
+    }
+
+    .sprint-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.81rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .sprint-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(17, 17, 17, 0.07);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .sprint-fill {
+      height: 100%;
+      background: var(--accent-dark);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .sprint-fill.alt {
+      background: #52525B;
+    }
+
+    /* جدول سباق المحطات */
+    .milestone-race-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(17, 17, 17, 0.06);
+      margin-bottom: 6px;
+      font-size: 0.81rem;
+    }
+
+    .milestone-race-row:last-child {
+      margin-bottom: 0;
+    }
+
+    /* صفحة الخطط والهدف */
     .paper-textarea {
       width: 100%;
       min-height: 220px;
@@ -1283,7 +1352,7 @@
     <!-- الهيدر -->
     <header class="topbar">
       <div class="brand">
-        <span class="brand-eyebrow">ZERO TO 100K • ARBITRATION</span>
+        <span class="brand-eyebrow">ZERO TO 100K</span>
         <div class="brand-title">صفر إلى 100</div>
         <svg class="sketch-underline" viewBox="0 0 140 10" fill="none">
           <path d="M2 7.5C38 3.2 96 2.5 138 6.8" stroke="#111111" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
@@ -1334,7 +1403,7 @@
       <div class="glass-card paper-note-corner">
         <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 6px;">إعداد الملف الشخصي</h2>
         <p style="font-size: 0.83rem; color: var(--ink-secondary); margin-bottom: 16px;">
-          أدخل الاسم الذي سيظهر في لوحة التحدي والتحكيم.
+          أدخل الاسم الذي سيظهر في لوحة التحدي.
         </p>
 
         <div class="input-group">
@@ -1354,8 +1423,8 @@
         <div class="glass-card arena-banner paper-note-corner">
           <div>
             <div class="arena-status-label">
-              <span>حالة التحكيم الآن</span>
-              <span class="badge-tag" id="arenaDeadlineBadge">بدون موعد نهائي</span>
+              <span>حالة المنافسة الآن</span>
+              <span class="badge-tag" id="arenaDeadlineBadge">سباق 100K</span>
             </div>
             <div class="arena-status-main" id="leaderHeadline">بداية التحدي</div>
           </div>
@@ -1384,7 +1453,7 @@
           <div class="col-stack">
             <div class="section-head">
               <div class="section-title" id="friendFeedHeading">آخر عمليات الطرف الثاني</div>
-              <span class="badge-tag">تحكيم وتدقيق</span>
+              <span class="badge-tag">مراجعة وتدقيق</span>
             </div>
             <div class="glass-card" id="friendPublicFeedContainer">
               <div class="empty-state">لا توجد عمليات مسجلة</div>
@@ -1393,13 +1462,39 @@
         </div>
       </main>
 
-      <!-- التبويب 2: التحكيم والأدوات -->
-      <section id="view-referee" class="hidden">
+      <!-- التبويب 2: القواعد وأدوات التنافس -->
+      <section id="view-rules" class="hidden">
+
+        <!-- 1. هدفنا: ليش بنجمع؟ -->
+        <div class="section-head" style="margin-top:0;">
+          <div class="section-title">هدفنا: ليش بنجمع الـ 100 ألف؟</div>
+          <span class="badge-tag">الدافع المشترك</span>
+        </div>
         <div class="two-col-grid">
-          <!-- ميثاق التحكيم والموعد النهائي -->
+          <div class="glass-card paper-note-corner">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+              <h3 style="font-size: 0.96rem; font-weight: 700;">هدفي (ليش أجمع؟)</h3>
+              <span class="badge-tag" id="myWhyUpdatedTag">يظهر للطرف الثاني</span>
+            </div>
+            <textarea id="myWhyTextarea" class="paper-textarea" style="min-height:115px;" placeholder="مثال: أجمع هذا المبلغ لتأسيس مشروعي الخاص وتحقيق استقلالي المالي..."></textarea>
+            <button type="button" class="btn btn-primary btn-sm" style="margin-top: 10px;" onclick="saveMyWhyGoal()">حفظ هدفي</button>
+          </div>
+
+          <div class="glass-card paper-note-corner">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+              <h3 style="font-size: 0.96rem; font-weight: 700;" id="friendWhyTitle">هدف الطرف الثاني</h3>
+              <span class="badge-tag" id="friendWhyUpdatedTag">مشترك</span>
+            </div>
+            <div id="friendWhyContent" class="friend-plan-sheet is-empty" style="min-height:115px;">لا يوجد هدف مسجل حالياً.</div>
+          </div>
+        </div>
+
+        <!-- 2. قواعد التحدي + تحدي الأسبوع السريع -->
+        <div class="two-col-grid">
+          <!-- قواعد التحدي والجدول الزمني -->
           <div class="glass-card paper-note-corner">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
-              <h3 style="font-size: 1rem; font-weight: 700;">ميثاق التحكيم والجدول الزمني</h3>
+              <h3 style="font-size: 1rem; font-weight: 700;">قواعد التحدي والجدول الزمني</h3>
               <span class="badge-tag" id="charterStatusTag">قيد المراجعة</span>
             </div>
 
@@ -1409,24 +1504,68 @@
             </div>
 
             <div class="input-group">
-              <label class="input-label">قوانين التحدي والجزاءات المتفق عليها</label>
+              <label class="input-label">القواعد والالتزامات المتفق عليها</label>
               <textarea id="charterRulesInput" class="paper-textarea" style="min-height:135px;" placeholder="مثال:&#10;1. إرفاق إثبات لكل إيداع يتجاوز 1,000 ريال.&#10;2. يمنع السحب إلا لظرف طارئ وبموافقة الطرفين.&#10;3. الفائز يحصل على مكافأة متفق عليها..."></textarea>
             </div>
 
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-              <button type="button" class="btn btn-outline" onclick="saveCharter()">حفظ الميثاق</button>
-              <button type="button" class="btn btn-primary" id="approveCharterBtn" onclick="toggleApproveCharter()">اعتماد الميثاق ✓</button>
+              <button type="button" class="btn btn-outline" onclick="saveRulesCharter()">حفظ القواعد</button>
+              <button type="button" class="btn btn-primary" id="approveCharterBtn" onclick="toggleApproveRules()">اعتماد القواعد ✓</button>
             </div>
 
             <div class="charter-approvals" id="charterApprovalsGrid"></div>
           </div>
 
-          <!-- مؤشر السرعة والالتزام (Pace Referee) + محاكي الوصول -->
+          <!-- أدوات التنافس (تحدي الأسبوع + حاسبة الفارق) -->
           <div class="col-stack">
+            <!-- تحدي الأسبوع السريع -->
             <div class="glass-card paper-note-corner">
-              <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 4px;">حكم الالتزام والسرعة</h3>
-              <p style="font-size: 0.78rem; color: var(--ink-secondary); margin-bottom: 10px;" id="paceSummaryText">
-                حدد الموعد النهائي في الميثاق لحساب المعدل اليومي والشهري المطلوب تلقائياً.
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+                <h3 style="font-size: 1rem; font-weight: 700;">تحدي الأسبوع السريع</h3>
+                <span class="badge-tag green">آخر 7 أيام</span>
+              </div>
+              <p style="font-size: 0.77rem; color: var(--ink-secondary); margin-bottom: 10px;">
+                حددوا هدفاً أسبوعياً مشتركاً؛ يحسب المؤشر إيداعات آخر 7 أيام تلقائياً.
+              </p>
+              <div style="display:flex; gap:8px; margin-bottom:10px;">
+                <input type="number" id="weeklyTargetInput" class="input-field num" style="min-height:40px;" placeholder="هدف الأسبوع بالريال (مثال: 2000)" />
+                <button type="button" class="btn btn-primary btn-sm" style="width:auto; min-height:40px;" onclick="saveWeeklyTarget()">تحديد</button>
+              </div>
+              <div id="weeklySprintBars"></div>
+            </div>
+
+            <!-- حاسبة الفارق التنافسي -->
+            <div class="glass-card">
+              <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 6px;">حاسبة الفارق واللحاق</h3>
+              <p style="font-size: 0.81rem; color: var(--ink-secondary); margin-bottom: 10px;" id="gapStatusSummary">
+                تحليل الفارق الحالي بين المتنافسين.
+              </p>
+              <div class="input-group" style="margin-bottom:8px;">
+                <label class="input-label">لو تم إيداع مبلغ إضافي أسبوعياً قدره (ر.س):</label>
+                <input type="number" id="catchupWeeklyInput" class="input-field num" placeholder="مثال: 1500" oninput="runCatchupCalculator()" />
+              </div>
+              <div id="catchupResultText" style="font-size: 0.82rem; font-weight: 600; color: var(--ink-primary);"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. سباق المحطات + مؤشر السرعة والمحاكي -->
+        <div class="two-col-grid">
+          <!-- سباق المحطات (من وصل أولاً) -->
+          <div class="glass-card">
+            <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 4px;">سباق المحطات (الأسبقية)</h3>
+            <p style="font-size: 0.77rem; color: var(--ink-secondary); margin-bottom: 12px;">
+              يوضح من وصل لكل محطة مالية أولاً بناءً على سجل العمليات.
+            </p>
+            <div id="milestoneRaceList"></div>
+          </div>
+
+          <!-- مؤشر السرعة والمحاكي وحاسبة النسب -->
+          <div class="col-stack">
+            <div class="glass-card">
+              <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 4px;">مؤشر الالتزام والسرعة</h3>
+              <p style="font-size: 0.78rem; color: var(--ink-secondary); margin-bottom: 8px;" id="paceSummaryText">
+                حدد الموعد النهائي في القواعد لحساب المعدل اليومي والشهري المطلوب.
               </p>
 
               <div class="stat-mini-grid">
@@ -1444,17 +1583,17 @@
                 </div>
               </div>
 
-              <div style="border-top: 1px dashed rgba(17,17,17,0.12); padding-top: 12px; margin-top: 10px;">
+              <div style="border-top: 1px dashed rgba(17,17,17,0.12); padding-top: 10px; margin-top: 8px;">
                 <label class="input-label">محاكي الوصول: لو تم إدخال هذا المبلغ شهرياً (ر.س)</label>
                 <input type="number" id="simMonthlyInput" class="input-field num" placeholder="مثال: 8000" oninput="runGoalSimulator()" />
-                <div id="simResultText" style="font-size: 0.82rem; font-weight: 600; color: var(--ink-primary); margin-top: 8px;"></div>
+                <div id="simResultText" style="font-size: 0.82rem; font-weight: 600; color: var(--ink-primary); margin-top: 7px;"></div>
               </div>
             </div>
 
             <!-- حاسبة تقسيم النسب الفورية -->
             <div class="glass-card">
               <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
-                <h3 style="font-size: 1rem; font-weight: 700;">حاسبة تقسيم الدخل السريعة</h3>
+                <h3 style="font-size: 0.96rem; font-weight: 700;">حاسبة تقسيم الدخل السريعة</h3>
                 <button type="button" class="link-btn" onclick="switchTab('vault')">تعديل النسب</button>
               </div>
               <div class="input-group" style="margin-bottom:8px;">
@@ -1467,10 +1606,10 @@
 
         <div class="glass-card" style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
           <div>
-            <div style="font-size:0.92rem; font-weight:700;">كشف التحكيم الرسمي</div>
-            <div style="font-size:0.78rem; color:var(--ink-secondary);">نسخ ملخص النتائج، النسب، وحالة الاعتماد لمشاركته.</div>
+            <div style="font-size:0.92rem; font-weight:700;">ملخص التحدي للمشاركة</div>
+            <div style="font-size:0.78rem; color:var(--ink-secondary);">نسخ النتائج الحالية، النسب، والموعد النهائي بضغطة واحدة.</div>
           </div>
-          <button type="button" class="btn btn-primary" style="width:auto;" onclick="copyRefereeReport()">نسخ تقرير التحكيم</button>
+          <button type="button" class="btn btn-primary" style="width:auto;" onclick="copyChallengeReport()">نسخ ملخص التحدي</button>
         </div>
       </section>
 
@@ -1613,7 +1752,7 @@
   <!-- شريط التنقل السفلي -->
   <nav class="bottom-nav hidden" id="bottomNav" aria-label="التنقل الرئيسي">
     <button type="button" class="nav-btn active" id="nav-arena" onclick="switchTab('arena')">المنافسة</button>
-    <button type="button" class="nav-btn" id="nav-referee" onclick="switchTab('referee')">التحكيم</button>
+    <button type="button" class="nav-btn" id="nav-rules" onclick="switchTab('rules')">القواعد</button>
     <button type="button" class="nav-btn" id="nav-plans" onclick="switchTab('plans')">الخطط</button>
     <button type="button" class="nav-btn" id="nav-vault" onclick="switchTab('vault')">مساحتي</button>
     <button type="button" class="nav-btn" id="nav-settings" onclick="switchTab('settings')">الإعدادات</button>
@@ -1699,13 +1838,13 @@
     </div>
   </div>
 
-  <!-- نافذة ملاحظة التحكيم / المراجعة على عملية -->
+  <!-- نافذة ملاحظة المراجعة على عملية -->
   <div class="modal-backdrop" id="auditModal" onclick="closeModalOnBackdrop(event, 'auditModal')">
     <div class="bottom-sheet">
       <div class="sheet-handle"></div>
-      <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 6px;">طلب مراجعة / توضيح تحكيمي</h3>
+      <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 6px;">طلب مراجعة / توضيح</h3>
       <p style="font-size: 0.8rem; color: var(--ink-secondary); margin-bottom: 14px;">
-        اكتب ملاحظة التحكيم لتظهر على العملية في لوحة المنافسة.
+        اكتب ملاحظة المراجعة لتظهر على العملية في لوحة المنافسة.
       </p>
 
       <div class="input-group">
@@ -1790,6 +1929,7 @@
       charter: {
         deadline: "",
         rules: "",
+        weeklyTarget: 0,
         approvals: {}
       },
       txType: "plus",
@@ -2040,6 +2180,7 @@
           state.charter = {
             deadline: val.charter?.deadline || "",
             rules: val.charter?.rules || "",
+            weeklyTarget: Number(val.charter?.weeklyTarget) || 0,
             approvals: val.charter?.approvals || {}
           };
         }
@@ -2080,6 +2221,8 @@
         hideFeed: false,
         plan: "",
         planUpdatedAt: null,
+        whyGoal: "",
+        whyUpdatedAt: null,
         updatedAt: Date.now()
       });
       showToast(`أهلاً ${name}`);
@@ -2103,7 +2246,7 @@
       return Object.values(state.feedOps || {}).sort((a, b) => (b.ts || 0) - (a.ts || 0));
     }
 
-    function computeRefereeBadges(total, opsList) {
+    function computeCompetitorBadges(total, opsList) {
       const badges = [];
       if (opsList.length > 0) badges.push({ text: "نشط", tone: "" });
       if (total >= 10000) badges.push({ text: "نادي 10K", tone: "green" });
@@ -2117,16 +2260,40 @@
       return badges.slice(0, 4);
     }
 
+    function getMilestoneCrossings(opsList, currentTotal) {
+      const sortedAsc = [...opsList].sort((a, b) => (a.ts || 0) - (b.ts || 0));
+      let running = 0;
+      const crossedAt = {};
+      for (const op of sortedAsc) {
+        running += op.type === "minus" ? -(Number(op.amount) || 0) : (Number(op.amount) || 0);
+        if (running < 0) running = 0;
+        for (const m of MILESTONES) {
+          if (!crossedAt[m] && running >= m) {
+            crossedAt[m] = op.ts || Date.now();
+          }
+        }
+      }
+      for (const m of MILESTONES) {
+        if (currentTotal >= m && !crossedAt[m]) {
+          crossedAt[m] = Number.MAX_SAFE_INTEGER;
+        }
+        if (currentTotal < m) {
+          delete crossedAt[m];
+        }
+      }
+      return crossedAt;
+    }
+
     function renderAll() {
       if (!state.user) return;
       renderArena();
-      renderRefereeTools();
+      renderRulesAndTools();
       renderPlans();
       renderVault();
       renderSettings();
     }
 
-    // بناء بطاقة عملية واحدة (مع حالة التحكيم)
+    // بناء بطاقة عملية واحدة
     function renderOperationCardHtml(item, options = {}) {
       const { allowDelete = false, allowAudit = false } = options;
       const isPlus = item.type !== "minus";
@@ -2140,7 +2307,7 @@
       if (item.auditStatus === "verified") {
         auditBadgeHtml = `<span class="audit-pill verified">معتمد ✓</span>`;
       } else if (item.auditStatus === "flagged") {
-        auditBadgeHtml = `<span class="audit-pill flagged">مراجعة تحكيمية</span>`;
+        auditBadgeHtml = `<span class="audit-pill flagged">بانتظار التوضيح</span>`;
       }
 
       const auditButtonsHtml = allowAudit ? `
@@ -2183,7 +2350,7 @@
             ` : ""}
             ${item.auditComment ? `
               <div class="op-detail-row" style="margin-top:4px; color:var(--accent-amber);">
-                <span class="op-detail-label" style="color:var(--accent-amber);">ملاحظة التحكيم:</span>
+                <span class="op-detail-label" style="color:var(--accent-amber);">ملاحظة المراجعة:</span>
                 <span class="op-detail-val" style="color:var(--accent-amber);">${escapeHtml(item.auditComment)}</span>
               </div>
             ` : ""}
@@ -2223,7 +2390,7 @@
         const daysLeft = Math.ceil((new Date(state.charter.deadline) - new Date()) / 86400000);
         deadlineBadge.textContent = daysLeft > 0 ? `متبقي ${daysLeft} يوم` : "انتهت المدة";
       } else {
-        deadlineBadge.textContent = "تحكيم مباشر";
+        deadlineBadge.textContent = "سباق 100K";
       }
 
       const isMeLeading = myExact > friendTotal;
@@ -2238,10 +2405,11 @@
           totalShown: myExact,
           hideExact: false,
           updatedAt: myPub.updatedAt,
+          whyGoal: myPub.whyGoal || "",
           planSnippet: myPub.plan ? myPub.plan.split("\n")[0] : "لا توجد خطة حالياً",
           leading: isMeLeading,
           hasNickname: false,
-          badges: computeRefereeBadges(myExact, mySharedOps)
+          badges: computeCompetitorBadges(myExact, mySharedOps)
         },
         {
           isMe: false,
@@ -2251,10 +2419,11 @@
           totalShown: friendTotal,
           hideExact: friend ? !!friend.hideExact : false,
           updatedAt: friend ? friend.updatedAt : null,
+          whyGoal: friend?.whyGoal || "",
           planSnippet: friend?.plan ? friend.plan.split("\n")[0] : "لا توجد خطة حالياً",
           leading: isFriendLeading,
           hasNickname: !!(friend && state.myVault.friendNickname),
-          badges: computeRefereeBadges(friendTotal, friendSharedOps)
+          badges: computeCompetitorBadges(friendTotal, friendSharedOps)
         }
       ];
 
@@ -2272,6 +2441,13 @@
 
         const badgesHtml = c.badges.length
           ? `<div class="ref-badges-row">${c.badges.map(b => `<span class="badge-tag ${b.tone}">${b.text}</span>`).join("")}</div>`
+          : "";
+
+        const whyHtml = c.whyGoal
+          ? `<div class="why-goal-pill">
+               <span class="why-goal-text"><strong>الهدف:</strong> ${escapeHtml(c.whyGoal)}</span>
+               <button type="button" class="link-btn" style="flex-shrink:0;" onclick="switchTab('rules')">التفاصيل</button>
+             </div>`
           : "";
 
         return `
@@ -2299,6 +2475,7 @@
             </div>
             <div class="milestones-row">${milesHtml}</div>
             ${badgesHtml}
+            ${whyHtml}
             <div class="plan-preview-box">
               <span class="plan-preview-text">الخطة: ${escapeHtml(c.planSnippet)}</span>
               <button type="button" class="link-btn" onclick="switchTab('plans')">عرض الخطط</button>
@@ -2340,7 +2517,7 @@
       }
     }
 
-    // إجراءات التحكيم على عمليات الطرف الثاني
+    // إجراءات المراجعة على عمليات الطرف الثاني
     window.verifyOperation = async function(opId) {
       if (!state.user || !state.feedOps[opId]) return;
       const current = state.feedOps[opId].auditStatus;
@@ -2365,20 +2542,44 @@
       const comment = document.getElementById("auditCommentInput").value.trim();
       await update(ref(db, `challenge100k/feed/ops/${opId}`), {
         auditStatus: "flagged",
-        auditComment: comment || "طلب مراجعة وتوضيح"
+        auditComment: comment || "طلب توضيح إضافي"
       });
       document.getElementById("auditModal").classList.remove("open");
       showToast("تم تسجيل ملاحظة المراجعة");
     };
 
-    // تبويب التحكيم والأدوات
-    function renderRefereeTools() {
+    // تبويب القواعد وأدوات التنافس
+    function renderRulesAndTools() {
       if (!state.user) return;
       const myUid = state.user.uid;
       const myPub = state.publicProfiles[myUid] || { name: "الطرف الأول" };
       const friend = getFriendEntry();
       const friendName = friend ? getDisplayNameFor(friend.uid, friend.name) : "الطرف الثاني";
 
+      // 1. هدفنا: ليش بنجمع؟
+      const myWhyArea = document.getElementById("myWhyTextarea");
+      if (document.activeElement !== myWhyArea) {
+        myWhyArea.value = myPub.whyGoal || "";
+      }
+      document.getElementById("myWhyUpdatedTag").textContent = myPub.whyUpdatedAt
+        ? `محدّث ${formatTimeAgo(myPub.whyUpdatedAt)}`
+        : "يظهر للطرف الثاني";
+
+      document.getElementById("friendWhyTitle").textContent = `هدف ${friendName}`;
+      document.getElementById("friendWhyUpdatedTag").textContent = friend?.whyUpdatedAt
+        ? `محدّث ${formatTimeAgo(friend.whyUpdatedAt)}`
+        : "مشترك";
+
+      const friendWhyBox = document.getElementById("friendWhyContent");
+      if (friend?.whyGoal) {
+        friendWhyBox.textContent = friend.whyGoal;
+        friendWhyBox.classList.remove("is-empty");
+      } else {
+        friendWhyBox.textContent = "لا يوجد هدف مسجل حالياً.";
+        friendWhyBox.classList.add("is-empty");
+      }
+
+      // 2. قواعد التحدي والجدول الزمني
       const deadlineInput = document.getElementById("charterDeadlineInput");
       const rulesInput = document.getElementById("charterRulesInput");
       if (document.activeElement !== deadlineInput) {
@@ -2401,7 +2602,7 @@
         statusTag.className = "badge-tag";
       }
 
-      document.getElementById("approveCharterBtn").textContent = myApproved ? "إلغاء اعتمادي" : "اعتماد الميثاق ✓";
+      document.getElementById("approveCharterBtn").textContent = myApproved ? "إلغاء اعتمادي" : "اعتماد القواعد ✓";
 
       document.getElementById("charterApprovalsGrid").innerHTML = `
         <div class="approval-box ${myApproved ? "approved" : ""}">
@@ -2414,7 +2615,92 @@
         </div>
       `;
 
+      // 3. تحدي الأسبوع السريع (آخر 7 أيام)
+      const weeklyInput = document.getElementById("weeklyTargetInput");
+      if (document.activeElement !== weeklyInput) {
+        weeklyInput.value = state.charter.weeklyTarget || "";
+      }
+
+      const sevenDaysAgo = Date.now() - 7 * 86400000;
+      const myWeekSum = (state.myVault.transactions || [])
+        .filter(t => t.type === "plus" && (t.ts || 0) >= sevenDaysAgo)
+        .reduce((acc, t) => acc + (Number(t.amount) || 0), 0);
+
+      const allOps = getAllFeedOpsArray();
+      const friendWeekSum = friend
+        ? allOps
+            .filter(op => op.uid === friend.uid && op.type === "plus" && (op.ts || 0) >= sevenDaysAgo)
+            .reduce((acc, op) => acc + (Number(op.amount) || 0), 0)
+        : 0;
+
+      const wTarget = state.charter.weeklyTarget || 0;
+      const sprintContainer = document.getElementById("weeklySprintBars");
+      if (wTarget > 0) {
+        const myWPct = Math.min(100, (myWeekSum / wTarget) * 100);
+        const frWPct = Math.min(100, (friendWeekSum / wTarget) * 100);
+        sprintContainer.innerHTML = `
+          <div class="sprint-player-row">
+            <div class="sprint-row-head">
+              <span>${escapeHtml(myPub.name)}</span>
+              <span class="num">${formatNumber(myWeekSum)} / ${formatNumber(wTarget)} ر.س (${myWPct.toFixed(0)}%)</span>
+            </div>
+            <div class="sprint-track"><div class="sprint-fill" style="width:${myWPct}%"></div></div>
+          </div>
+          <div class="sprint-player-row">
+            <div class="sprint-row-head">
+              <span>${escapeHtml(friendName)}</span>
+              <span class="num">${formatNumber(friendWeekSum)} / ${formatNumber(wTarget)} ر.س (${frWPct.toFixed(0)}%)</span>
+            </div>
+            <div class="sprint-track"><div class="sprint-fill alt" style="width:${frWPct}%"></div></div>
+          </div>
+        `;
+      } else {
+        sprintContainer.innerHTML = `
+          <div style="font-size:0.78rem; color:var(--ink-muted); padding-top:4px;">
+            إيداع آخر 7 أيام: ${escapeHtml(myPub.name)} (<span class="num">${formatNumber(myWeekSum)}</span> ر.س) • ${escapeHtml(friendName)} (<span class="num">${formatNumber(friendWeekSum)}</span> ر.س)
+          </div>
+        `;
+      }
+
+      // 4. حاسبة الفارق التنافسي
       const myExact = state.myVault.exactTotal || 0;
+      const friendTotal = friend ? (friend.total || 0) : 0;
+      const gap = Math.abs(myExact - friendTotal);
+      const gapSummary = document.getElementById("gapStatusSummary");
+      if (gap === 0) {
+        gapSummary.textContent = "الرصيد متساوٍ حالياً بين الطرفين — أي إيداع جديد يمنح الصدارة.";
+      } else if (myExact > friendTotal) {
+        gapSummary.textContent = `أنت في الصدارة بفارق ${formatNumber(gap)} ريال عن ${friendName}.`;
+      } else {
+        gapSummary.textContent = `الفارق الحالي ${formatNumber(gap)} ريال لصالح ${friendName}.`;
+      }
+      runCatchupCalculator();
+
+      // 5. سباق المحطات (الأسبقية)
+      const mySharedOps = allOps.filter(op => op.uid === myUid);
+      const friendSharedOps = friend ? allOps.filter(op => op.uid === friend.uid) : [];
+      const myCross = getMilestoneCrossings(mySharedOps.length ? mySharedOps : (state.myVault.transactions || []), myExact);
+      const frCross = friend ? getMilestoneCrossings(friendSharedOps, friendTotal) : {};
+
+      document.getElementById("milestoneRaceList").innerHTML = MILESTONES.map(m => {
+        const label = m === 100000 ? "100,000 ر.س" : `${formatNumber(m)} ر.س`;
+        const tMe = myCross[m];
+        const tFr = frCross[m];
+        let winnerHtml = `<span class="badge-tag">قيد السباق</span>`;
+        if (tMe && (!tFr || tMe <= tFr)) {
+          winnerHtml = `<span class="badge-tag green">الأسبق: ${escapeHtml(myPub.name)} ✓</span>`;
+        } else if (tFr) {
+          winnerHtml = `<span class="badge-tag amber">الأسبق: ${escapeHtml(friendName)} ✓</span>`;
+        }
+        return `
+          <div class="milestone-race-row">
+            <strong class="num">${label}</strong>
+            ${winnerHtml}
+          </div>
+        `;
+      }).join("");
+
+      // 6. مؤشر السرعة والالتزام
       const remaining = Math.max(0, GOAL_AMOUNT - myExact);
       if (state.charter.deadline) {
         const today = new Date();
@@ -2434,13 +2720,58 @@
         document.getElementById("paceDaysLeft").textContent = "—";
         document.getElementById("paceDailyReq").textContent = "—";
         document.getElementById("paceMonthlyReq").textContent = "—";
-        document.getElementById("paceSummaryText").textContent = "حدد الموعد النهائي في الميثاق لحساب المعدل اليومي والشهري المطلوب تلقائياً.";
+        document.getElementById("paceSummaryText").textContent = "حدد الموعد النهائي في القواعد لحساب المعدل اليومي والشهري المطلوب.";
       }
 
       renderQuickSplitTool();
     }
 
-    window.saveCharter = async function() {
+    window.saveMyWhyGoal = async function() {
+      if (!state.user) return;
+      const uid = state.user.uid;
+      const whyText = document.getElementById("myWhyTextarea").value.trim();
+      await update(ref(db, `challenge100k/public/${uid}`), {
+        whyGoal: whyText,
+        whyUpdatedAt: Date.now()
+      });
+      showToast("تم حفظ هدفك ومشاركته");
+    };
+
+    window.saveWeeklyTarget = async function() {
+      if (!state.user) return;
+      const val = Number(document.getElementById("weeklyTargetInput").value);
+      if (!val || val <= 0) {
+        showToast("أدخل مبلغاً صحيحاً لهدف الأسبوع");
+        return;
+      }
+      await update(ref(db, "challenge100k/feed/charter"), {
+        weeklyTarget: val
+      });
+      showToast("تم تحديث تحدي الأسبوع");
+    };
+
+    window.runCatchupCalculator = function() {
+      const weeklyExtra = Number(document.getElementById("catchupWeeklyInput").value);
+      const out = document.getElementById("catchupResultText");
+      if (!weeklyExtra || weeklyExtra <= 0) {
+        out.textContent = "";
+        return;
+      }
+      const friend = getFriendEntry();
+      const myExact = state.myVault.exactTotal || 0;
+      const friendTotal = friend ? (friend.total || 0) : 0;
+      const gap = Math.abs(myExact - friendTotal);
+
+      if (myExact >= friendTotal) {
+        const afterMonth = gap + weeklyExtra * 4;
+        out.textContent = `بعد 4 أسابيع سيرتفع فارق صدارتك إلى ${formatNumber(afterMonth)} ريال.`;
+      } else {
+        const weeksToPass = Math.ceil((gap + 1) / weeklyExtra);
+        out.textContent = `يلزمك ${weeksToPass} أسبوع بهذا المعدل لتجاوز الفارق وتصدر السباق.`;
+      }
+    };
+
+    window.saveRulesCharter = async function() {
       if (!state.user) return;
       const deadline = document.getElementById("charterDeadlineInput").value;
       const rules = document.getElementById("charterRulesInput").value.trim();
@@ -2449,17 +2780,17 @@
         rules,
         approvals: {}
       });
-      showToast("تم حفظ الميثاق وتحديث البنود");
+      showToast("تم حفظ القواعد وتحديث البنود");
     };
 
-    window.toggleApproveCharter = async function() {
+    window.toggleApproveRules = async function() {
       if (!state.user) return;
       const uid = state.user.uid;
       const current = !!(state.charter.approvals || {})[uid];
       await update(ref(db, "challenge100k/feed/charter/approvals"), {
         [uid]: current ? null : Date.now()
       });
-      showToast(current ? "تم إلغاء الاعتماد" : "تم اعتماد ميثاق التحكيم ✓");
+      showToast(current ? "تم إلغاء الاعتماد" : "تم اعتماد القواعد ✓");
     };
 
     window.runGoalSimulator = function() {
@@ -2504,7 +2835,7 @@
       `;
     };
 
-    window.copyRefereeReport = async function() {
+    window.copyChallengeReport = async function() {
       if (!state.user) return;
       const myPub = state.publicProfiles[state.user.uid] || { name: "الطرف الأول" };
       const friend = getFriendEntry();
@@ -2513,7 +2844,7 @@
       const friendTotal = friend ? (friend.total || 0) : 0;
 
       const report = [
-        "📋 تقرير تحكيم تحدي صفر إلى 100 (Zero to 100K)",
+        "📋 ملخص تحدي صفر إلى 100 (Zero to 100K)",
         `• ${myPub.name}: ${formatNumber(myTotal)} ر.س (${((myTotal / GOAL_AMOUNT) * 100).toFixed(1)}%)`,
         `• ${friendName}: ${friend?.hideExact ? "مخفي" : formatNumber(friendTotal) + " ر.س"} (${((friendTotal / GOAL_AMOUNT) * 100).toFixed(1)}%)`,
         state.charter.deadline ? `• الموعد النهائي: ${state.charter.deadline}` : ""
@@ -2521,7 +2852,7 @@
 
       try {
         await navigator.clipboard.writeText(report);
-        showToast("تم نسخ تقرير التحكيم");
+        showToast("تم نسخ ملخص التحدي");
       } catch (e) {
         showToast("تعذر النسخ التلقائي");
       }
@@ -2671,7 +3002,7 @@
     }
 
     window.switchTab = function(tab) {
-      ["arena", "referee", "plans", "vault", "settings"].forEach(t => {
+      ["arena", "rules", "plans", "vault", "settings"].forEach(t => {
         document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tab);
         document.getElementById(`nav-${t}`).classList.toggle("active", t === tab);
       });
