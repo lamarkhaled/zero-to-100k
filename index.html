@@ -2719,7 +2719,7 @@
       </div>
 
       <div class="input-group" id="txTargetBankGroup">
-        <label class="input-label">الحساب البنكي المرتبط (اختياري — يحدث رصيده تلقائياً)</label>
+        <label class="input-label">الحساب البنكي المرتبط (اختياري) — العملية على حساب غير «تحدي» ما تظهر لصاحبك ولا تُحسب في نسبة التحدي</label>
         <select id="txTargetAccountSelect" class="input-field">
           <option value="">بدون تحديد حساب بنكي</option>
         </select>
@@ -3285,6 +3285,21 @@
       }));
     }
 
+    // الحسابات المعروضة للمنافس: حسابات «التحدي» فقط
+    function challengeOnlyBanks(banks) {
+      return (Array.isArray(banks) ? banks : [])
+        .map(b => ({ ...b, accounts: (b.accounts || []).filter(a => a && a.isChallenge) }))
+        .filter(b => b.accounts.length > 0);
+    }
+
+    function isPrivateAccountSelected() {
+      const ref_ = document.getElementById("txTargetAccountSelect").value;
+      if (!ref_ || !ref_.includes(":")) return false;
+      const [b, a] = ref_.split(":").map(Number);
+      const acc = (state.myVault.banks || [])[b]?.accounts?.[a];
+      return !!acc && !acc.isChallenge;
+    }
+
     function attachDatabaseListeners(uid) {
       if (state.listenersAttached) return;
       state.listenersAttached = true;
@@ -3386,7 +3401,7 @@
         total: state.myVault.exactTotal || 0,
         hideExact: false,
         hideFeed: false,
-        banksSummary: state.myVault.banks || [],
+        banksSummary: challengeOnlyBanks(state.myVault.banks),
         planData: { tracks: [], todos: [], timeline: [], journal: [] },
         planUpdatedAt: null,
         whyGoal: "",
@@ -3531,6 +3546,7 @@
             <div class="op-actor">
               <span class="op-type-pill ${isPlus ? "plus" : "minus"}">${isPlus ? "إضافة" : "سحب"}</span>
               ${item.splitPct ? `<span class="badge-tag">نسبة ${item.splitPct}%</span>` : ""}
+              ${item.private ? `<span class="badge-tag amber">خاص — لا يظهر لصاحبك</span>` : ""}
               ${item.bankAccountLabel ? `<span class="badge-tag">${escapeHtml(item.bankAccountLabel)}</span>` : ""}
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
@@ -3738,8 +3754,8 @@
       const myNextStage = myPlanObj.timeline.find(s => !s.done);
       const frNextStage = frPlanObj.timeline.find(s => !s.done);
 
-      const myBanksList = state.myVault.banks || [];
-      const frBanksList = normalizeBanksList(friend?.banksSummary);
+      const myBanksList = challengeOnlyBanks(state.myVault.banks);
+      const frBanksList = challengeOnlyBanks(normalizeBanksList(friend?.banksSummary));
 
       const cards = [
         {
@@ -3890,7 +3906,7 @@
         friendShownName,
         myExact,
         friendTotal,
-        mySharedOps.length ? mySharedOps : (state.myVault.transactions || []),
+        mySharedOps.length ? mySharedOps : (state.myVault.transactions || []).filter(t => !t.private),
         friendSharedOps,
         !!friend?.hideExact
       );
@@ -3979,7 +3995,7 @@
 
       const sevenDaysAgo = Date.now() - 7 * 86400000;
       const myWeekSum = (state.myVault.transactions || [])
-        .filter(t => t.type === "plus" && (t.ts || 0) >= sevenDaysAgo)
+        .filter(t => !t.private && t.type === "plus" && (t.ts || 0) >= sevenDaysAgo)
         .reduce((acc, t) => acc + (Number(t.amount) || 0), 0);
 
       const allOps = getAllFeedOpsArray();
@@ -4516,7 +4532,7 @@
         banks: nextBanks
       });
       await update(ref(db, `challenge100k/public/${uid}`), {
-        banksSummary: nextBanks
+        banksSummary: challengeOnlyBanks(nextBanks)
       });
     }
 
@@ -5114,7 +5130,7 @@
       const allOps = getAllFeedOpsArray();
       const mySharedOps = allOps.filter(op => op.uid === myUid);
       const friendSharedOps = friend ? allOps.filter(op => op.uid === friend.uid) : [];
-      const myCross = getMilestoneCrossings(mySharedOps.length ? mySharedOps : (state.myVault.transactions || []), myExact);
+      const myCross = getMilestoneCrossings(mySharedOps.length ? mySharedOps : (state.myVault.transactions || []).filter(t => !t.private), myExact);
       const frCross = friend ? getMilestoneCrossings(friendSharedOps, friendTotal) : {};
 
       document.getElementById("milestoneRaceList").innerHTML = MILESTONES.map(m => {
@@ -5291,7 +5307,7 @@
       let optionsHtml = `<option value="">بدون تحديد حساب بنكي</option>`;
       banks.forEach((b, bIdx) => {
         (b.accounts || []).forEach((a, aIdx) => {
-          optionsHtml += `<option value="${bIdx}:${aIdx}">${escapeHtml(b.name)} — ${escapeHtml(a.name)} (${formatNumber(a.balance)} ر.س)</option>`;
+          optionsHtml += `<option value="${bIdx}:${aIdx}">${escapeHtml(b.name)} — ${escapeHtml(a.name)} (${formatNumber(a.balance)} ر.س) ${a.isChallenge ? "• تحدي" : "• خاص"}</option>`;
         });
       });
       accSelect.innerHTML = optionsHtml;
@@ -5378,6 +5394,9 @@
         return;
       }
 
+      const selectedAccRef = document.getElementById("txTargetAccountSelect").value;
+      const isPrivateAcc = isPrivateAccountSelected();
+
       const reason = document.getElementById("txReasonInput").value.trim();
       if (!reason) {
         showToast(state.txType === "plus" ? "أدخل سبب الإضافة" : "أدخل سبب السحب");
@@ -5402,7 +5421,6 @@
         }
       }
 
-      const selectedAccRef = document.getElementById("txTargetAccountSelect").value;
       const nextBanks = JSON.parse(JSON.stringify(state.myVault.banks || []));
       let bankAccountLabel = "";
 
@@ -5443,6 +5461,7 @@
           splitPct,
           bankAccountLabel,
           category: state.txCategory,
+          private: isPrivateAcc,
           reason,
           imageData: state.pendingImageBase64 || "",
           hiddenAmount: false,
@@ -5451,6 +5470,7 @@
 
         const nextTxs = [record, ...(state.myVault.transactions || [])];
         const newTotal = Math.max(0, nextTxs.reduce((acc, item) => {
+          if (item.private) return acc;
           return item.type === "plus" ? acc + item.amount : acc - item.amount;
         }, 0));
 
@@ -5474,11 +5494,11 @@
 
         await update(ref(db, `challenge100k/public/${uid}`), {
           total: newTotal,
-          banksSummary: nextBanks,
+          banksSummary: challengeOnlyBanks(nextBanks),
           updatedAt: now
         });
 
-        if (!myPub.hideFeed) {
+        if (!myPub.hideFeed && !isPrivateAcc) {
           await set(ref(db, `challenge100k/feed/ops/${opId}`), record);
         }
 
@@ -5486,7 +5506,9 @@
         clearSelectedImage();
 
         // التحقق من الاحتفال (تجاوز الصدارة أو بلوغ محطة جديدة)
-        if (state.txType === "plus") {
+        if (isPrivateAcc) {
+          showToast("تمت العملية على حساب غير التحدي — ما تظهر لصاحبك ولا تُحسب في النسبة");
+        } else if (state.txType === "plus") {
           const crossedMilestone = [...MILESTONES].reverse().find(m => prevTotal < m && newTotal >= m);
           const overtookLead = friend && prevTotal <= friendTotal && newTotal > friendTotal;
 
@@ -5517,6 +5539,7 @@
       const uid = state.user.uid;
       const nextTxs = (state.myVault.transactions || []).filter(t => t.id !== txId);
       const newTotal = Math.max(0, nextTxs.reduce((acc, item) => {
+        if (item.private) return acc;
         return item.type === "plus" ? acc + item.amount : acc - item.amount;
       }, 0));
 
