@@ -6,9 +6,8 @@
   <meta name="theme-color" content="#F6F6F4" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>تحدي الـ 100 ألف</title>
+  <title>صفر إلى 100 | Zero to 100K</title>
 
-  <!-- خط IBM Plex Sans Arabic النظيف -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -26,14 +25,12 @@
       --accent-dark: #18181B;
       --accent-green: #15803D;
       --accent-green-soft: rgba(21, 128, 61, 0.1);
-      --accent-amber: #B45309;
       --danger: #DC2626;
       --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.04);
       --shadow-float: 0 14px 40px rgba(0, 0, 0, 0.09);
       --radius-xl: 24px;
       --radius-lg: 18px;
       --radius-md: 14px;
-      --radius-sm: 10px;
     }
 
     * {
@@ -64,14 +61,12 @@
       display: inline-block;
     }
 
-    /* الحاوية الرئيسية */
     .app-shell {
       max-width: 540px;
       margin: 0 auto;
       padding: calc(16px + env(safe-area-inset-top)) 16px 24px;
     }
 
-    /* الهيدر العلوي */
     .topbar {
       display: flex;
       align-items: center;
@@ -83,11 +78,20 @@
     .brand {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 1px;
+    }
+
+    .brand-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+      direction: ltr;
+      text-align: right;
     }
 
     .brand-title {
-      font-size: 1.35rem;
+      font-size: 1.38rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       display: flex;
@@ -96,10 +100,10 @@
     }
 
     .sketch-underline {
-      width: 118px;
+      width: 112px;
       height: 8px;
       display: block;
-      margin-top: -2px;
+      margin-top: -1px;
     }
 
     .sync-pill {
@@ -129,7 +133,6 @@
       background: #D97706;
     }
 
-    /* البطاقات الزجاجية */
     .glass-card {
       background: var(--glass-bg);
       backdrop-filter: blur(22px) saturate(170%);
@@ -156,7 +159,6 @@
       pointer-events: none;
     }
 
-    /* بطاقة الملخص العلوي للمنافسة */
     .arena-banner {
       display: flex;
       align-items: center;
@@ -187,7 +189,6 @@
       white-space: nowrap;
     }
 
-    /* بطاقات المتنافسين */
     .competitor-card.leader {
       border-color: rgba(17, 17, 17, 0.22);
       background: rgba(255, 255, 255, 0.86);
@@ -226,6 +227,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .badge-tag {
@@ -264,7 +266,6 @@
       margin-top: 2px;
     }
 
-    /* شريط التقدم المعماري */
     .progress-track {
       width: 100%;
       height: 10px;
@@ -286,7 +287,6 @@
       background: #52525B;
     }
 
-    /* محطات الإنجاز */
     .milestones-row {
       display: flex;
       justify-content: space-between;
@@ -311,7 +311,6 @@
       border: 1px solid rgba(21, 128, 61, 0.25);
     }
 
-    /* سجل النشاط العام */
     .section-head {
       display: flex;
       align-items: center;
@@ -364,7 +363,6 @@
       color: var(--accent-green);
     }
 
-    /* الأزرار والمدخلات */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -435,7 +433,6 @@
       border-color: var(--accent-dark);
     }
 
-    /* اختيار الحساب والدخول */
     .slot-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -472,7 +469,6 @@
       margin-top: 2px;
     }
 
-    /* إحصائيات المساحة الخاصة */
     .vault-hero {
       text-align: center;
       padding: 24px 18px;
@@ -503,7 +499,6 @@
       gap: 10px;
     }
 
-    /* مفاتيح الخصوصية */
     .toggle-row {
       display: flex;
       align-items: center;
@@ -575,7 +570,6 @@
       transform: translateX(20px);
     }
 
-    /* سجل العمليات الخاصة */
     .tx-item {
       display: flex;
       align-items: flex-start;
@@ -644,7 +638,6 @@
       background: rgba(220, 38, 38, 0.08);
     }
 
-    /* شريط التنقل السفلي */
     .bottom-nav {
       position: fixed;
       bottom: calc(14px + env(safe-area-inset-bottom));
@@ -687,7 +680,6 @@
       color: #FFFFFF;
     }
 
-    /* النافذة السفلية لإضافة/سحب مبلغ */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -813,13 +805,12 @@
   <div id="toast" class="toast">تم الحفظ</div>
 
   <div class="app-shell">
-    <!-- الهيدر -->
     <header class="topbar">
       <div class="brand">
+        <span class="brand-eyebrow">ZERO TO 100K</span>
         <div class="brand-title">
-          <span>تحدي الـ 100 ألف</span>
+          <span>صفر إلى 100</span>
         </div>
-        <!-- خط رسم قلم خفيف -->
         <svg class="sketch-underline" viewBox="0 0 140 10" fill="none">
           <path d="M2 7.5C38 3.2 96 2.5 138 6.8" stroke="#111111" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
         </svg>
@@ -827,7 +818,7 @@
 
       <div class="sync-pill" id="syncBadge">
         <span class="sync-dot local" id="syncDot"></span>
-        <span id="syncText">وضع محلي</span>
+        <span id="syncText">جاري الاتصال...</span>
       </div>
     </header>
 
@@ -841,7 +832,6 @@
         <div class="goal-chip"><span class="num">100,000</span> ر.س</div>
       </div>
 
-      <!-- بطاقة المتسابقة 1 -->
       <div class="glass-card competitor-card" id="card-p1">
         <div class="comp-header">
           <div class="comp-identity">
@@ -866,7 +856,6 @@
         <div class="milestones-row" id="miles-p1"></div>
       </div>
 
-      <!-- بطاقة المتسابقة 2 -->
       <div class="glass-card competitor-card" id="card-p2">
         <div class="comp-header">
           <div class="comp-identity">
@@ -891,7 +880,6 @@
         <div class="milestones-row" id="miles-p2"></div>
       </div>
 
-      <!-- آخر التحديثات العامة -->
       <div class="section-head">
         <div class="section-title">سجل التحديثات المشترك</div>
       </div>
@@ -902,11 +890,10 @@
 
     <!-- التبويب 2: مساحتي الخاصة -->
     <section id="view-vault" class="hidden">
-      <!-- شاشة الدخول / القفل -->
       <div id="vault-locked" class="glass-card paper-note-corner">
         <div style="margin-bottom: 14px;">
           <h2 style="font-size: 1.12rem; font-weight: 700; margin-bottom: 4px;">دخول مساحتك الخاصة</h2>
-          <p style="font-size: 0.82rem; color: var(--ink-secondary);">اختاري ملفك وأدخلي رمزك السري. بياناتك الخاصة محمية ولا تظهر لصديقتك.</p>
+          <p style="font-size: 0.82rem; color: var(--ink-secondary);">اختاري ملفك وأدخلي رمزك السري. تفاصيلك وملاحظاتك محمية ولا تظهر لصديقتك.</p>
         </div>
 
         <div class="slot-grid">
@@ -933,7 +920,6 @@
         <button type="button" class="btn btn-primary" onclick="unlockVault()">فتح مساحتي</button>
       </div>
 
-      <!-- محتوى المساحة بعد الفتح -->
       <div id="vault-unlocked" class="hidden">
         <div class="glass-card vault-hero paper-note-corner">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -950,7 +936,6 @@
           </div>
         </div>
 
-        <!-- إعدادات الخصوصية السريعة -->
         <div class="section-head">
           <div class="section-title">الخصوصية أمام المنافسة</div>
         </div>
@@ -978,7 +963,6 @@
           </div>
         </div>
 
-        <!-- سجل عملياتي الخاصة -->
         <div class="section-head">
           <div class="section-title">سجل عملياتك الخاصة (لكِ وحدك)</div>
         </div>
@@ -988,7 +972,7 @@
       </div>
     </section>
 
-    <!-- التبويب 3: الإعدادات والربط -->
+    <!-- التبويب 3: الإعدادات -->
     <section id="view-settings" class="hidden">
       <div class="glass-card paper-note-corner">
         <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 12px;">تعديل بيانات ملفك</h3>
@@ -1009,22 +993,20 @@
       </div>
 
       <div class="glass-card">
-        <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 6px;">حالة قاعدة البيانات</h3>
+        <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 6px;">حالة المزامنة</h3>
         <p id="dbHelpText" style="font-size: 0.82rem; color: var(--ink-secondary); line-height: 1.6;">
-          الموقع يعمل حالياً على التخزين المحلي للجهاز. للمزامنة الحية مع صديقتك، ضعي بيانات مشروعك في كائن <code>firebaseConfig</code> داخل الكود وارفعيه على GitHub و Vercel.
+          المشروع مربوط بـ <code>zero-to-100k</code>. بمجرد تفعيل Realtime Database في Firebase سيتحول المؤشر العلوي إلى متصل لحظياً.
         </p>
       </div>
     </section>
   </div>
 
-  <!-- شريط التنقل السفلي -->
   <nav class="bottom-nav" aria-label="التنقل الرئيسي">
     <button type="button" class="nav-btn active" id="nav-arena" onclick="switchTab('arena')">المنافسة</button>
     <button type="button" class="nav-btn" id="nav-vault" onclick="switchTab('vault')">مساحتي</button>
     <button type="button" class="nav-btn" id="nav-settings" onclick="switchTab('settings')">الإعدادات</button>
   </nav>
 
-  <!-- نافذة إضافة / سحب مبلغ -->
   <div class="modal-backdrop" id="txModal" onclick="closeModalOnBackdrop(event)">
     <div class="bottom-sheet">
       <div class="sheet-handle"></div>
@@ -1063,43 +1045,29 @@
   </div>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getDatabase, ref, onValue, set, update } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
-    // =========================================================================
-    // 1) إعدادات Firebase — استبدلي القيم التالية ببيانات مشروعك من Firebase Console
-    // =========================================================================
     const firebaseConfig = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT.firebaseapp.com",
-      databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT.appspot.com",
-      messagingSenderId: "000000000000",
-      appId: "1:000000000000:web:000000000000"
+      apiKey: "AIzaSyBzeEfpmhIbunvKOmpfhcnpMNiE75cg-Pc",
+      authDomain: "zero-to-100k.firebaseapp.com",
+      // ملاحظة: إذا اخترتِ سيرفر أوروبا أو آسيا عند إنشاء Realtime Database، استبدلي الرابط التالي بالرابط الظاهر في Firebase
+      databaseURL: "https://zero-to-100k-default-rtdb.firebaseio.com",
+      projectId: "zero-to-100k",
+      storageBucket: "zero-to-100k.firebasestorage.app",
+      messagingSenderId: "46288156117",
+      appId: "1:46288156117:web:1cd0614a7d1d13a281f95c",
+      measurementId: "G-BNEBL5KRSG"
     };
 
     const GOAL_AMOUNT = 100000;
     const MILESTONES = [10000, 25000, 50000, 75000, 100000];
-    const LOCAL_STORAGE_KEY = "challenge100k_db_v1";
-    const SESSION_KEY = "challenge100k_session_v1";
+    const LOCAL_STORAGE_KEY = "zero_to_100k_db_v1";
+    const SESSION_KEY = "zero_to_100k_session_v1";
 
-    const isFirebaseConfigured = firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY";
-    let db = null;
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
 
-    if (isFirebaseConfigured) {
-      try {
-        const app = initializeApp(firebaseConfig);
-        db = getDatabase(app);
-        document.getElementById("syncDot").classList.remove("local");
-        document.getElementById("syncText").textContent = "متصل لحظياً";
-        document.getElementById("dbHelpText").textContent = "الموقع متصل الآن بقاعدة بيانات Firebase Realtime Database ويتم تحديث النتائج لحظياً بينك وبين صديقتك.";
-      } catch (err) {
-        console.error("Firebase init error:", err);
-      }
-    }
-
-    // البنية الافتراضية لقاعدة البيانات
     function createDefaultData() {
       return {
         public: {
@@ -1119,12 +1087,12 @@
       selectedLoginSlot: "p1",
       session: JSON.parse(localStorage.getItem(SESSION_KEY) || "null"),
       txType: "plus",
-      txCategory: "عمل حر"
+      txCategory: "عمل حر",
+      isConnected: false
     };
 
-    // تشفير الرمز السري SHA-256
     async function hashPin(pin) {
-      const msgBuffer = new TextEncoder().encode("c100k_salt_" + pin);
+      const msgBuffer = new TextEncoder().encode("z100k_salt_" + pin);
       const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
       return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
     }
@@ -1149,56 +1117,63 @@
       return new Date(ts).toLocaleDateString("ar-SA", { month: "short", day: "numeric" });
     }
 
-    // حفظ البيانات (Firebase أو LocalStorage)
     async function persistData() {
-      if (db) {
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state.data));
+      try {
         await set(ref(db, "challenge100k"), state.data);
-      } else {
-        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state.data));
-        renderAll();
+      } catch (err) {
+        console.error("Write error:", err);
+        showToast("تعذر الحفظ السحابي — تأكدي من قواعد Realtime Database");
       }
+      renderAll();
     }
 
-    // الاستماع للتحديثات الحية
     function initDataListener() {
-      if (db) {
-        onValue(ref(db, "challenge100k"), (snapshot) => {
-          const val = snapshot.val();
-          if (val) {
-            state.data = {
-              public: {
-                p1: { ...createDefaultData().public.p1, ...(val.public?.p1 || {}) },
-                p2: { ...createDefaultData().public.p2, ...(val.public?.p2 || {}) }
-              },
-              vaults: {
-                p1: { pinHash: val.vaults?.p1?.pinHash || "", exactTotal: val.vaults?.p1?.exactTotal || 0, transactions: val.vaults?.p1?.transactions || [] },
-                p2: { pinHash: val.vaults?.p2?.pinHash || "", exactTotal: val.vaults?.p2?.exactTotal || 0, transactions: val.vaults?.p2?.transactions || [] }
-              },
-              feed: val.feed || []
-            };
-          } else {
-            persistData();
-          }
-          renderAll();
-        });
-      } else {
-        const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
-        if (saved) {
-          try {
-            const parsed = JSON.parse(saved);
-            state.data = {
-              ...createDefaultData(),
-              ...parsed,
-              public: { ...createDefaultData().public, ...(parsed.public || {}) },
-              vaults: { ...createDefaultData().vaults, ...(parsed.vaults || {}) }
-            };
-          } catch (e) {}
+      const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          state.data = {
+            ...createDefaultData(),
+            ...parsed,
+            public: { ...createDefaultData().public, ...(parsed.public || {}) },
+            vaults: { ...createDefaultData().vaults, ...(parsed.vaults || {}) }
+          };
+        } catch (e) {}
+      }
+      renderAll();
+
+      onValue(ref(db, "challenge100k"), (snapshot) => {
+        state.isConnected = true;
+        document.getElementById("syncDot").classList.remove("local");
+        document.getElementById("syncText").textContent = "متصل لحظياً";
+        document.getElementById("dbHelpText").textContent = "الموقع متصل الآن بقاعدة بيانات zero-to-100k ويتم تحديث النتائج لحظياً بينك وبين صديقتك.";
+
+        const val = snapshot.val();
+        if (val) {
+          state.data = {
+            public: {
+              p1: { ...createDefaultData().public.p1, ...(val.public?.p1 || {}) },
+              p2: { ...createDefaultData().public.p2, ...(val.public?.p2 || {}) }
+            },
+            vaults: {
+              p1: { pinHash: val.vaults?.p1?.pinHash || "", exactTotal: val.vaults?.p1?.exactTotal || 0, transactions: val.vaults?.p1?.transactions || [] },
+              p2: { pinHash: val.vaults?.p2?.pinHash || "", exactTotal: val.vaults?.p2?.exactTotal || 0, transactions: val.vaults?.p2?.transactions || [] }
+            },
+            feed: val.feed || []
+          };
+          localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state.data));
+        } else {
+          persistData();
         }
         renderAll();
-      }
+      }, (error) => {
+        console.error("Firebase read error:", error);
+        document.getElementById("syncDot").classList.add("local");
+        document.getElementById("syncText").textContent = "فعّلي Realtime DB";
+      });
     }
 
-    // التحقق من صحة الجلسة المفتوحة
     function getAuthenticatedSlot() {
       if (!state.session || !state.session.slot || !state.session.pinHash) return null;
       const slot = state.session.slot;
@@ -1209,7 +1184,6 @@
       return null;
     }
 
-    // رسم الواجهة بالكامل
     function renderAll() {
       renderArena();
       renderVault();
@@ -1221,14 +1195,12 @@
       const p2 = state.data.public.p2;
       const authSlot = getAuthenticatedSlot();
 
-      // حساب التقدم الفعلي أو المعلن
       const t1 = authSlot === "p1" ? state.data.vaults.p1.exactTotal : (p1.total || 0);
       const t2 = authSlot === "p2" ? state.data.vaults.p2.exactTotal : (p2.total || 0);
 
       const pct1 = Math.min(100, ((p1.total || 0) / GOAL_AMOUNT) * 100);
       const pct2 = Math.min(100, ((p2.total || 0) / GOAL_AMOUNT) * 100);
 
-      // تحديث بطاقة 1 و 2
       [
         { key: "p1", pub: p1, pct: pct1, exact: t1 },
         { key: "p2", pub: p2, pct: pct2, exact: t2 }
@@ -1242,7 +1214,6 @@
         const isMe = authSlot === key;
         document.getElementById(`you-${key}`).classList.toggle("hidden", !isMe);
 
-        // إظهار المبلغ أو إخفاؤه حسب إعداد الخصوصية
         const amtEl = document.getElementById(`amt-${key}`);
         if (pub.hideExact && !isMe) {
           amtEl.innerHTML = `<span style="letter-spacing:2px;">••••</span> ر.س`;
@@ -1250,7 +1221,6 @@
           amtEl.innerHTML = `<span class="num">${formatNumber(isMe ? exact : pub.total)}</span> ر.س`;
         }
 
-        // محطات الإنجاز
         const milesContainer = document.getElementById(`miles-${key}`);
         const currentVal = isMe ? exact : (pub.total || 0);
         milesContainer.innerHTML = MILESTONES.map(m => {
@@ -1260,7 +1230,6 @@
         }).join("");
       });
 
-      // تحديد المتقدمة
       const c1 = document.getElementById("card-p1");
       const c2 = document.getElementById("card-p2");
       const cr1 = document.getElementById("crown-p1");
@@ -1291,7 +1260,6 @@
         headline.textContent = `${p2.name} تتقدم بفارق ${diffPct}%`;
       }
 
-      // السجل العام
       const feedEl = document.getElementById("publicFeedContainer");
       const feedItems = (state.data.feed || []).slice(0, 12);
       if (!feedItems.length) {
@@ -1314,7 +1282,6 @@
       const lockedView = document.getElementById("vault-locked");
       const unlockedView = document.getElementById("vault-unlocked");
 
-      // تحديث أسماء أزرار الدخول
       ["p1", "p2"].forEach(k => {
         const pub = state.data.public[k];
         document.getElementById(`login-slot-name-${k}`).textContent = pub.name;
@@ -1350,7 +1317,6 @@
       document.getElementById("toggleHideExact").checked = !!myPub.hideExact;
       document.getElementById("toggleHideFeed").checked = !!myPub.hideFeed;
 
-      // سجل العمليات الخاصة
       const txListEl = document.getElementById("myTransactionsList");
       const txs = myVault.transactions || [];
       if (!txs.length) {
@@ -1400,7 +1366,6 @@
       }[m]));
     }
 
-    // دوال التفاعل العامة
     window.switchTab = function(tab) {
       ["arena", "vault", "settings"].forEach(t => {
         document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tab);
@@ -1517,7 +1482,6 @@
       const pub = state.data.public[slot];
       vault.transactions = [tx, ...(vault.transactions || [])];
 
-      // إعادة احتساب الرصيد الفعلي بدقة
       const newTotal = Math.max(0, vault.transactions.reduce((acc, item) => {
         return item.type === "plus" ? acc + item.amount : acc - item.amount;
       }, 0));
@@ -1526,7 +1490,6 @@
       pub.total = newTotal;
       pub.updatedAt = now;
 
-      // نشر تحديث عام بدون الملاحظة الخاصة إذا كان الإعداد مفعلاً
       if (state.txType === "plus" && !pub.hideFeed) {
         state.data.feed = [
           {
