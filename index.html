@@ -25,6 +25,8 @@
       --accent-dark: #18181B;
       --accent-green: #15803D;
       --accent-green-soft: rgba(21, 128, 61, 0.1);
+      --accent-amber: #B45309;
+      --accent-amber-soft: rgba(180, 83, 9, 0.1);
       --danger: #DC2626;
       --danger-soft: rgba(220, 38, 38, 0.09);
       --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.04);
@@ -52,7 +54,7 @@
       color: var(--ink-primary);
       min-height: 100dvh;
       line-height: 1.55;
-      padding-bottom: calc(104px + env(safe-area-inset-bottom));
+      padding-bottom: calc(106px + env(safe-area-inset-bottom));
       overflow-x: hidden;
     }
 
@@ -65,7 +67,7 @@
     /* الحاوية المتجاوبة للجوال والآيباد */
     .app-shell {
       width: 100%;
-      max-width: 580px;
+      max-width: 600px;
       margin: 0 auto;
       padding: calc(18px + env(safe-area-inset-top)) 16px 28px;
       transition: max-width 0.25s ease;
@@ -73,7 +75,7 @@
 
     @media (min-width: 740px) {
       .app-shell {
-        max-width: 920px;
+        max-width: 980px;
         padding: calc(28px + env(safe-area-inset-top)) 28px 40px;
       }
     }
@@ -106,6 +108,9 @@
       font-size: 1.4rem;
       font-weight: 700;
       letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .sketch-underline {
@@ -177,7 +182,8 @@
       margin-bottom: 14px;
     }
 
-    .two-col-grid > .glass-card {
+    .two-col-grid > .glass-card,
+    .two-col-grid > .col-stack {
       margin-bottom: 0;
     }
 
@@ -189,19 +195,23 @@
       }
     }
 
-    /* شريط حالة المنافسة */
+    /* شريط حالة التحكيم والمنافسة */
     .arena-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       padding: 16px 18px;
+      flex-wrap: wrap;
     }
 
     .arena-status-label {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--ink-secondary);
       margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .arena-status-main {
@@ -276,6 +286,16 @@
     .badge-tag.crown {
       background: var(--accent-dark);
       color: #FFF;
+    }
+
+    .badge-tag.green {
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+    }
+
+    .badge-tag.amber {
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber);
     }
 
     .nickname-edit-btn {
@@ -361,9 +381,16 @@
       border: 1px solid rgba(21, 128, 61, 0.25);
     }
 
-    /* ملخص الخطط في الساحة */
+    /* شريط شارات التحكيم المصغرة */
+    .ref-badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 10px;
+    }
+
     .plan-preview-box {
-      margin-top: 12px;
+      margin-top: 10px;
       padding-top: 10px;
       border-top: 1px dashed rgba(17, 17, 17, 0.1);
       display: flex;
@@ -378,21 +405,24 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 75%;
+      max-width: 72%;
     }
 
-    /* سجل العمليات التفصيلي المشترك */
+    /* سجلات العمليات المنفصلة */
     .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 18px 4px 10px;
+      margin: 16px 4px 10px;
     }
 
     .section-title {
       font-size: 0.94rem;
       font-weight: 700;
       color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      gap: 7px;
     }
 
     .op-card {
@@ -420,13 +450,8 @@
     .op-actor {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       flex-wrap: wrap;
-    }
-
-    .op-name {
-      font-weight: 700;
-      font-size: 0.92rem;
     }
 
     .op-type-pill {
@@ -444,6 +469,25 @@
     .op-type-pill.minus {
       background: var(--danger-soft);
       color: var(--danger);
+    }
+
+    .audit-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(17, 17, 17, 0.05);
+      color: var(--ink-muted);
+    }
+
+    .audit-pill.verified {
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+    }
+
+    .audit-pill.flagged {
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber);
     }
 
     .op-amount {
@@ -465,7 +509,7 @@
       border-radius: 10px;
       padding: 8px 11px;
       margin-top: 6px;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
     }
 
     .op-detail-row {
@@ -492,7 +536,7 @@
     .op-image-thumb {
       margin-top: 9px;
       width: 100%;
-      max-height: 210px;
+      max-height: 200px;
       object-fit: cover;
       border-radius: 14px;
       border: 1px solid rgba(17, 17, 17, 0.1);
@@ -501,16 +545,196 @@
       background: #EFEFED;
     }
 
+    .op-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 7px;
+      flex-wrap: wrap;
+    }
+
     .op-time {
       font-size: 0.73rem;
       color: var(--ink-muted);
-      margin-top: 5px;
     }
 
-    /* صفحة الخطط (ورقة مسطرة نظيفة) */
+    .audit-actions {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .audit-btn {
+      border: 1px solid rgba(17, 17, 17, 0.12);
+      background: #FFFFFF;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .audit-btn.active-ok {
+      background: var(--accent-green);
+      color: #FFF;
+      border-color: var(--accent-green);
+    }
+
+    .audit-btn.active-flag {
+      background: var(--accent-amber);
+      color: #FFF;
+      border-color: var(--accent-amber);
+    }
+
+    /* حاسبة تقسيم النسب الفورية */
+    .split-preview-card {
+      background: rgba(24, 24, 27, 0.035);
+      border: 1px dashed rgba(17, 17, 17, 0.18);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .split-preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .split-row-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 0;
+      font-size: 0.82rem;
+      border-bottom: 1px solid rgba(17, 17, 17, 0.05);
+    }
+
+    .split-row-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .split-row-item.highlight {
+      font-weight: 700;
+      color: var(--accent-green);
+    }
+
+    .deposit-mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .mode-choice-btn {
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(17, 17, 17, 0.12);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .mode-choice-btn.active {
+      border-color: var(--accent-dark);
+      background: var(--accent-dark);
+      color: #FFFFFF;
+    }
+
+    /* محرر النسب */
+    .alloc-editor-row {
+      display: grid;
+      grid-template-columns: 1.5fr 0.7fr auto;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .alloc-input {
+      min-height: 40px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(17, 17, 17, 0.14);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.85rem;
+      width: 100%;
+    }
+
+    .alloc-input:disabled {
+      background: rgba(17, 17, 17, 0.04);
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    /* أدوات التحكيم */
+    .stat-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .stat-mini-box {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(17, 17, 17, 0.08);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-mini-val {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .stat-mini-lbl {
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .charter-approvals {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .approval-box {
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(17, 17, 17, 0.1);
+      background: rgba(255, 255, 255, 0.75);
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .approval-box.approved {
+      border-color: rgba(21, 128, 61, 0.3);
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+      font-weight: 600;
+    }
+
+    /* صفحة الخطط */
     .paper-textarea {
       width: 100%;
-      min-height: 230px;
+      min-height: 220px;
       padding: 14px 16px;
       border-radius: var(--radius-md);
       border: 1px solid rgba(17, 17, 17, 0.14);
@@ -518,7 +742,7 @@
       background-image: linear-gradient(to bottom, transparent 31px, rgba(17, 17, 17, 0.06) 32px);
       background-size: 100% 32px;
       font-family: inherit;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       line-height: 32px;
       color: var(--ink-primary);
       resize: vertical;
@@ -530,32 +754,36 @@
     }
 
     .friend-plan-sheet {
-      min-height: 230px;
+      min-height: 220px;
       padding: 14px 16px;
       border-radius: var(--radius-md);
       border: 1px dashed rgba(17, 17, 17, 0.18);
       background-color: #FCFBF9;
       background-image: linear-gradient(to bottom, transparent 31px, rgba(17, 17, 17, 0.05) 32px);
       background-size: 100% 32px;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       line-height: 32px;
       color: var(--ink-primary);
       white-space: pre-wrap;
       word-break: break-word;
     }
 
-    /* الأزرار والمدخلات */
+    .friend-plan-sheet.is-empty {
+      color: var(--ink-muted);
+    }
+
+    /* الأزرار والمدخلات العامة */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      min-height: 48px;
-      padding: 0 18px;
+      min-height: 46px;
+      padding: 0 16px;
       border-radius: var(--radius-md);
       border: none;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
       transition: transform 0.15s ease, opacity 0.15s ease;
@@ -583,6 +811,13 @@
       width: 100%;
     }
 
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: 0.8rem;
+      border-radius: 10px;
+    }
+
     .link-btn {
       background: none;
       border: none;
@@ -597,26 +832,26 @@
     }
 
     .input-group {
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
 
     .input-label {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 600;
       color: var(--ink-secondary);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .input-field {
       width: 100%;
-      min-height: 46px;
-      padding: 0 14px;
+      min-height: 45px;
+      padding: 0 13px;
       border-radius: var(--radius-md);
       border: 1px solid rgba(17, 17, 17, 0.12);
       background: rgba(255, 255, 255, 0.94);
       font-family: inherit;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       color: var(--ink-primary);
       outline: none;
       transition: border-color 0.2s ease;
@@ -631,16 +866,10 @@
       border: 1.5px dashed rgba(17, 17, 17, 0.2);
       border-radius: var(--radius-md);
       background: rgba(255, 255, 255, 0.85);
-      padding: 14px;
+      padding: 13px;
       text-align: center;
       cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
       display: block;
-    }
-
-    .upload-box:hover {
-      border-color: var(--accent-dark);
-      background: #FFFFFF;
     }
 
     .upload-preview-wrap {
@@ -653,7 +882,7 @@
 
     .upload-preview-img {
       width: 100%;
-      max-height: 180px;
+      max-height: 170px;
       object-fit: cover;
       display: block;
     }
@@ -662,13 +891,13 @@
       position: absolute;
       top: 8px;
       left: 8px;
-      background: rgba(17, 17, 17, 0.8);
+      background: rgba(17, 17, 17, 0.82);
       color: #FFFFFF;
       border: none;
       border-radius: 999px;
       padding: 4px 10px;
       font-family: inherit;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -710,7 +939,7 @@
     /* مساحتي الخاصة */
     .vault-hero {
       text-align: center;
-      padding: 24px 18px;
+      padding: 22px 18px;
     }
 
     .vault-eyebrow {
@@ -729,7 +958,7 @@
     .vault-remaining {
       font-size: 0.84rem;
       color: var(--ink-secondary);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .action-row {
@@ -757,12 +986,12 @@
     }
 
     .toggle-title {
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-weight: 600;
     }
 
     .toggle-desc {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--ink-muted);
     }
 
@@ -824,23 +1053,23 @@
       background: rgba(220, 38, 38, 0.08);
     }
 
-    /* شريط التنقل السفلي (4 تبويبات متناسبة مع الجوال والآيباد) */
+    /* شريط التنقل السفلي (5 تبويبات) */
     .bottom-nav {
       position: fixed;
       bottom: calc(14px + env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
-      width: calc(100% - 24px);
-      max-width: 480px;
-      background: rgba(255, 255, 255, 0.86);
+      width: calc(100% - 20px);
+      max-width: 540px;
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(24px) saturate(180%);
       -webkit-backdrop-filter: blur(24px) saturate(180%);
       border: 1px solid rgba(17, 17, 17, 0.09);
       border-radius: 999px;
       padding: 5px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 3px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
       box-shadow: var(--shadow-float);
       z-index: 50;
     }
@@ -851,7 +1080,7 @@
       min-height: 44px;
       border-radius: 999px;
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: var(--ink-secondary);
       display: flex;
@@ -859,6 +1088,7 @@
       justify-content: center;
       cursor: pointer;
       transition: all 0.2s ease;
+      padding: 0 4px;
     }
 
     .nav-btn.active {
@@ -886,7 +1116,7 @@
     .bottom-sheet {
       width: 100%;
       max-width: 540px;
-      max-height: 90dvh;
+      max-height: 92dvh;
       overflow-y: auto;
       background: #FAFAF8;
       border-top-left-radius: 28px;
@@ -973,7 +1203,7 @@
       border-color: var(--accent-dark);
     }
 
-    /* عارض الصور الكامل (Lightbox) */
+    /* عارض الصورة الكامل */
     .lightbox-backdrop {
       position: fixed;
       inset: 0;
@@ -1053,7 +1283,7 @@
     <!-- الهيدر -->
     <header class="topbar">
       <div class="brand">
-        <span class="brand-eyebrow">ZERO TO 100K</span>
+        <span class="brand-eyebrow">ZERO TO 100K • ARBITRATION</span>
         <div class="brand-title">صفر إلى 100</div>
         <svg class="sketch-underline" viewBox="0 0 140 10" fill="none">
           <path d="M2 7.5C38 3.2 96 2.5 138 6.8" stroke="#111111" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
@@ -1069,9 +1299,9 @@
     <!-- 1. بوابة الدخول الخاصة -->
     <section id="screen-auth" class="auth-wrapper">
       <div class="glass-card paper-note-corner">
-        <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 4px;">دخول خاص بالمتنافستين</h2>
+        <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 4px;">تسجيل الدخول</h2>
         <p style="font-size: 0.82rem; color: var(--ink-secondary); margin-bottom: 16px;">
-          هذا التحدي مغلق ومخصص لحسابيكما فقط. إذا كانت هذه أول مرة لكِ، اختاري <strong>تفعيل أول مرة</strong> لإنشاء كلمة مرورك.
+          مساحة خاصة ومغلقة. في أول مرة، اختر <strong>تفعيل أول مرة</strong> لإنشاء كلمة المرور.
         </p>
 
         <div class="segmented-control">
@@ -1102,13 +1332,13 @@
     <!-- 2. شاشة إعداد الاسم لأول مرة -->
     <section id="screen-onboarding" class="auth-wrapper hidden">
       <div class="glass-card paper-note-corner">
-        <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 6px;">مرحباً بكِ في التحدي</h2>
+        <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 6px;">إعداد الملف الشخصي</h2>
         <p style="font-size: 0.83rem; color: var(--ink-secondary); margin-bottom: 16px;">
-          اكتبي اسمك الذي سيظهر في لوحة المنافسة والعمليات.
+          أدخل الاسم الذي سيظهر في لوحة التحدي والتحكيم.
         </p>
 
         <div class="input-group">
-          <label class="input-label">اسمك في التحدي</label>
+          <label class="input-label">الاسم في التحدي</label>
           <input type="text" id="onboardingNameInput" class="input-field" placeholder="مثال: لمار" maxlength="20" />
         </div>
 
@@ -1119,67 +1349,169 @@
     <!-- 3. التطبيق الرئيسي بعد تسجيل الدخول -->
     <div id="screen-app" class="hidden">
 
-      <!-- التبويب 1: ساحة المنافسة والعمليات -->
+      <!-- التبويب 1: ساحة المنافسة والسجلات المنفصلة -->
       <main id="view-arena">
         <div class="glass-card arena-banner paper-note-corner">
           <div>
-            <div class="arena-status-label">حالة المنافسة الآن</div>
-            <div class="arena-status-main" id="leaderHeadline">بداية التحدي — بالتوفيق!</div>
+            <div class="arena-status-label">
+              <span>حالة التحكيم الآن</span>
+              <span class="badge-tag" id="arenaDeadlineBadge">بدون موعد نهائي</span>
+            </div>
+            <div class="arena-status-main" id="leaderHeadline">بداية التحدي</div>
           </div>
-          <div class="goal-chip"><span class="num">100,000</span> ر.س</div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button type="button" class="btn btn-outline btn-sm" style="width:auto;" onclick="openTxModal('plus')">+ إيداع</button>
+            <div class="goal-chip"><span class="num">100,000</span> ر.س</div>
+          </div>
         </div>
 
         <div class="two-col-grid" id="competitorsGrid">
-          <!-- بطاقتا المتنافستين -->
+          <!-- بطاقتا الطرفين -->
         </div>
 
-        <div class="section-head">
-          <div class="section-title">آخر العمليات والتفاصيل المشتركة</div>
-          <button type="button" class="link-btn" onclick="switchTab('vault')">+ تسجيل عملية</button>
-        </div>
-        <div class="glass-card" id="publicFeedContainer">
-          <div class="empty-state">لا توجد عمليات مسجلة بعد</div>
+        <!-- السجلان المنفصلان: آخر عملياتي لوحدها + آخر عمليات الطرف الثاني لوحدها -->
+        <div class="two-col-grid">
+          <div class="col-stack">
+            <div class="section-head">
+              <div class="section-title" id="myFeedHeading">آخر عملياتي</div>
+              <button type="button" class="link-btn" onclick="openTxModal('plus')">+ إضافة</button>
+            </div>
+            <div class="glass-card" id="myPublicFeedContainer">
+              <div class="empty-state">لا توجد عمليات مسجلة</div>
+            </div>
+          </div>
+
+          <div class="col-stack">
+            <div class="section-head">
+              <div class="section-title" id="friendFeedHeading">آخر عمليات الطرف الثاني</div>
+              <span class="badge-tag">تحكيم وتدقيق</span>
+            </div>
+            <div class="glass-card" id="friendPublicFeedContainer">
+              <div class="empty-state">لا توجد عمليات مسجلة</div>
+            </div>
+          </div>
         </div>
       </main>
 
-      <!-- التبويب 2: الخطط (خطتي + خطة صديقتي) -->
+      <!-- التبويب 2: التحكيم والأدوات -->
+      <section id="view-referee" class="hidden">
+        <div class="two-col-grid">
+          <!-- ميثاق التحكيم والموعد النهائي -->
+          <div class="glass-card paper-note-corner">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+              <h3 style="font-size: 1rem; font-weight: 700;">ميثاق التحكيم والجدول الزمني</h3>
+              <span class="badge-tag" id="charterStatusTag">قيد المراجعة</span>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label">الموعد النهائي للوصول إلى 100,000 ريال</label>
+              <input type="date" id="charterDeadlineInput" class="input-field num" />
+            </div>
+
+            <div class="input-group">
+              <label class="input-label">قوانين التحدي والجزاءات المتفق عليها</label>
+              <textarea id="charterRulesInput" class="paper-textarea" style="min-height:135px;" placeholder="مثال:&#10;1. إرفاق إثبات لكل إيداع يتجاوز 1,000 ريال.&#10;2. يمنع السحب إلا لظرف طارئ وبموافقة الطرفين.&#10;3. الفائز يحصل على مكافأة متفق عليها..."></textarea>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <button type="button" class="btn btn-outline" onclick="saveCharter()">حفظ الميثاق</button>
+              <button type="button" class="btn btn-primary" id="approveCharterBtn" onclick="toggleApproveCharter()">اعتماد الميثاق ✓</button>
+            </div>
+
+            <div class="charter-approvals" id="charterApprovalsGrid"></div>
+          </div>
+
+          <!-- مؤشر السرعة والالتزام (Pace Referee) + محاكي الوصول -->
+          <div class="col-stack">
+            <div class="glass-card paper-note-corner">
+              <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 4px;">حكم الالتزام والسرعة</h3>
+              <p style="font-size: 0.78rem; color: var(--ink-secondary); margin-bottom: 10px;" id="paceSummaryText">
+                حدد الموعد النهائي في الميثاق لحساب المعدل اليومي والشهري المطلوب تلقائياً.
+              </p>
+
+              <div class="stat-mini-grid">
+                <div class="stat-mini-box">
+                  <div class="stat-mini-val num" id="paceDaysLeft">—</div>
+                  <div class="stat-mini-lbl">يوم متبقي</div>
+                </div>
+                <div class="stat-mini-box">
+                  <div class="stat-mini-val num" id="paceDailyReq">—</div>
+                  <div class="stat-mini-lbl">المطلوب يومياً</div>
+                </div>
+                <div class="stat-mini-box">
+                  <div class="stat-mini-val num" id="paceMonthlyReq">—</div>
+                  <div class="stat-mini-lbl">المطلوب شهرياً</div>
+                </div>
+              </div>
+
+              <div style="border-top: 1px dashed rgba(17,17,17,0.12); padding-top: 12px; margin-top: 10px;">
+                <label class="input-label">محاكي الوصول: لو تم إدخال هذا المبلغ شهرياً (ر.س)</label>
+                <input type="number" id="simMonthlyInput" class="input-field num" placeholder="مثال: 8000" oninput="runGoalSimulator()" />
+                <div id="simResultText" style="font-size: 0.82rem; font-weight: 600; color: var(--ink-primary); margin-top: 8px;"></div>
+              </div>
+            </div>
+
+            <!-- حاسبة تقسيم النسب الفورية -->
+            <div class="glass-card">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+                <h3 style="font-size: 1rem; font-weight: 700;">حاسبة تقسيم الدخل السريعة</h3>
+                <button type="button" class="link-btn" onclick="switchTab('vault')">تعديل النسب</button>
+              </div>
+              <div class="input-group" style="margin-bottom:8px;">
+                <input type="number" id="quickSplitCalcInput" class="input-field num" placeholder="أدخل أي مبلغ لمعرفة تقسيمه..." oninput="renderQuickSplitTool()" />
+              </div>
+              <div id="quickSplitToolOutput"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card" style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+          <div>
+            <div style="font-size:0.92rem; font-weight:700;">كشف التحكيم الرسمي</div>
+            <div style="font-size:0.78rem; color:var(--ink-secondary);">نسخ ملخص النتائج، النسب، وحالة الاعتماد لمشاركته.</div>
+          </div>
+          <button type="button" class="btn btn-primary" style="width:auto;" onclick="copyRefereeReport()">نسخ تقرير التحكيم</button>
+        </div>
+      </section>
+
+      <!-- التبويب 3: الخطط -->
       <section id="view-plans" class="hidden">
         <div class="two-col-grid">
           <div class="glass-card paper-note-corner">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
-              <h3 style="font-size: 1rem; font-weight: 700;">خطتي للوصول إلى 100 ألف</h3>
-              <span class="badge-tag" id="myPlanUpdatedTag">تظهر لصديقتك</span>
+              <h3 style="font-size: 1rem; font-weight: 700;">خطتي</h3>
+              <span class="badge-tag" id="myPlanUpdatedTag">مشتركة</span>
             </div>
             <p style="font-size: 0.78rem; color: var(--ink-secondary); margin-bottom: 10px;">
-              اكتبي خطتك، مصادر دخلك المستهدفة، أو تقسيمك الشهري لتراها صديقتك.
+              مساحة لكتابة خطة الوصول إلى الهدف، مصادر الدخل، أو التقسيم الشهري.
             </p>
-            <textarea id="myPlanTextarea" class="paper-textarea" placeholder="مثال:&#10;- الهدف الشهري: 12,000 ريال&#10;- المصادر: مشاريع تصميم + متجر&#10;- الالتزام: تحويل 70% من كل دفعة مباشرة للتحدي..."></textarea>
-            <button type="button" class="btn btn-primary" style="margin-top: 12px;" onclick="saveMyPlan()">حفظ ونشر خطتي</button>
+            <textarea id="myPlanTextarea" class="paper-textarea" placeholder="مثال:&#10;- الهدف الشهري: 12,000 ريال&#10;- المصادر: مشاريع + متجر&#10;- الالتزام: تحويل نسبة ثابتة من كل دفعة..."></textarea>
+            <button type="button" class="btn btn-primary" style="margin-top: 12px;" onclick="saveMyPlan()">حفظ ونشر الخطة</button>
           </div>
 
           <div class="glass-card paper-note-corner">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
-              <h3 style="font-size: 1rem; font-weight: 700;" id="friendPlanTitle">خطة صديقتي</h3>
-              <span class="badge-tag" id="friendPlanUpdatedTag">بانتظار النشر</span>
+              <h3 style="font-size: 1rem; font-weight: 700;" id="friendPlanTitle">خطة الطرف الثاني</h3>
+              <span class="badge-tag" id="friendPlanUpdatedTag">غير محدّثة</span>
             </div>
             <p style="font-size: 0.78rem; color: var(--ink-secondary); margin-bottom: 10px;">
-              تتحدث تلقائياً فور حفظ صديقتك لخطتها.
+              تتحدث تلقائياً عند الحفظ.
             </p>
-            <div id="friendPlanContent" class="friend-plan-sheet">لم تكتب صديقتك خطتها بعد.</div>
+            <div id="friendPlanContent" class="friend-plan-sheet is-empty">لا توجد خطة حالياً.</div>
           </div>
         </div>
       </section>
 
-      <!-- التبويب 3: مساحتي الخاصة -->
+      <!-- التبويب 4: مساحتي الخاصة ونسب التقسيم -->
       <section id="view-vault" class="hidden">
         <div class="two-col-grid">
-          <div>
+          <div class="col-stack">
             <div class="glass-card vault-hero paper-note-corner">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                <span class="badge-tag" id="vaultOwnerBadge">مساحتك الخاصة</span>
+                <span class="badge-tag" id="vaultOwnerBadge">مساحتي</span>
                 <span style="font-size:0.74rem; color:var(--ink-muted);" id="vaultEmailLabel"></span>
               </div>
-              <div class="vault-eyebrow">رصيدك الفعلي في التحدي</div>
+              <div class="vault-eyebrow">الرصيد الفعلي في التحدي</div>
               <div class="vault-total num" id="myExactTotal">0 ر.س</div>
               <div class="vault-remaining" id="myRemainingText">المتبقي للوصول: 100,000 ر.س</div>
 
@@ -1189,13 +1521,29 @@
               </div>
             </div>
 
+            <!-- إعداد نسب تقسيم الدخل -->
             <div class="section-head">
-              <div class="section-title">إعدادات العرض لصديقتك</div>
+              <div class="section-title">نسب تقسيم الدخل التلقائية</div>
+              <span class="badge-tag" id="allocSumBadge">100%</span>
+            </div>
+            <div class="glass-card paper-note-corner">
+              <p style="font-size: 0.78rem; color: var(--ink-secondary); margin-bottom: 12px;">
+                تُستخدم هذه النسب لحساب حصة التحدي وبقية البنود تلقائياً عند إدخال أي مبلغ جديد.
+              </p>
+              <div id="allocEditorContainer"></div>
+              <div style="display:flex; gap:8px; margin-top:10px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="addAllocationRow()">+ إضافة بند</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="saveAllocationRules()">حفظ النسب</button>
+              </div>
+            </div>
+
+            <div class="section-head">
+              <div class="section-title">إعدادات العرض والمشاركة</div>
             </div>
             <div class="glass-card">
               <div class="toggle-row">
                 <div>
-                  <div class="toggle-title">مشاركة عملياتي وصوري مع صديقتي</div>
+                  <div class="toggle-title">مشاركة العمليات والصور</div>
                   <div class="toggle-desc">إظهار الإضافات والسحوبات والأسباب والصور في السجل المشترك</div>
                 </div>
                 <label class="switch">
@@ -1206,8 +1554,8 @@
 
               <div class="toggle-row">
                 <div>
-                  <div class="toggle-title">إخفاء إجمالي رصيدي فقط</div>
-                  <div class="toggle-desc">يظهر لها السكور والنسبة المئوية بدل المبلغ الإجمالي</div>
+                  <div class="toggle-title">إخفاء إجمالي الرصيد فقط</div>
+                  <div class="toggle-desc">يظهر السكور والنسبة المئوية بدل المبلغ الإجمالي</div>
                 </div>
                 <label class="switch">
                   <input type="checkbox" id="toggleHideExact" onchange="updatePrivacySettings()">
@@ -1217,31 +1565,31 @@
             </div>
           </div>
 
-          <div>
+          <div class="col-stack">
             <div class="section-head" style="margin-top:0;">
               <div class="section-title">سجل عملياتي الكامل</div>
             </div>
             <div class="glass-card" id="myTransactionsList">
-              <div class="empty-state">لم تضيفي أي عمليات بعد</div>
+              <div class="empty-state">لا توجد عمليات مسجلة</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- التبويب 4: الإعدادات -->
+      <!-- التبويب 5: الإعدادات -->
       <section id="view-settings" class="hidden">
         <div class="two-col-grid">
           <div class="glass-card paper-note-corner">
             <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 12px;">الأسماء والنيك نيم</h3>
 
             <div class="input-group">
-              <label class="input-label">اسمك المعروض في التحدي</label>
+              <label class="input-label">الاسم المعروض في التحدي</label>
               <input type="text" id="editDisplayName" class="input-field" maxlength="20" />
             </div>
 
             <div class="input-group">
-              <label class="input-label">نيك نيم لصديقتك (يظهر عندكِ وحدك فقط)</label>
-              <input type="text" id="editFriendNickname" class="input-field" placeholder="اتركيه فارغاً لعرض اسمها الأصلي" maxlength="20" />
+              <label class="input-label">نيك نيم للطرف الثاني (يظهر في حسابي فقط)</label>
+              <input type="text" id="editFriendNickname" class="input-field" placeholder="اتركه فارغاً لعرض الاسم الأصلي" maxlength="20" />
             </div>
 
             <button type="button" class="btn btn-primary" onclick="saveProfileAndNickname()">حفظ التعديلات</button>
@@ -1250,7 +1598,7 @@
           <div class="glass-card">
             <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 8px;">الحساب والأمان</h3>
             <p style="font-size: 0.82rem; color: var(--ink-secondary); margin-bottom: 14px; line-height: 1.6;">
-              لتغيير كلمة المرور الخاصة بحسابك، يمكنكِ إرسال رابط التغيير مباشرة إلى بريدك الإلكتروني المسجل.
+              لتغيير كلمة المرور الخاصة بالحساب، يمكن إرسال رابط التغيير مباشرة إلى البريد الإلكتروني المسجل.
             </p>
             <div style="display:flex; flex-direction:column; gap:10px;">
               <button type="button" class="btn btn-outline" onclick="sendResetForCurrentUser()">إرسال رابط تغيير كلمة المرور</button>
@@ -1265,45 +1613,63 @@
   <!-- شريط التنقل السفلي -->
   <nav class="bottom-nav hidden" id="bottomNav" aria-label="التنقل الرئيسي">
     <button type="button" class="nav-btn active" id="nav-arena" onclick="switchTab('arena')">المنافسة</button>
+    <button type="button" class="nav-btn" id="nav-referee" onclick="switchTab('referee')">التحكيم</button>
     <button type="button" class="nav-btn" id="nav-plans" onclick="switchTab('plans')">الخطط</button>
     <button type="button" class="nav-btn" id="nav-vault" onclick="switchTab('vault')">مساحتي</button>
     <button type="button" class="nav-btn" id="nav-settings" onclick="switchTab('settings')">الإعدادات</button>
   </nav>
 
-  <!-- نافذة إضافة / سحب مبلغ مع السبب والمصدر ورفع صورة مباشرة -->
+  <!-- نافذة إضافة / سحب مبلغ مع حساب النسب التلقائي -->
   <div class="modal-backdrop" id="txModal" onclick="closeModalOnBackdrop(event, 'txModal')">
     <div class="bottom-sheet">
       <div class="sheet-handle"></div>
       <h3 id="txModalTitle" style="font-size: 1.05rem; font-weight: 700; margin-bottom: 12px;">إضافة مبلغ جديد</h3>
 
       <div class="quick-chips" id="quickChipsRow">
-        <button type="button" class="q-chip num" onclick="addQuickAmount(100)">+100</button>
         <button type="button" class="q-chip num" onclick="addQuickAmount(500)">+500</button>
         <button type="button" class="q-chip num" onclick="addQuickAmount(1000)">+1,000</button>
+        <button type="button" class="q-chip num" onclick="addQuickAmount(3000)">+3,000</button>
         <button type="button" class="q-chip num" onclick="addQuickAmount(5000)">+5,000</button>
       </div>
 
       <div class="input-group">
-        <label class="input-label" id="txAmountLabel">كم أضفتِ؟ (ريال سعودي)</label>
-        <input type="number" id="txAmountInput" class="input-field num" inputmode="decimal" placeholder="0" min="1" />
+        <label class="input-label" id="txAmountLabel">إجمالي المبلغ الوارد (ريال سعودي)</label>
+        <input type="number" id="txAmountInput" class="input-field num" inputmode="decimal" placeholder="0" min="1" oninput="updateLiveSplitBox()" />
+      </div>
+
+      <!-- بطاقة تقسيم النسب التلقائي عند الإيداع -->
+      <div id="liveSplitBox" class="split-preview-card hidden">
+        <div class="split-preview-header">
+          <span>تقسيم المبلغ حسب نسبك</span>
+          <button type="button" class="link-btn" onclick="document.getElementById('txModal').classList.remove('open'); switchTab('vault');">تعديل النسب</button>
+        </div>
+        <div id="liveSplitRows"></div>
+        <div class="deposit-mode-grid">
+          <button type="button" class="mode-choice-btn active" id="modeSplitShareBtn" onclick="setDepositMode('split')">
+            إيداع حصة التحدي (<span class="num" id="splitShareBtnAmt">0</span> ر.س)
+          </button>
+          <button type="button" class="mode-choice-btn" id="modeFullAmountBtn" onclick="setDepositMode('full')">
+            إيداع كامل المبلغ (<span class="num" id="fullAmountBtnAmt">0</span> ر.س)
+          </button>
+        </div>
       </div>
 
       <div class="input-group">
-        <label class="input-label" id="txSourceLabel">من وين جاني المبلغ؟</label>
+        <label class="input-label" id="txSourceLabel">من وين جا المبلغ؟</label>
         <div class="cat-pills" id="catPills"></div>
       </div>
 
       <div class="input-group">
-        <label class="input-label" id="txReasonLabel">ليش أضفتِ هذا المبلغ؟ (يظهر لصديقتك)</label>
-        <input type="text" id="txReasonInput" class="input-field" placeholder="مثال: دفعة مشروع تصميم أو تحويل ادخار الأسبوع..." maxlength="120" />
+        <label class="input-label" id="txReasonLabel">سبب الإضافة</label>
+        <input type="text" id="txReasonInput" class="input-field" placeholder="مثال: دفعة مشروع تصميم متجر..." maxlength="120" />
       </div>
 
       <div class="input-group">
-        <label class="input-label">إرفاق صورة مباشرة (إيصال، لقطة شاشة، أو صورة)</label>
+        <label class="input-label">إرفاق صورة مباشرة (إيصال أو لقطة شاشة)</label>
         <label class="upload-box" id="uploadDropzone">
           <input type="file" id="txImageInput" accept="image/*" class="hidden" onchange="handleDirectImageUpload(event)" />
           <div style="font-size: 0.85rem; font-weight: 600; color: var(--ink-primary);">+ اختيار صورة من الجهاز أو الكاميرا</div>
-          <div style="font-size: 0.74rem; color: var(--ink-muted); margin-top: 2px;">رفع مباشر — تظهر لصديقتك داخل العملية</div>
+          <div style="font-size: 0.74rem; color: var(--ink-muted); margin-top: 2px;">رفع مباشر داخل العملية</div>
         </label>
         <div id="uploadPreviewWrap" class="upload-preview-wrap hidden">
           <img id="uploadPreviewImg" class="upload-preview-img" alt="معاينة الصورة" />
@@ -1315,21 +1681,39 @@
     </div>
   </div>
 
-  <!-- نافذة تعديل النيك نيم الخاص لصديقتك -->
+  <!-- نافذة تعديل النيك نيم الخاص -->
   <div class="modal-backdrop" id="nicknameModal" onclick="closeModalOnBackdrop(event, 'nicknameModal')">
     <div class="bottom-sheet">
       <div class="sheet-handle"></div>
-      <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 6px;">نيك نيم خاص لصديقتك</h3>
+      <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 6px;">نيك نيم خاص</h3>
       <p style="font-size: 0.8rem; color: var(--ink-secondary); margin-bottom: 14px;">
-        هذا الاسم يظهر في شاشتك أنتِ فقط، وصديقتك لن تراه أبداً.
+        هذا الاسم يظهر في شاشتك فقط، ولا يظهر لدى الطرف الثاني.
       </p>
 
       <div class="input-group">
         <label class="input-label">الاسم المستعار</label>
-        <input type="text" id="modalNicknameInput" class="input-field" placeholder="اتركيه فارغاً للعودة لاسمها الأصلي" maxlength="20" />
+        <input type="text" id="modalNicknameInput" class="input-field" placeholder="اتركه فارغاً للعودة للاسم الأصلي" maxlength="20" />
       </div>
 
       <button type="button" class="btn btn-primary" onclick="saveModalNickname()">حفظ الاسم الخاص</button>
+    </div>
+  </div>
+
+  <!-- نافذة ملاحظة التحكيم / المراجعة على عملية -->
+  <div class="modal-backdrop" id="auditModal" onclick="closeModalOnBackdrop(event, 'auditModal')">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 6px;">طلب مراجعة / توضيح تحكيمي</h3>
+      <p style="font-size: 0.8rem; color: var(--ink-secondary); margin-bottom: 14px;">
+        اكتب ملاحظة التحكيم لتظهر على العملية في لوحة المنافسة.
+      </p>
+
+      <div class="input-group">
+        <label class="input-label">ملاحظة المراجعة</label>
+        <input type="text" id="auditCommentInput" class="input-field" placeholder="مثال: يرجى إرفاق صورة التحويل..." maxlength="100" />
+      </div>
+
+      <button type="button" class="btn btn-primary" onclick="submitAuditFlag()">إرسال طلب المراجعة</button>
     </div>
   </div>
 
@@ -1376,6 +1760,13 @@
     const PLUS_SOURCES = ["عمل حر", "مشروع", "ادخار", "استثمار", "راتب / مكافأة", "أخرى"];
     const MINUS_SOURCES = ["التزام ضروري", "استثمار / بضاعة", "طوارئ", "مصاريف شخصية", "تصحيح رقم", "أخرى"];
 
+    const DEFAULT_ALLOCATIONS = [
+      { id: "challenge", label: "تحدي الـ 100 ألف", pct: 50, isChallenge: true },
+      { id: "growth", label: "تطوير ومشاريع", pct: 20, isChallenge: false },
+      { id: "personal", label: "مصروف شخصي", pct: 20, isChallenge: false },
+      { id: "emergency", label: "طوارئ والتزامات", pct: 10, isChallenge: false }
+    ];
+
     const GOAL_AMOUNT = 100000;
     const MILESTONES = [10000, 25000, 50000, 75000, 100000];
 
@@ -1387,11 +1778,24 @@
       user: null,
       authMode: "login",
       publicProfiles: {},
-      myVault: { exactTotal: 0, transactions: [], friendNickname: "" },
-      feed: [],
+      myVault: {
+        exactTotal: 0,
+        transactions: [],
+        friendNickname: "",
+        allocations: JSON.parse(JSON.stringify(DEFAULT_ALLOCATIONS))
+      },
+      draftAllocations: JSON.parse(JSON.stringify(DEFAULT_ALLOCATIONS)),
+      feedOps: {},
+      charter: {
+        deadline: "",
+        rules: "",
+        approvals: {}
+      },
       txType: "plus",
       txCategory: "عمل حر",
+      depositMode: "split",
       pendingImageBase64: "",
+      activeAuditOpId: null,
       listenersAttached: false
     };
 
@@ -1411,7 +1815,7 @@
     }
 
     function formatTimeAgo(ts) {
-      if (!ts) return "بانتظار أول دفعة";
+      if (!ts) return "لا توجد عمليات بعد";
       const diff = Math.floor((Date.now() - ts) / 1000);
       if (diff < 60) return "الآن";
       if (diff < 3600) return `منذ ${Math.floor(diff / 60)} دقيقة`;
@@ -1425,7 +1829,6 @@
       }[m]));
     }
 
-    // ضغط الصورة مباشرة من الجهاز إلى Base64 خفيف وسريع
     function compressImageFile(file, maxDim = 920, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1468,7 +1871,7 @@
         document.getElementById("uploadPreviewWrap").classList.remove("hidden");
         document.getElementById("uploadDropzone").classList.add("hidden");
       } catch (err) {
-        showToast("تعذر قراءة الصورة، جربي صورة أخرى");
+        showToast("تعذر قراءة الصورة، جرب صورة أخرى");
       }
     };
 
@@ -1496,10 +1899,10 @@
       document.getElementById("modeSignupBtn").classList.toggle("active", mode === "signup");
       document.getElementById("authPassLabel").textContent = mode === "login"
         ? "كلمة المرور"
-        : "أنشئي كلمة مرور جديدة (6 خانات على الأقل)";
+        : "إنشاء كلمة مرور جديدة (6 خانات على الأقل)";
       document.getElementById("authSubmitBtn").textContent = mode === "login"
         ? "تسجيل الدخول"
-        : "إنشاء الحساب والدخول";
+        : "تفعيل الحساب والدخول";
       document.getElementById("forgotRow").classList.toggle("hidden", mode !== "login");
     };
 
@@ -1518,20 +1921,20 @@
       try {
         if (state.authMode === "signup") {
           await createUserWithEmailAndPassword(auth, email, password);
-          showToast("تم تفعيل حسابك بنجاح");
+          showToast("تم تفعيل الحساب بنجاح");
         } else {
           await signInWithEmailAndPassword(auth, email, password);
         }
       } catch (err) {
         if (err.code === "auth/email-already-in-use") {
-          showToast("الحساب مفعل مسبقاً — اختاري تسجيل الدخول");
+          showToast("الحساب مفعّل مسبقاً — اختر تسجيل الدخول");
           setAuthMode("login");
         } else if (err.code === "auth/invalid-credential" || err.code === "auth/wrong-password" || err.code === "auth/user-not-found") {
-          showToast("بيانات الدخول غير صحيحة أو لم يُفعّل الحساب بعد");
+          showToast("بيانات الدخول غير صحيحة أو الحساب غير مفعّل");
         } else if (err.code === "auth/weak-password") {
           showToast("كلمة المرور يجب أن تكون 6 خانات على الأقل");
         } else {
-          showToast("تعذر الدخول — تأكدي من تفعيل Email/Password في Firebase");
+          showToast("تعذر الدخول — تأكد من تفعيل Email/Password في Firebase");
         }
       } finally {
         btn.disabled = false;
@@ -1541,7 +1944,7 @@
     window.handleResetPassword = async function() {
       const email = document.getElementById("authEmail").value.trim().toLowerCase();
       if (!email) {
-        showToast("اكتبي بريدك الإلكتروني أولاً");
+        showToast("أدخل البريد الإلكتروني أولاً");
         document.getElementById("authEmail").focus();
         return;
       }
@@ -1551,9 +1954,9 @@
       }
       try {
         await sendPasswordResetEmail(auth, email);
-        showToast("تم إرسال رابط تغيير كلمة المرور لبريدك");
+        showToast("تم إرسال رابط تغيير كلمة المرور للبريد");
       } catch (err) {
-        showToast("تأكدي أن الحساب مفعّل مسبقاً ثم أعيدي المحاولة");
+        showToast("تأكد أن الحساب مفعّل مسبقاً ثم أعد المحاولة");
       }
     };
 
@@ -1609,17 +2012,37 @@
 
       onValue(ref(db, `challenge100k/vaults/${uid}`), (snap) => {
         const val = snap.val() || {};
+        const allocs = Array.isArray(val.allocations) && val.allocations.length
+          ? val.allocations
+          : JSON.parse(JSON.stringify(DEFAULT_ALLOCATIONS));
         state.myVault = {
           exactTotal: val.exactTotal || 0,
           transactions: val.transactions || [],
-          friendNickname: val.friendNickname || ""
+          friendNickname: val.friendNickname || "",
+          allocations: allocs
         };
+        state.draftAllocations = JSON.parse(JSON.stringify(allocs));
         renderAll();
       });
 
       onValue(ref(db, "challenge100k/feed"), (snap) => {
-        state.feed = snap.val() || [];
-        renderArena();
+        const val = snap.val() || {};
+        if (Array.isArray(val)) {
+          const obj = {};
+          val.filter(Boolean).forEach(item => {
+            const k = item.id || ("op_" + (item.ts || Date.now()));
+            obj[k] = { ...item, id: k };
+          });
+          state.feedOps = obj;
+        } else {
+          state.feedOps = val.ops || {};
+          state.charter = {
+            deadline: val.charter?.deadline || "",
+            rules: val.charter?.rules || "",
+            approvals: val.charter?.approvals || {}
+          };
+        }
+        renderAll();
       });
     }
 
@@ -1644,7 +2067,7 @@
       if (!state.user) return;
       const name = document.getElementById("onboardingNameInput").value.trim();
       if (!name) {
-        showToast("اكتبي اسمك أولاً");
+        showToast("أدخل الاسم أولاً");
         return;
       }
       const uid = state.user.uid;
@@ -1658,7 +2081,7 @@
         planUpdatedAt: null,
         updatedAt: Date.now()
       });
-      showToast(`أهلاً بكِ يا ${name}`);
+      showToast(`أهلاً ${name}`);
     };
 
     function getFriendEntry() {
@@ -1672,31 +2095,67 @@
       if (state.user && uid !== state.user.uid && state.myVault.friendNickname) {
         return state.myVault.friendNickname;
       }
-      return originalName || "متسابقة";
+      return originalName || "مشارك";
+    }
+
+    function getAllFeedOpsArray() {
+      return Object.values(state.feedOps || {}).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    }
+
+    function computeRefereeBadges(total, opsList) {
+      const badges = [];
+      if (opsList.length > 0) badges.push({ text: "نشط", tone: "" });
+      if (total >= 10000) badges.push({ text: "نادي 10K", tone: "green" });
+      if (total >= 25000) badges.push({ text: "ربع الطريق", tone: "green" });
+      if (total >= 50000) badges.push({ text: "منتصف الطريق", tone: "green" });
+      if (total >= 100000) badges.push({ text: "بطل 100K", tone: "crown" });
+      const hasWithdrawals = opsList.some(o => o.type === "minus");
+      if (opsList.length >= 3 && !hasWithdrawals) badges.push({ text: "انضباط بلا سحب", tone: "green" });
+      const hasProof = opsList.some(o => !!o.imageData);
+      if (hasProof) badges.push({ text: "موثّق بالإثبات", tone: "" });
+      return badges.slice(0, 4);
     }
 
     function renderAll() {
       if (!state.user) return;
       renderArena();
+      renderRefereeTools();
       renderPlans();
       renderVault();
       renderSettings();
     }
 
-    function renderOperationCardHtml(item, actorName, allowDelete = false) {
+    // بناء بطاقة عملية واحدة (مع حالة التحكيم)
+    function renderOperationCardHtml(item, options = {}) {
+      const { allowDelete = false, allowAudit = false } = options;
       const isPlus = item.type !== "minus";
-      const sourceLabel = isPlus ? "من وين:" : "سبب / وجهة السحب:";
+      const sourceLabel = isPlus ? "المصدر:" : "وجهة السحب:";
       const reasonText = item.reason || item.note || "";
       const amountDisplay = item.hiddenAmount
         ? "تم التحديث"
         : `${isPlus ? "+" : "-"}${formatNumber(item.amount)} ر.س`;
 
+      let auditBadgeHtml = "";
+      if (item.auditStatus === "verified") {
+        auditBadgeHtml = `<span class="audit-pill verified">معتمد ✓</span>`;
+      } else if (item.auditStatus === "flagged") {
+        auditBadgeHtml = `<span class="audit-pill flagged">مراجعة تحكيمية</span>`;
+      }
+
+      const auditButtonsHtml = allowAudit ? `
+        <div class="audit-actions">
+          <button type="button" class="audit-btn ${item.auditStatus === "verified" ? "active-ok" : ""}" onclick="verifyOperation('${item.id}')">اعتماد ✓</button>
+          <button type="button" class="audit-btn ${item.auditStatus === "flagged" ? "active-flag" : ""}" onclick="openAuditModal('${item.id}')">مراجعة ؟</button>
+        </div>
+      ` : "";
+
       return `
         <div class="op-card">
           <div class="op-top">
             <div class="op-actor">
-              <span class="op-name">${escapeHtml(actorName)}</span>
               <span class="op-type-pill ${isPlus ? "plus" : "minus"}">${isPlus ? "إضافة" : "سحب"}</span>
+              ${item.splitPct ? `<span class="badge-tag">نسبة ${item.splitPct}%</span>` : ""}
+              ${auditBadgeHtml}
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
               <span class="op-amount num ${isPlus ? "plus" : "minus"}">${amountDisplay}</span>
@@ -1709,17 +2168,32 @@
               <span class="op-detail-label">${sourceLabel}</span>
               <span class="op-detail-val">${escapeHtml(item.category || "غير محدد")}</span>
             </div>
+            ${item.grossAmount && item.grossAmount > item.amount ? `
+              <div class="op-detail-row">
+                <span class="op-detail-label">التوزيع:</span>
+                <span class="op-detail-val">حصة التحدي (${item.splitPct}%) من أصل <span class="num">${formatNumber(item.grossAmount)}</span> ر.س</span>
+              </div>
+            ` : ""}
             ${reasonText ? `
               <div class="op-detail-row">
-                <span class="op-detail-label">${isPlus ? "ليش أضفت:" : "ليش سحبت:"}</span>
+                <span class="op-detail-label">${isPlus ? "سبب الإضافة:" : "سبب السحب:"}</span>
                 <span class="op-detail-val">${escapeHtml(reasonText)}</span>
+              </div>
+            ` : ""}
+            ${item.auditComment ? `
+              <div class="op-detail-row" style="margin-top:4px; color:var(--accent-amber);">
+                <span class="op-detail-label" style="color:var(--accent-amber);">ملاحظة التحكيم:</span>
+                <span class="op-detail-val" style="color:var(--accent-amber);">${escapeHtml(item.auditComment)}</span>
               </div>
             ` : ""}
           </div>
 
           ${item.imageData ? `<img src="${item.imageData}" class="op-image-thumb" alt="صورة مرفقة" onclick="openLightbox(this.src)" />` : ""}
 
-          <div class="op-time">${formatTimeAgo(item.ts)}</div>
+          <div class="op-footer">
+            <span class="op-time">${formatTimeAgo(item.ts)}</span>
+            ${auditButtonsHtml}
+          </div>
         </div>
       `;
     }
@@ -1727,8 +2201,12 @@
     function renderArena() {
       if (!state.user) return;
       const myUid = state.user.uid;
-      const myPub = state.publicProfiles[myUid] || { name: "أنتِ", total: 0 };
+      const myPub = state.publicProfiles[myUid] || { name: "حسابي", total: 0 };
       const friend = getFriendEntry();
+
+      const allOps = getAllFeedOpsArray();
+      const mySharedOps = allOps.filter(op => op.uid === myUid);
+      const friendSharedOps = friend ? allOps.filter(op => op.uid === friend.uid) : [];
 
       const myExact = state.myVault.exactTotal || 0;
       const myPct = Math.min(100, (myExact / GOAL_AMOUNT) * 100);
@@ -1737,7 +2215,16 @@
       const friendPct = Math.min(100, (friendTotal / GOAL_AMOUNT) * 100);
       const friendShownName = friend
         ? getDisplayNameFor(friend.uid, friend.name)
-        : "بانتظار دخول صديقتك";
+        : "الطرف الثاني";
+
+      // تحديث شارة الموعد النهائي في الهيدر
+      const deadlineBadge = document.getElementById("arenaDeadlineBadge");
+      if (state.charter.deadline) {
+        const daysLeft = Math.ceil((new Date(state.charter.deadline) - new Date()) / 86400000);
+        deadlineBadge.textContent = daysLeft > 0 ? `متبقي ${daysLeft} يوم` : "انتهت المدة";
+      } else {
+        deadlineBadge.textContent = "تحكيم مباشر";
+      }
 
       const isMeLeading = myExact > friendTotal;
       const isFriendLeading = friend && friendTotal > myExact;
@@ -1751,9 +2238,10 @@
           totalShown: myExact,
           hideExact: false,
           updatedAt: myPub.updatedAt,
-          planSnippet: myPub.plan ? myPub.plan.split("\n")[0] : "لم تكتبي خطتك بعد",
+          planSnippet: myPub.plan ? myPub.plan.split("\n")[0] : "لا توجد خطة حالياً",
           leading: isMeLeading,
-          hasNickname: false
+          hasNickname: false,
+          badges: computeRefereeBadges(myExact, mySharedOps)
         },
         {
           isMe: false,
@@ -1763,9 +2251,10 @@
           totalShown: friendTotal,
           hideExact: friend ? !!friend.hideExact : false,
           updatedAt: friend ? friend.updatedAt : null,
-          planSnippet: friend?.plan ? friend.plan.split("\n")[0] : "لا توجد خطة منشورة",
+          planSnippet: friend?.plan ? friend.plan.split("\n")[0] : "لا توجد خطة حالياً",
           leading: isFriendLeading,
-          hasNickname: !!(friend && state.myVault.friendNickname)
+          hasNickname: !!(friend && state.myVault.friendNickname),
+          badges: computeRefereeBadges(friendTotal, friendSharedOps)
         }
       ];
 
@@ -1781,6 +2270,10 @@
           ? `<span style="letter-spacing:2px;">••••</span> ر.س`
           : `<span class="num">${formatNumber(c.totalShown)}</span> ر.س`;
 
+        const badgesHtml = c.badges.length
+          ? `<div class="ref-badges-row">${c.badges.map(b => `<span class="badge-tag ${b.tone}">${b.text}</span>`).join("")}</div>`
+          : "";
+
         return `
           <div class="glass-card competitor-card ${c.leading ? "leader" : ""}">
             <div class="comp-header">
@@ -1789,11 +2282,11 @@
                 <div>
                   <div class="comp-name">
                     <span>${escapeHtml(c.shownName)}</span>
-                    ${c.leading ? `<span class="badge-tag crown">المتقدمة</span>` : ""}
-                    ${c.isMe ? `<span class="badge-tag">أنتِ</span>` : ""}
+                    ${c.leading ? `<span class="badge-tag crown">المتقدم</span>` : ""}
+                    ${c.isMe ? `<span class="badge-tag">حسابي</span>` : ""}
                     ${!c.isMe && friend ? `<button type="button" class="nickname-edit-btn" onclick="openNicknameModal()">✎ ${c.hasNickname ? "تعديل اللقب" : "نيك نيم"}</button>` : ""}
                   </div>
-                  <div class="comp-sub">${c.isMe || friend ? formatTimeAgo(c.updatedAt) : "لم تسجل الدخول بعد"}</div>
+                  <div class="comp-sub">${c.isMe || friend ? formatTimeAgo(c.updatedAt) : "بانتظار البدء"}</div>
                 </div>
               </div>
               <div class="score-block">
@@ -1805,6 +2298,7 @@
               <div class="progress-fill ${idx === 1 ? "secondary" : ""}" style="width: ${c.pct}%"></div>
             </div>
             <div class="milestones-row">${milesHtml}</div>
+            ${badgesHtml}
             <div class="plan-preview-box">
               <span class="plan-preview-text">الخطة: ${escapeHtml(c.planSnippet)}</span>
               <button type="button" class="link-btn" onclick="switchTab('plans')">عرض الخطط</button>
@@ -1815,29 +2309,289 @@
 
       const headline = document.getElementById("leaderHeadline");
       if (myExact === 0 && friendTotal === 0) {
-        headline.textContent = "بداية التحدي — بانتظار أول دفعة!";
+        headline.textContent = "بداية التحدي";
       } else if (myExact === friendTotal) {
-        headline.textContent = "تعادل تام في السكور!";
+        headline.textContent = "تعادل في السكور";
       } else if (myExact > friendTotal) {
-        headline.textContent = `أنتِ متقدمة بفارق ${(myPct - friendPct).toFixed(1)}%`;
+        headline.textContent = `${myPub.name} في الصدارة بفارق ${(myPct - friendPct).toFixed(1)}%`;
       } else {
-        headline.textContent = `${friendShownName} متقدمة بفارق ${(friendPct - myPct).toFixed(1)}%`;
+        headline.textContent = `${friendShownName} في الصدارة بفارق ${(friendPct - myPct).toFixed(1)}%`;
       }
 
-      const feedEl = document.getElementById("publicFeedContainer");
-      const feedItems = (state.feed || []).slice(0, 25);
-      if (!feedItems.length) {
-        feedEl.innerHTML = `<div class="empty-state">لا توجد عمليات مسجلة بعد — أضيفي أول عملية من تبويب مساحتي</div>`;
+      // السجلان المنفصلان
+      document.getElementById("myFeedHeading").textContent = `آخر عمليات ${myPub.name || "حسابي"}`;
+      document.getElementById("friendFeedHeading").textContent = `آخر عمليات ${friendShownName}`;
+
+      const myFeedEl = document.getElementById("myPublicFeedContainer");
+      if (!mySharedOps.length) {
+        myFeedEl.innerHTML = `<div class="empty-state">لا توجد عمليات مسجلة</div>`;
       } else {
-        feedEl.innerHTML = feedItems.map(item => {
-          const actorName = item.uid
-            ? getDisplayNameFor(item.uid, item.playerName)
-            : item.playerName;
-          return renderOperationCardHtml(item, actorName, false);
-        }).join("");
+        myFeedEl.innerHTML = mySharedOps.slice(0, 15).map(op =>
+          renderOperationCardHtml(op, { allowDelete: false, allowAudit: false })
+        ).join("");
+      }
+
+      const friendFeedEl = document.getElementById("friendPublicFeedContainer");
+      if (!friendSharedOps.length) {
+        friendFeedEl.innerHTML = `<div class="empty-state">لا توجد عمليات مسجلة</div>`;
+      } else {
+        friendFeedEl.innerHTML = friendSharedOps.slice(0, 15).map(op =>
+          renderOperationCardHtml(op, { allowDelete: false, allowAudit: true })
+        ).join("");
       }
     }
 
+    // إجراءات التحكيم على عمليات الطرف الثاني
+    window.verifyOperation = async function(opId) {
+      if (!state.user || !state.feedOps[opId]) return;
+      const current = state.feedOps[opId].auditStatus;
+      const nextStatus = current === "verified" ? "" : "verified";
+      await update(ref(db, `challenge100k/feed/ops/${opId}`), {
+        auditStatus: nextStatus,
+        auditComment: nextStatus === "verified" ? "" : (state.feedOps[opId].auditComment || "")
+      });
+      showToast(nextStatus === "verified" ? "تم اعتماد العملية ✓" : "تم إلغاء الاعتماد");
+    };
+
+    window.openAuditModal = function(opId) {
+      state.activeAuditOpId = opId;
+      document.getElementById("auditCommentInput").value = state.feedOps[opId]?.auditComment || "";
+      document.getElementById("auditModal").classList.add("open");
+      setTimeout(() => document.getElementById("auditCommentInput").focus(), 120);
+    };
+
+    window.submitAuditFlag = async function() {
+      const opId = state.activeAuditOpId;
+      if (!opId || !state.feedOps[opId]) return;
+      const comment = document.getElementById("auditCommentInput").value.trim();
+      await update(ref(db, `challenge100k/feed/ops/${opId}`), {
+        auditStatus: "flagged",
+        auditComment: comment || "طلب مراجعة وتوضيح"
+      });
+      document.getElementById("auditModal").classList.remove("open");
+      showToast("تم تسجيل ملاحظة المراجعة");
+    };
+
+    // تبويب التحكيم والأدوات
+    function renderRefereeTools() {
+      if (!state.user) return;
+      const myUid = state.user.uid;
+      const myPub = state.publicProfiles[myUid] || { name: "الطرف الأول" };
+      const friend = getFriendEntry();
+      const friendName = friend ? getDisplayNameFor(friend.uid, friend.name) : "الطرف الثاني";
+
+      const deadlineInput = document.getElementById("charterDeadlineInput");
+      const rulesInput = document.getElementById("charterRulesInput");
+      if (document.activeElement !== deadlineInput) {
+        deadlineInput.value = state.charter.deadline || "";
+      }
+      if (document.activeElement !== rulesInput) {
+        rulesInput.value = state.charter.rules || "";
+      }
+
+      const approvals = state.charter.approvals || {};
+      const myApproved = !!approvals[myUid];
+      const friendApproved = friend ? !!approvals[friend.uid] : false;
+
+      const statusTag = document.getElementById("charterStatusTag");
+      if (myApproved && friendApproved) {
+        statusTag.textContent = "معتمد من الطرفين ✓";
+        statusTag.className = "badge-tag green";
+      } else {
+        statusTag.textContent = "بانتظار الاعتماد";
+        statusTag.className = "badge-tag";
+      }
+
+      document.getElementById("approveCharterBtn").textContent = myApproved ? "إلغاء اعتمادي" : "اعتماد الميثاق ✓";
+
+      document.getElementById("charterApprovalsGrid").innerHTML = `
+        <div class="approval-box ${myApproved ? "approved" : ""}">
+          <span>${escapeHtml(myPub.name)}</span>
+          <span>${myApproved ? "موافق ✓" : "بانتظار الموافقة"}</span>
+        </div>
+        <div class="approval-box ${friendApproved ? "approved" : ""}">
+          <span>${escapeHtml(friendName)}</span>
+          <span>${friendApproved ? "موافق ✓" : "بانتظار الموافقة"}</span>
+        </div>
+      `;
+
+      // حساب مؤشر السرعة والالتزام (Pace)
+      const myExact = state.myVault.exactTotal || 0;
+      const remaining = Math.max(0, GOAL_AMOUNT - myExact);
+      if (state.charter.deadline) {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const end = new Date(state.charter.deadline);
+        const daysLeft = Math.max(1, Math.ceil((end - today) / 86400000));
+        const dailyReq = remaining / daysLeft;
+        const monthlyReq = dailyReq * 30;
+
+        document.getElementById("paceDaysLeft").textContent = formatNumber(daysLeft);
+        document.getElementById("paceDailyReq").textContent = `${formatNumber(dailyReq)} ر.س`;
+        document.getElementById("paceMonthlyReq").textContent = `${formatNumber(monthlyReq)} ر.س`;
+        document.getElementById("paceSummaryText").textContent = remaining === 0
+          ? "تم تحقيق الهدف بالكامل قبل الموعد."
+          : `للوصول إلى 100,000 ريال بحلول ${state.charter.deadline}، يلزم توفير ${formatNumber(monthlyReq)} ريال شهرياً.`;
+      } else {
+        document.getElementById("paceDaysLeft").textContent = "—";
+        document.getElementById("paceDailyReq").textContent = "—";
+        document.getElementById("paceMonthlyReq").textContent = "—";
+        document.getElementById("paceSummaryText").textContent = "حدد الموعد النهائي في الميثاق لحساب المعدل اليومي والشهري المطلوب تلقائياً.";
+      }
+
+      renderQuickSplitTool();
+    }
+
+    window.saveCharter = async function() {
+      if (!state.user) return;
+      const deadline = document.getElementById("charterDeadlineInput").value;
+      const rules = document.getElementById("charterRulesInput").value.trim();
+      await update(ref(db, "challenge100k/feed/charter"), {
+        deadline,
+        rules,
+        approvals: {} // إعادة تعيين الاعتماد عند تعديل البنود
+      });
+      showToast("تم حفظ الميثاق وتحديث البنود");
+    };
+
+    window.toggleApproveCharter = async function() {
+      if (!state.user) return;
+      const uid = state.user.uid;
+      const current = !!(state.charter.approvals || {})[uid];
+      await update(ref(db, "challenge100k/feed/charter/approvals"), {
+        [uid]: current ? null : Date.now()
+      });
+      showToast(current ? "تم إلغاء الاعتماد" : "تم اعتماد ميثاق التحكيم ✓");
+    };
+
+    window.runGoalSimulator = function() {
+      const monthly = Number(document.getElementById("simMonthlyInput").value);
+      const out = document.getElementById("simResultText");
+      if (!monthly || monthly <= 0) {
+        out.textContent = "";
+        return;
+      }
+      const remaining = Math.max(0, GOAL_AMOUNT - (state.myVault.exactTotal || 0));
+      if (remaining === 0) {
+        out.textContent = "تم الوصول للهدف بالفعل.";
+        return;
+      }
+      const monthsNeeded = Math.ceil(remaining / monthly);
+      const targetDate = new Date();
+      targetDate.setMonth(targetDate.getMonth() + monthsNeeded);
+      const dateStr = targetDate.toLocaleDateString("ar-SA", { year: "numeric", month: "long" });
+      out.textContent = `المدة المتوقعة للوصول: ${monthsNeeded} شهر (حوالي ${dateStr})`;
+    };
+
+    window.renderQuickSplitTool = function() {
+      const val = Number(document.getElementById("quickSplitCalcInput").value);
+      const out = document.getElementById("quickSplitToolOutput");
+      if (!val || val <= 0) {
+        out.innerHTML = "";
+        return;
+      }
+      const allocs = state.myVault.allocations || DEFAULT_ALLOCATIONS;
+      out.innerHTML = `
+        <div class="split-preview-card" style="margin-bottom:0;">
+          ${allocs.map(a => {
+            const share = (val * (Number(a.pct) || 0)) / 100;
+            return `
+              <div class="split-row-item ${a.isChallenge ? "highlight" : ""}">
+                <span>${escapeHtml(a.label)} (<span class="num">${a.pct}%</span>)</span>
+                <span class="num">${formatNumber(share)} ر.س</span>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    };
+
+    window.copyRefereeReport = async function() {
+      if (!state.user) return;
+      const myPub = state.publicProfiles[state.user.uid] || { name: "الطرف الأول" };
+      const friend = getFriendEntry();
+      const friendName = friend ? getDisplayNameFor(friend.uid, friend.name) : "الطرف الثاني";
+      const myTotal = state.myVault.exactTotal || 0;
+      const friendTotal = friend ? (friend.total || 0) : 0;
+
+      const report = [
+        "📋 تقرير تحكيم تحدي صفر إلى 100 (Zero to 100K)",
+        `• ${myPub.name}: ${formatNumber(myTotal)} ر.س (${((myTotal / GOAL_AMOUNT) * 100).toFixed(1)}%)`,
+        `• ${friendName}: ${friend?.hideExact ? "مخفي" : formatNumber(friendTotal) + " ر.س"} (${((friendTotal / GOAL_AMOUNT) * 100).toFixed(1)}%)`,
+        state.charter.deadline ? `• الموعد النهائي: ${state.charter.deadline}` : ""
+      ].filter(Boolean).join("\n");
+
+      try {
+        await navigator.clipboard.writeText(report);
+        showToast("تم نسخ تقرير التحكيم");
+      } catch (e) {
+        showToast("تعذر النسخ التلقائي");
+      }
+    };
+
+    // محرر النسب في تبويب مساحتي
+    function renderAllocationEditor() {
+      const container = document.getElementById("allocEditorContainer");
+      const list = state.draftAllocations || [];
+      const sum = list.reduce((acc, item) => acc + (Number(item.pct) || 0), 0);
+
+      const badge = document.getElementById("allocSumBadge");
+      badge.textContent = `المجموع: ${sum}%`;
+      badge.className = `badge-tag ${sum === 100 ? "green" : "amber"}`;
+
+      container.innerHTML = list.map((item, idx) => `
+        <div class="alloc-editor-row">
+          <input type="text" class="alloc-input" value="${escapeHtml(item.label)}" ${item.isChallenge ? "disabled" : ""} oninput="updateDraftAlloc(${idx}, 'label', this.value)" placeholder="اسم البند" />
+          <input type="number" class="alloc-input num" value="${item.pct}" min="0" max="100" oninput="updateDraftAlloc(${idx}, 'pct', this.value)" placeholder="%" />
+          ${item.isChallenge ? `<span style="width:28px; text-align:center; font-size:0.75rem; color:var(--ink-muted);">أساسي</span>` : `<button type="button" class="del-btn" onclick="removeAllocationRow(${idx})">✕</button>`}
+        </div>
+      `).join("");
+    }
+
+    window.updateDraftAlloc = function(idx, field, val) {
+      if (!state.draftAllocations[idx]) return;
+      state.draftAllocations[idx][field] = field === "pct" ? Number(val) : val;
+      const sum = state.draftAllocations.reduce((acc, item) => acc + (Number(item.pct) || 0), 0);
+      const badge = document.getElementById("allocSumBadge");
+      badge.textContent = `المجموع: ${sum}%`;
+      badge.className = `badge-tag ${sum === 100 ? "green" : "amber"}`;
+    };
+
+    window.addAllocationRow = function() {
+      state.draftAllocations.push({
+        id: "b_" + Date.now(),
+        label: "بند جديد",
+        pct: 0,
+        isChallenge: false
+      });
+      renderAllocationEditor();
+    };
+
+    window.removeAllocationRow = function(idx) {
+      if (state.draftAllocations[idx]?.isChallenge) return;
+      state.draftAllocations.splice(idx, 1);
+      renderAllocationEditor();
+    };
+
+    window.saveAllocationRules = async function() {
+      if (!state.user) return;
+      const sum = state.draftAllocations.reduce((acc, item) => acc + (Number(item.pct) || 0), 0);
+      if (sum !== 100) {
+        showToast(`يجب أن يكون مجموع النسب 100% (المجموع الحالي ${sum}%)`);
+        return;
+      }
+      const cleaned = state.draftAllocations.map(a => ({
+        ...a,
+        label: (a.label || "بند").trim(),
+        pct: Number(a.pct) || 0
+      }));
+      await update(ref(db, `challenge100k/vaults/${state.user.uid}`), {
+        allocations: cleaned
+      });
+      showToast("تم حفظ نسب التقسيم بنجاح");
+    };
+
+    // تبويب الخطط
     function renderPlans() {
       if (!state.user) return;
       const myPub = state.publicProfiles[state.user.uid] || {};
@@ -1849,16 +2603,22 @@
       }
       document.getElementById("myPlanUpdatedTag").textContent = myPub.planUpdatedAt
         ? `محدّثة ${formatTimeAgo(myPub.planUpdatedAt)}`
-        : "تظهر لصديقتك";
+        : "مشتركة";
 
-      const friendName = friend ? getDisplayNameFor(friend.uid, friend.name) : "صديقتي";
+      const friendName = friend ? getDisplayNameFor(friend.uid, friend.name) : "الطرف الثاني";
       document.getElementById("friendPlanTitle").textContent = `خطة ${friendName}`;
       document.getElementById("friendPlanUpdatedTag").textContent = friend?.planUpdatedAt
         ? `محدّثة ${formatTimeAgo(friend.planUpdatedAt)}`
-        : "بانتظار النشر";
-      document.getElementById("friendPlanContent").textContent = friend?.plan
-        ? friend.plan
-        : `لم تكتب ${friendName} خطتها بعد.`;
+        : "غير محدّثة";
+
+      const friendPlanBox = document.getElementById("friendPlanContent");
+      if (friend?.plan) {
+        friendPlanBox.textContent = friend.plan;
+        friendPlanBox.classList.remove("is-empty");
+      } else {
+        friendPlanBox.textContent = "لا توجد خطة حالياً.";
+        friendPlanBox.classList.add("is-empty");
+      }
     }
 
     window.saveMyPlan = async function() {
@@ -1869,7 +2629,7 @@
         plan: planText,
         planUpdatedAt: Date.now()
       });
-      showToast("تم حفظ خطتك ونشرها لصديقتك");
+      showToast("تم حفظ الخطة ونشرها");
     };
 
     function renderVault() {
@@ -1881,18 +2641,20 @@
       document.getElementById("vaultOwnerBadge").textContent = `مساحة ${myPub.name || ""}`;
       document.getElementById("myExactTotal").textContent = `${formatNumber(total)} ر.س`;
       document.getElementById("myRemainingText").textContent = remaining === 0
-        ? "مبروك! وصلتِ لهدف الـ 100,000 ريال"
+        ? "تم الوصول لهدف الـ 100,000 ريال"
         : `المتبقي للوصول: ${formatNumber(remaining)} ر.س`;
 
       document.getElementById("toggleShareOps").checked = !myPub.hideFeed;
       document.getElementById("toggleHideExact").checked = !!myPub.hideExact;
 
+      renderAllocationEditor();
+
       const txListEl = document.getElementById("myTransactionsList");
       const txs = state.myVault.transactions || [];
       if (!txs.length) {
-        txListEl.innerHTML = `<div class="empty-state">لم تضيفي أي عمليات بعد</div>`;
+        txListEl.innerHTML = `<div class="empty-state">لا توجد عمليات مسجلة</div>`;
       } else {
-        txListEl.innerHTML = txs.map(tx => renderOperationCardHtml(tx, myPub.name || "أنتِ", true)).join("");
+        txListEl.innerHTML = txs.map(tx => renderOperationCardHtml(tx, { allowDelete: true, allowAudit: false })).join("");
       }
     }
 
@@ -1911,20 +2673,22 @@
     }
 
     window.switchTab = function(tab) {
-      ["arena", "plans", "vault", "settings"].forEach(t => {
+      ["arena", "referee", "plans", "vault", "settings"].forEach(t => {
         document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tab);
         document.getElementById(`nav-${t}`).classList.toggle("active", t === tab);
       });
       renderAll();
     };
 
+    // نافذة إضافة / سحب مبلغ مع حساب النسب الفوري
     window.openTxModal = function(type) {
       state.txType = type;
+      state.depositMode = "split";
       const isPlus = type === "plus";
       document.getElementById("txModalTitle").textContent = isPlus ? "تسجيل إضافة رصيد" : "تسجيل سحب من الرصيد";
-      document.getElementById("txAmountLabel").textContent = isPlus ? "كم أضفتِ؟ (ريال سعودي)" : "كم سحبتِ؟ (ريال سعودي)";
-      document.getElementById("txSourceLabel").textContent = isPlus ? "من وين جاني المبلغ؟" : "وين راح المبلغ / التصنيف؟";
-      document.getElementById("txReasonLabel").textContent = isPlus ? "ليش أضفتِ هذا المبلغ؟ (يظهر لصديقتك)" : "ليش سحبتِ هذا المبلغ؟ (يظهر لصديقتك)";
+      document.getElementById("txAmountLabel").textContent = isPlus ? "إجمالي المبلغ الوارد (ريال سعودي)" : "المبلغ المسحوب (ريال سعودي)";
+      document.getElementById("txSourceLabel").textContent = isPlus ? "من وين جا المبلغ؟" : "وجهة السحب / التصنيف";
+      document.getElementById("txReasonLabel").textContent = isPlus ? "سبب الإضافة" : "سبب السحب";
       document.getElementById("txReasonInput").placeholder = isPlus
         ? "مثال: دفعة مشروع تصميم متجر..."
         : "مثال: سحب لسداد التزام طارئ...";
@@ -1936,11 +2700,50 @@
       ).join("");
 
       document.getElementById("quickChipsRow").classList.toggle("hidden", !isPlus);
+      document.getElementById("liveSplitBox").classList.add("hidden");
       document.getElementById("txAmountInput").value = "";
       document.getElementById("txReasonInput").value = "";
       clearSelectedImage();
       document.getElementById("txModal").classList.add("open");
       setTimeout(() => document.getElementById("txAmountInput").focus(), 120);
+    };
+
+    window.updateLiveSplitBox = function() {
+      const box = document.getElementById("liveSplitBox");
+      if (state.txType !== "plus") {
+        box.classList.add("hidden");
+        return;
+      }
+      const gross = Number(document.getElementById("txAmountInput").value);
+      if (!gross || gross <= 0) {
+        box.classList.add("hidden");
+        return;
+      }
+
+      box.classList.remove("hidden");
+      const allocs = state.myVault.allocations || DEFAULT_ALLOCATIONS;
+      const challengeRule = allocs.find(a => a.isChallenge) || allocs[0];
+      const challengeShare = Math.round((gross * (Number(challengeRule.pct) || 0)) / 100);
+
+      document.getElementById("liveSplitRows").innerHTML = allocs.map(a => {
+        const val = Math.round((gross * (Number(a.pct) || 0)) / 100);
+        return `
+          <div class="split-row-item ${a.isChallenge ? "highlight" : ""}">
+            <span>${escapeHtml(a.label)} (<span class="num">${a.pct}%</span>)</span>
+            <span class="num">${formatNumber(val)} ر.س</span>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("splitShareBtnAmt").textContent = formatNumber(challengeShare);
+      document.getElementById("fullAmountBtnAmt").textContent = formatNumber(gross);
+      setDepositMode(state.depositMode);
+    };
+
+    window.setDepositMode = function(mode) {
+      state.depositMode = mode;
+      document.getElementById("modeSplitShareBtn").classList.toggle("active", mode === "split");
+      document.getElementById("modeFullAmountBtn").classList.toggle("active", mode === "full");
     };
 
     window.openNicknameModal = function() {
@@ -1958,6 +2761,7 @@
     window.addQuickAmount = function(val) {
       const input = document.getElementById("txAmountInput");
       input.value = (Number(input.value) || 0) + val;
+      updateLiveSplitBox();
     };
 
     window.selectCategory = function(el) {
@@ -1969,17 +2773,32 @@
     window.submitTransaction = async function() {
       if (!state.user) return;
       const uid = state.user.uid;
-      const amount = Number(document.getElementById("txAmountInput").value);
-      if (!amount || amount <= 0) {
-        showToast("أدخلي مبلغاً صحيحاً");
+      const rawAmount = Number(document.getElementById("txAmountInput").value);
+      if (!rawAmount || rawAmount <= 0) {
+        showToast("أدخل مبلغاً صحيحاً");
         return;
       }
 
       const reason = document.getElementById("txReasonInput").value.trim();
       if (!reason) {
-        showToast(state.txType === "plus" ? "اكتبي سبب الإضافة ليظهر لصديقتك" : "اكتبي سبب السحب ليظهر لصديقتك");
+        showToast(state.txType === "plus" ? "أدخل سبب الإضافة" : "أدخل سبب السحب");
         document.getElementById("txReasonInput").focus();
         return;
+      }
+
+      let finalDepositAmount = rawAmount;
+      let grossAmount = rawAmount;
+      let splitPct = null;
+
+      if (state.txType === "plus" && state.depositMode === "split") {
+        const allocs = state.myVault.allocations || DEFAULT_ALLOCATIONS;
+        const challengeRule = allocs.find(a => a.isChallenge) || allocs[0];
+        splitPct = Number(challengeRule.pct) || 100;
+        finalDepositAmount = Math.round((rawAmount * splitPct) / 100);
+        if (finalDepositAmount <= 0) {
+          showToast("حصة التحدي تساوي صفراً — عدّل النسبة أو اختر كامل المبلغ");
+          return;
+        }
       }
 
       const btn = document.getElementById("submitTxBtn");
@@ -1993,13 +2812,17 @@
         const record = {
           id: opId,
           uid,
-          playerName: myPub.name || "متسابقة",
+          playerName: myPub.name || "مشارك",
           type: state.txType,
-          amount,
+          amount: finalDepositAmount,
+          grossAmount,
+          splitPct,
           category: state.txCategory,
           reason,
           imageData: state.pendingImageBase64 || "",
           hiddenAmount: false,
+          auditStatus: "",
+          auditComment: "",
           ts: now
         };
 
@@ -2019,16 +2842,17 @@
         });
 
         if (!myPub.hideFeed) {
-          const nextFeed = [record, ...(state.feed || [])].slice(0, 35);
-          await set(ref(db, "challenge100k/feed"), nextFeed);
+          await set(ref(db, `challenge100k/feed/ops/${opId}`), record);
         }
 
         document.getElementById("txModal").classList.remove("open");
         clearSelectedImage();
-        showToast(state.txType === "plus" ? "تمت إضافة المبلغ ونشر التفاصيل" : "تم تسجيل السحب ونشر السبب");
+        showToast(state.txType === "plus"
+          ? `تمت إضافة ${formatNumber(finalDepositAmount)} ر.س للتحدي`
+          : "تم تسجيل السحب ونشر التفاصيل");
       } catch (err) {
         console.error(err);
-        showToast("حدث خطأ أثناء الحفظ — تأكدي من الاتصال");
+        showToast("حدث خطأ أثناء الحفظ — تأكد من الاتصال");
       } finally {
         btn.disabled = false;
       }
@@ -2052,8 +2876,7 @@
         updatedAt: Date.now()
       });
 
-      const nextFeed = (state.feed || []).filter(item => item.id !== txId);
-      await set(ref(db, "challenge100k/feed"), nextFeed);
+      await set(ref(db, `challenge100k/feed/ops/${txId}`), null);
 
       showToast("تم حذف العملية");
     };
@@ -2076,7 +2899,7 @@
         friendNickname: nickname
       });
       document.getElementById("nicknameModal").classList.remove("open");
-      showToast(nickname ? "تم حفظ النيك نيم عندكِ فقط" : "تمت العودة للاسم الأصلي");
+      showToast(nickname ? "تم حفظ الاسم الخاص" : "تمت العودة للاسم الأصلي");
     };
 
     window.saveProfileAndNickname = async function() {
