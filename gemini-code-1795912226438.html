@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#F6F6F4" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>تحدي الـ 100 ألف</title>
+
+  <!-- خط IBM Plex Sans Arabic النظيف -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-paper: #F6F6F4;
+      --paper-dot: rgba(17, 17, 17, 0.08);
+      --glass-bg: rgba(255, 255, 255, 0.74);
+      --glass-strong: rgba(255, 255, 255, 0.9);
+      --glass-border: rgba(17, 17, 17, 0.08);
+      --ink-primary: #111111;
+      --ink-secondary: #5C5C61;
+      --ink-muted: #8E8E93;
+      --accent-dark: #18181B;
+      --accent-green: #15803D;
+      --accent-green-soft: rgba(21, 128, 61, 0.1);
+      --accent-amber: #B45309;
+      --danger: #DC2626;
+      --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.04);
+      --shadow-float: 0 14px 40px rgba(0, 0, 0, 0.09);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(var(--paper-dot) 1px, transparent 1px),
+        radial-gradient(circle at 85% 10%, rgba(255, 255, 255, 0.9) 0%, transparent 45%),
+        radial-gradient(circle at 10% 90%, rgba(235, 235, 230, 0.8) 0%, transparent 50%);
+      background-size: 20px 20px, 100% 100%, 100% 100%;
+      color: var(--ink-primary);
+      min-height: 100dvh;
+      line-height: 1.5;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* الحاوية الرئيسية */
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: calc(16px + env(safe-area-inset-top)) 16px 24px;
+    }
+
+    /* الهيدر العلوي */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding: 4px 2px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sketch-underline {
+      width: 118px;
+      height: 8px;
+      display: block;
+      margin-top: -2px;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-green);
+    }
+
+    .sync-dot.local {
+      background: #D97706;
+    }
+
+    /* البطاقات الزجاجية */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(170%);
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 14px;
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .paper-note-corner::after {
+      content: "";
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 14px;
+      height: 14px;
+      border-top: 1.5px solid rgba(17, 17, 17, 0.16);
+      border-left: 1.5px solid rgba(17, 17, 17, 0.16);
+      border-top-left-radius: 4px;
+      pointer-events: none;
+    }
+
+    /* بطاقة الملخص العلوي للمنافسة */
+    .arena-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+    }
+
+    .arena-status-label {
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      margin-bottom: 2px;
+    }
+
+    .arena-status-main {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .goal-chip {
+      background: var(--accent-dark);
+      color: #FFFFFF;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* بطاقات المتنافسين */
+    .competitor-card.leader {
+      border-color: rgba(17, 17, 17, 0.22);
+      background: rgba(255, 255, 255, 0.86);
+    }
+
+    .comp-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .comp-identity {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .avatar-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: #EFEFED;
+      border: 1px solid rgba(17, 17, 17, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink-primary);
+    }
+
+    .comp-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(17, 17, 17, 0.06);
+      color: var(--ink-secondary);
+    }
+
+    .badge-tag.crown {
+      background: var(--accent-dark);
+      color: #FFF;
+    }
+
+    .comp-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .score-block {
+      text-align: left;
+    }
+
+    .score-percent {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .score-amount {
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    /* شريط التقدم المعماري */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(17, 17, 17, 0.07);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent-dark);
+      border-radius: 999px;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-fill.secondary {
+      background: #52525B;
+    }
+
+    /* محطات الإنجاز */
+    .milestones-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .m-chip {
+      flex: 1;
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 0;
+      border-radius: 8px;
+      background: rgba(17, 17, 17, 0.04);
+      color: var(--ink-muted);
+      border: 1px dashed rgba(17, 17, 17, 0.1);
+    }
+
+    .m-chip.reached {
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+      border: 1px solid rgba(21, 128, 61, 0.25);
+    }
+
+    /* سجل النشاط العام */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 4px 10px;
+    }
+
+    .section-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .feed-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(17, 17, 17, 0.06);
+    }
+
+    .feed-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .feed-item:first-child {
+      padding-top: 0;
+    }
+
+    .feed-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .feed-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .feed-meta {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .feed-amount {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent-green);
+    }
+
+    /* الأزرار والمدخلات */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: var(--radius-md);
+      border: none;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent-dark);
+      color: #FFFFFF;
+      width: 100%;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--ink-primary);
+      border: 1px solid var(--glass-border);
+      width: 100%;
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: 0.8rem;
+      border-radius: 10px;
+    }
+
+    .input-group {
+      margin-bottom: 14px;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
+    }
+
+    .input-field {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(17, 17, 17, 0.12);
+      background: rgba(255, 255, 255, 0.9);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink-primary);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .input-field:focus {
+      border-color: var(--accent-dark);
+    }
+
+    /* اختيار الحساب والدخول */
+    .slot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .slot-btn {
+      padding: 14px 12px;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid rgba(17, 17, 17, 0.1);
+      background: rgba(255, 255, 255, 0.65);
+      font-family: inherit;
+      text-align: right;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .slot-btn.active {
+      border-color: var(--accent-dark);
+      background: #FFFFFF;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .slot-btn-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink-primary);
+    }
+
+    .slot-btn-sub {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* إحصائيات المساحة الخاصة */
+    .vault-hero {
+      text-align: center;
+      padding: 24px 18px;
+    }
+
+    .vault-eyebrow {
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      margin-bottom: 4px;
+    }
+
+    .vault-total {
+      font-size: 2.1rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 4px;
+    }
+
+    .vault-remaining {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      margin-bottom: 18px;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 10px;
+    }
+
+    /* مفاتيح الخصوصية */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(17, 17, 17, 0.06);
+    }
+
+    .toggle-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .toggle-row:first-child {
+      padding-top: 0;
+    }
+
+    .toggle-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .toggle-desc {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .switch {
+      position: relative;
+      width: 48px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: rgba(17, 17, 17, 0.16);
+      border-radius: 999px;
+      transition: 0.25s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 22px;
+      width: 22px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      border-radius: 50%;
+      transition: 0.25s;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    input:checked + .slider {
+      background-color: var(--accent-dark);
+    }
+
+    input:checked + .slider::before {
+      transform: translateX(20px);
+    }
+
+    /* سجل العمليات الخاصة */
+    .tx-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(17, 17, 17, 0.06);
+    }
+
+    .tx-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .tx-cat {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(17, 17, 17, 0.06);
+      margin-left: 6px;
+    }
+
+    .tx-note {
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+      background: rgba(17, 17, 17, 0.03);
+      padding: 5px 9px;
+      border-radius: 8px;
+      border-right: 2px solid rgba(17, 17, 17, 0.2);
+    }
+
+    .tx-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tx-val.plus {
+      color: var(--accent-green);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .tx-val.minus {
+      color: var(--danger);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .del-btn {
+      background: none;
+      border: none;
+      color: var(--ink-muted);
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+
+    .del-btn:hover {
+      color: var(--danger);
+      background: rgba(220, 38, 38, 0.08);
+    }
+
+    /* شريط التنقل السفلي */
+    .bottom-nav {
+      position: fixed;
+      bottom: calc(14px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 440px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(17, 17, 17, 0.09);
+      border-radius: 999px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      box-shadow: var(--shadow-float);
+      z-index: 50;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      min-height: 44px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn.active {
+      background: var(--accent-dark);
+      color: #FFFFFF;
+    }
+
+    /* النافذة السفلية لإضافة/سحب مبلغ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.32);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .bottom-sheet {
+      width: 100%;
+      max-width: 540px;
+      background: #FAFAF8;
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      padding: 14px 20px calc(24px + env(safe-area-inset-bottom));
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.12);
+      animation: slideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(17, 17, 17, 0.16);
+      margin: 0 auto 16px;
+    }
+
+    .quick-chips {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .q-chip {
+      min-height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(17, 17, 17, 0.1);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .q-chip:active {
+      background: var(--accent-dark);
+      color: #FFF;
+    }
+
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .cat-pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(17, 17, 17, 0.1);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .cat-pill.active {
+      background: var(--accent-dark);
+      color: #FFFFFF;
+      border-color: var(--accent-dark);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .toast {
+      position: fixed;
+      top: calc(16px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-120%);
+      background: var(--accent-dark);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      z-index: 200;
+      transition: transform 0.25s ease;
+      box-shadow: var(--shadow-float);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 20px 10px;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast">تم الحفظ</div>
+
+  <div class="app-shell">
+    <!-- الهيدر -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-title">
+          <span>تحدي الـ 100 ألف</span>
+        </div>
+        <!-- خط رسم قلم خفيف -->
+        <svg class="sketch-underline" viewBox="0 0 140 10" fill="none">
+          <path d="M2 7.5C38 3.2 96 2.5 138 6.8" stroke="#111111" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="sync-pill" id="syncBadge">
+        <span class="sync-dot local" id="syncDot"></span>
+        <span id="syncText">وضع محلي</span>
+      </div>
+    </header>
+
+    <!-- التبويب 1: ساحة المنافسة -->
+    <main id="view-arena">
+      <div class="glass-card arena-banner paper-note-corner">
+        <div>
+          <div class="arena-status-label">حالة المنافسة الآن</div>
+          <div class="arena-status-main" id="leaderHeadline">بداية التحدي — بالتوفيق!</div>
+        </div>
+        <div class="goal-chip"><span class="num">100,000</span> ر.س</div>
+      </div>
+
+      <!-- بطاقة المتسابقة 1 -->
+      <div class="glass-card competitor-card" id="card-p1">
+        <div class="comp-header">
+          <div class="comp-identity">
+            <div class="avatar-box" id="avatar-p1">١</div>
+            <div>
+              <div class="comp-name">
+                <span id="name-p1">المتسابقة الأولى</span>
+                <span class="badge-tag crown hidden" id="crown-p1">المتقدمة</span>
+                <span class="badge-tag hidden" id="you-p1">أنتِ</span>
+              </div>
+              <div class="comp-sub" id="updated-p1">بانتظار أول دفعة</div>
+            </div>
+          </div>
+          <div class="score-block">
+            <div class="score-percent num" id="pct-p1">0.0%</div>
+            <div class="score-amount" id="amt-p1"><span class="num">0</span> ر.س</div>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="bar-p1" style="width: 0%"></div>
+        </div>
+        <div class="milestones-row" id="miles-p1"></div>
+      </div>
+
+      <!-- بطاقة المتسابقة 2 -->
+      <div class="glass-card competitor-card" id="card-p2">
+        <div class="comp-header">
+          <div class="comp-identity">
+            <div class="avatar-box" id="avatar-p2">٢</div>
+            <div>
+              <div class="comp-name">
+                <span id="name-p2">المتسابقة الثانية</span>
+                <span class="badge-tag crown hidden" id="crown-p2">المتقدمة</span>
+                <span class="badge-tag hidden" id="you-p2">أنتِ</span>
+              </div>
+              <div class="comp-sub" id="updated-p2">بانتظار أول دفعة</div>
+            </div>
+          </div>
+          <div class="score-block">
+            <div class="score-percent num" id="pct-p2">0.0%</div>
+            <div class="score-amount" id="amt-p2"><span class="num">0</span> ر.س</div>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill secondary" id="bar-p2" style="width: 0%"></div>
+        </div>
+        <div class="milestones-row" id="miles-p2"></div>
+      </div>
+
+      <!-- آخر التحديثات العامة -->
+      <div class="section-head">
+        <div class="section-title">سجل التحديثات المشترك</div>
+      </div>
+      <div class="glass-card" id="publicFeedContainer">
+        <div class="empty-state">لا توجد تحديثات منشورة بعد</div>
+      </div>
+    </main>
+
+    <!-- التبويب 2: مساحتي الخاصة -->
+    <section id="view-vault" class="hidden">
+      <!-- شاشة الدخول / القفل -->
+      <div id="vault-locked" class="glass-card paper-note-corner">
+        <div style="margin-bottom: 14px;">
+          <h2 style="font-size: 1.12rem; font-weight: 700; margin-bottom: 4px;">دخول مساحتك الخاصة</h2>
+          <p style="font-size: 0.82rem; color: var(--ink-secondary);">اختاري ملفك وأدخلي رمزك السري. بياناتك الخاصة محمية ولا تظهر لصديقتك.</p>
+        </div>
+
+        <div class="slot-grid">
+          <button type="button" class="slot-btn active" data-slot="p1" onclick="selectLoginSlot('p1')">
+            <div class="slot-btn-title" id="login-slot-name-p1">المتسابقة الأولى</div>
+            <div class="slot-btn-sub" id="login-slot-status-p1">اضغطي للاختيار</div>
+          </button>
+          <button type="button" class="slot-btn" data-slot="p2" onclick="selectLoginSlot('p2')">
+            <div class="slot-btn-title" id="login-slot-name-p2">المتسابقة الثانية</div>
+            <div class="slot-btn-sub" id="login-slot-status-p2">اضغطي للاختيار</div>
+          </button>
+        </div>
+
+        <div class="input-group" id="setupNameGroup">
+          <label class="input-label">اسمك في التحدي (لأول مرة)</label>
+          <input type="text" id="loginNameInput" class="input-field" placeholder="مثال: لمار" maxlength="20" />
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" id="pinFieldLabel">أنشئي رمزك السري (4 أرقام)</label>
+          <input type="password" id="loginPinInput" class="input-field" inputmode="numeric" maxlength="6" placeholder="••••" />
+        </div>
+
+        <button type="button" class="btn btn-primary" onclick="unlockVault()">فتح مساحتي</button>
+      </div>
+
+      <!-- محتوى المساحة بعد الفتح -->
+      <div id="vault-unlocked" class="hidden">
+        <div class="glass-card vault-hero paper-note-corner">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span class="badge-tag" id="vaultOwnerBadge">ملفك الشخصي</span>
+            <button type="button" class="btn btn-outline btn-sm" style="width:auto;" onclick="lockVault()">قفل الحساب</button>
+          </div>
+          <div class="vault-eyebrow">رصيدك الفعلي في التحدي</div>
+          <div class="vault-total num" id="myExactTotal">0 ر.س</div>
+          <div class="vault-remaining" id="myRemainingText">المتبقي للوصول: 100,000 ر.س</div>
+
+          <div class="action-row">
+            <button type="button" class="btn btn-primary" onclick="openTxModal('plus')">+ إضافة مبلغ</button>
+            <button type="button" class="btn btn-outline" onclick="openTxModal('minus')">- سحب / تعديل</button>
+          </div>
+        </div>
+
+        <!-- إعدادات الخصوصية السريعة -->
+        <div class="section-head">
+          <div class="section-title">الخصوصية أمام المنافسة</div>
+        </div>
+        <div class="glass-card">
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-title">إخفاء المبلغ الدقيق</div>
+              <div class="toggle-desc">يظهر لصديقتك النسبة المئوية والسكور فقط بدل المبلغ بالريال</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggleHideExact" onchange="updatePrivacySettings()">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-title">إخفاء سجل الدفعات العام</div>
+              <div class="toggle-desc">تحديث شريط التقدم بصمت دون نشر تفاصيل الإضافات</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggleHideFeed" onchange="updatePrivacySettings()">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- سجل عملياتي الخاصة -->
+        <div class="section-head">
+          <div class="section-title">سجل عملياتك الخاصة (لكِ وحدك)</div>
+        </div>
+        <div class="glass-card" id="myTransactionsList">
+          <div class="empty-state">لم تضيفي أي مبالغ بعد</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- التبويب 3: الإعدادات والربط -->
+    <section id="view-settings" class="hidden">
+      <div class="glass-card paper-note-corner">
+        <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 12px;">تعديل بيانات ملفك</h3>
+        <div id="settings-locked-msg" style="font-size: 0.84rem; color: var(--ink-secondary);">
+          افتحي مساحتك الخاصة أولاً لتعديل اسمك أو رمزك السري.
+        </div>
+        <div id="settings-form" class="hidden">
+          <div class="input-group">
+            <label class="input-label">الاسم المعروض في المنافسة</label>
+            <input type="text" id="editDisplayName" class="input-field" maxlength="20" />
+          </div>
+          <div class="input-group">
+            <label class="input-label">تغيير الرمز السري (اتركيه فارغاً للإبقاء على الحالي)</label>
+            <input type="password" id="editNewPin" class="input-field" inputmode="numeric" maxlength="6" placeholder="رمز سري جديد" />
+          </div>
+          <button type="button" class="btn btn-primary" onclick="saveProfileChanges()">حفظ التعديلات</button>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 6px;">حالة قاعدة البيانات</h3>
+        <p id="dbHelpText" style="font-size: 0.82rem; color: var(--ink-secondary); line-height: 1.6;">
+          الموقع يعمل حالياً على التخزين المحلي للجهاز. للمزامنة الحية مع صديقتك، ضعي بيانات مشروعك في كائن <code>firebaseConfig</code> داخل الكود وارفعيه على GitHub و Vercel.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <!-- شريط التنقل السفلي -->
+  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+    <button type="button" class="nav-btn active" id="nav-arena" onclick="switchTab('arena')">المنافسة</button>
+    <button type="button" class="nav-btn" id="nav-vault" onclick="switchTab('vault')">مساحتي</button>
+    <button type="button" class="nav-btn" id="nav-settings" onclick="switchTab('settings')">الإعدادات</button>
+  </nav>
+
+  <!-- نافذة إضافة / سحب مبلغ -->
+  <div class="modal-backdrop" id="txModal" onclick="closeModalOnBackdrop(event)">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <h3 id="txModalTitle" style="font-size: 1.05rem; font-weight: 700; margin-bottom: 14px;">إضافة مبلغ جديد</h3>
+
+      <div class="quick-chips" id="quickChipsRow">
+        <button type="button" class="q-chip num" onclick="addQuickAmount(100)">+100</button>
+        <button type="button" class="q-chip num" onclick="addQuickAmount(500)">+500</button>
+        <button type="button" class="q-chip num" onclick="addQuickAmount(1000)">+1,000</button>
+        <button type="button" class="q-chip num" onclick="addQuickAmount(5000)">+5,000</button>
+      </div>
+
+      <div class="input-group">
+        <label class="input-label">المبلغ (ريال سعودي)</label>
+        <input type="number" id="txAmountInput" class="input-field num" inputmode="decimal" placeholder="0" min="1" />
+      </div>
+
+      <div class="input-group">
+        <label class="input-label">المصدر</label>
+        <div class="cat-pills" id="catPills">
+          <button type="button" class="cat-pill active" data-cat="عمل حر" onclick="selectCategory(this)">عمل حر</button>
+          <button type="button" class="cat-pill" data-cat="ادخار" onclick="selectCategory(this)">ادخار</button>
+          <button type="button" class="cat-pill" data-cat="مشروع" onclick="selectCategory(this)">مشروع</button>
+          <button type="button" class="cat-pill" data-cat="استثمار" onclick="selectCategory(this)">استثمار</button>
+          <button type="button" class="cat-pill" data-cat="أخرى" onclick="selectCategory(this)">أخرى</button>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label class="input-label">ملاحظة خاصة (تظهر لكِ وحدك فقط)</label>
+        <input type="text" id="txNoteInput" class="input-field" placeholder="مثال: دفعة تصميم متجر أو مكافأة..." maxlength="80" />
+      </div>
+
+      <button type="button" class="btn btn-primary" onclick="submitTransaction()">تأكيد العملية</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getDatabase, ref, onValue, set, update } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+    // =========================================================================
+    // 1) إعدادات Firebase — استبدلي القيم التالية ببيانات مشروعك من Firebase Console
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "000000000000",
+      appId: "1:000000000000:web:000000000000"
+    };
+
+    const GOAL_AMOUNT = 100000;
+    const MILESTONES = [10000, 25000, 50000, 75000, 100000];
+    const LOCAL_STORAGE_KEY = "challenge100k_db_v1";
+    const SESSION_KEY = "challenge100k_session_v1";
+
+    const isFirebaseConfigured = firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY";
+    let db = null;
+
+    if (isFirebaseConfigured) {
+      try {
+        const app = initializeApp(firebaseConfig);
+        db = getDatabase(app);
+        document.getElementById("syncDot").classList.remove("local");
+        document.getElementById("syncText").textContent = "متصل لحظياً";
+        document.getElementById("dbHelpText").textContent = "الموقع متصل الآن بقاعدة بيانات Firebase Realtime Database ويتم تحديث النتائج لحظياً بينك وبين صديقتك.";
+      } catch (err) {
+        console.error("Firebase init error:", err);
+      }
+    }
+
+    // البنية الافتراضية لقاعدة البيانات
+    function createDefaultData() {
+      return {
+        public: {
+          p1: { name: "المتسابقة الأولى", claimed: false, total: 0, hideExact: false, hideFeed: false, updatedAt: null },
+          p2: { name: "المتسابقة الثانية", claimed: false, total: 0, hideExact: false, hideFeed: false, updatedAt: null }
+        },
+        vaults: {
+          p1: { pinHash: "", exactTotal: 0, transactions: [] },
+          p2: { pinHash: "", exactTotal: 0, transactions: [] }
+        },
+        feed: []
+      };
+    }
+
+    let state = {
+      data: createDefaultData(),
+      selectedLoginSlot: "p1",
+      session: JSON.parse(localStorage.getItem(SESSION_KEY) || "null"),
+      txType: "plus",
+      txCategory: "عمل حر"
+    };
+
+    // تشفير الرمز السري SHA-256
+    async function hashPin(pin) {
+      const msgBuffer = new TextEncoder().encode("c100k_salt_" + pin);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
+      return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2300);
+    }
+
+    function formatNumber(n) {
+      return Math.round(Number(n) || 0).toLocaleString("en-US");
+    }
+
+    function formatTimeAgo(ts) {
+      if (!ts) return "بانتظار أول دفعة";
+      const diff = Math.floor((Date.now() - ts) / 1000);
+      if (diff < 60) return "الآن";
+      if (diff < 3600) return `منذ ${Math.floor(diff / 60)} دقيقة`;
+      if (diff < 86400) return `منذ ${Math.floor(diff / 3600)} ساعة`;
+      return new Date(ts).toLocaleDateString("ar-SA", { month: "short", day: "numeric" });
+    }
+
+    // حفظ البيانات (Firebase أو LocalStorage)
+    async function persistData() {
+      if (db) {
+        await set(ref(db, "challenge100k"), state.data);
+      } else {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state.data));
+        renderAll();
+      }
+    }
+
+    // الاستماع للتحديثات الحية
+    function initDataListener() {
+      if (db) {
+        onValue(ref(db, "challenge100k"), (snapshot) => {
+          const val = snapshot.val();
+          if (val) {
+            state.data = {
+              public: {
+                p1: { ...createDefaultData().public.p1, ...(val.public?.p1 || {}) },
+                p2: { ...createDefaultData().public.p2, ...(val.public?.p2 || {}) }
+              },
+              vaults: {
+                p1: { pinHash: val.vaults?.p1?.pinHash || "", exactTotal: val.vaults?.p1?.exactTotal || 0, transactions: val.vaults?.p1?.transactions || [] },
+                p2: { pinHash: val.vaults?.p2?.pinHash || "", exactTotal: val.vaults?.p2?.exactTotal || 0, transactions: val.vaults?.p2?.transactions || [] }
+              },
+              feed: val.feed || []
+            };
+          } else {
+            persistData();
+          }
+          renderAll();
+        });
+      } else {
+        const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (saved) {
+          try {
+            const parsed = JSON.parse(saved);
+            state.data = {
+              ...createDefaultData(),
+              ...parsed,
+              public: { ...createDefaultData().public, ...(parsed.public || {}) },
+              vaults: { ...createDefaultData().vaults, ...(parsed.vaults || {}) }
+            };
+          } catch (e) {}
+        }
+        renderAll();
+      }
+    }
+
+    // التحقق من صحة الجلسة المفتوحة
+    function getAuthenticatedSlot() {
+      if (!state.session || !state.session.slot || !state.session.pinHash) return null;
+      const slot = state.session.slot;
+      const vault = state.data.vaults[slot];
+      if (vault && vault.pinHash && vault.pinHash === state.session.pinHash) {
+        return slot;
+      }
+      return null;
+    }
+
+    // رسم الواجهة بالكامل
+    function renderAll() {
+      renderArena();
+      renderVault();
+      renderSettings();
+    }
+
+    function renderArena() {
+      const p1 = state.data.public.p1;
+      const p2 = state.data.public.p2;
+      const authSlot = getAuthenticatedSlot();
+
+      // حساب التقدم الفعلي أو المعلن
+      const t1 = authSlot === "p1" ? state.data.vaults.p1.exactTotal : (p1.total || 0);
+      const t2 = authSlot === "p2" ? state.data.vaults.p2.exactTotal : (p2.total || 0);
+
+      const pct1 = Math.min(100, ((p1.total || 0) / GOAL_AMOUNT) * 100);
+      const pct2 = Math.min(100, ((p2.total || 0) / GOAL_AMOUNT) * 100);
+
+      // تحديث بطاقة 1 و 2
+      [
+        { key: "p1", pub: p1, pct: pct1, exact: t1 },
+        { key: "p2", pub: p2, pct: pct2, exact: t2 }
+      ].forEach(({ key, pub, pct, exact }) => {
+        document.getElementById(`name-${key}`).textContent = pub.name;
+        document.getElementById(`avatar-${key}`).textContent = (pub.name || "؟").trim().charAt(0);
+        document.getElementById(`updated-${key}`).textContent = formatTimeAgo(pub.updatedAt);
+        document.getElementById(`pct-${key}`).textContent = `${pct.toFixed(1)}%`;
+        document.getElementById(`bar-${key}`).style.width = `${pct}%`;
+
+        const isMe = authSlot === key;
+        document.getElementById(`you-${key}`).classList.toggle("hidden", !isMe);
+
+        // إظهار المبلغ أو إخفاؤه حسب إعداد الخصوصية
+        const amtEl = document.getElementById(`amt-${key}`);
+        if (pub.hideExact && !isMe) {
+          amtEl.innerHTML = `<span style="letter-spacing:2px;">••••</span> ر.س`;
+        } else {
+          amtEl.innerHTML = `<span class="num">${formatNumber(isMe ? exact : pub.total)}</span> ر.س`;
+        }
+
+        // محطات الإنجاز
+        const milesContainer = document.getElementById(`miles-${key}`);
+        const currentVal = isMe ? exact : (pub.total || 0);
+        milesContainer.innerHTML = MILESTONES.map(m => {
+          const reached = currentVal >= m;
+          const label = m === 100000 ? "100K" : `${m / 1000}K`;
+          return `<div class="m-chip ${reached ? "reached" : ""}">${label}</div>`;
+        }).join("");
+      });
+
+      // تحديد المتقدمة
+      const c1 = document.getElementById("card-p1");
+      const c2 = document.getElementById("card-p2");
+      const cr1 = document.getElementById("crown-p1");
+      const cr2 = document.getElementById("crown-p2");
+      const headline = document.getElementById("leaderHeadline");
+
+      c1.classList.remove("leader");
+      c2.classList.remove("leader");
+      cr1.classList.add("hidden");
+      cr2.classList.add("hidden");
+
+      const val1 = p1.total || 0;
+      const val2 = p2.total || 0;
+
+      if (val1 === 0 && val2 === 0) {
+        headline.textContent = "بداية التحدي — بانتظار أول خطوة!";
+      } else if (val1 === val2) {
+        headline.textContent = "تعادل تام في السكور!";
+      } else if (val1 > val2) {
+        c1.classList.add("leader");
+        cr1.classList.remove("hidden");
+        const diffPct = (pct1 - pct2).toFixed(1);
+        headline.textContent = `${p1.name} تتقدم بفارق ${diffPct}%`;
+      } else {
+        c2.classList.add("leader");
+        cr2.classList.remove("hidden");
+        const diffPct = (pct2 - pct1).toFixed(1);
+        headline.textContent = `${p2.name} تتقدم بفارق ${diffPct}%`;
+      }
+
+      // السجل العام
+      const feedEl = document.getElementById("publicFeedContainer");
+      const feedItems = (state.data.feed || []).slice(0, 12);
+      if (!feedItems.length) {
+        feedEl.innerHTML = `<div class="empty-state">لا توجد تحديثات منشورة بعد</div>`;
+      } else {
+        feedEl.innerHTML = feedItems.map(item => `
+          <div class="feed-item">
+            <div class="feed-main">
+              <div class="feed-title">${escapeHtml(item.playerName)} • ${escapeHtml(item.category)}</div>
+              <div class="feed-meta">${formatTimeAgo(item.ts)}</div>
+            </div>
+            <div class="feed-amount num">${item.hiddenAmount ? "تم التحديث" : `+${formatNumber(item.amount)} ر.س`}</div>
+          </div>
+        `).join("");
+      }
+    }
+
+    function renderVault() {
+      const authSlot = getAuthenticatedSlot();
+      const lockedView = document.getElementById("vault-locked");
+      const unlockedView = document.getElementById("vault-unlocked");
+
+      // تحديث أسماء أزرار الدخول
+      ["p1", "p2"].forEach(k => {
+        const pub = state.data.public[k];
+        document.getElementById(`login-slot-name-${k}`).textContent = pub.name;
+        document.getElementById(`login-slot-status-${k}`).textContent = pub.claimed ? "محمي برمز سري" : "متاح للتفعيل";
+      });
+
+      const selectedPub = state.data.public[state.selectedLoginSlot];
+      document.getElementById("setupNameGroup").classList.toggle("hidden", !!selectedPub.claimed);
+      document.getElementById("pinFieldLabel").textContent = selectedPub.claimed
+        ? "أدخلي رمزك السري لفتح مساحتك"
+        : "أنشئي رمزك السري (4 أرقام)";
+
+      if (!authSlot) {
+        lockedView.classList.remove("hidden");
+        unlockedView.classList.add("hidden");
+        return;
+      }
+
+      lockedView.classList.add("hidden");
+      unlockedView.classList.remove("hidden");
+
+      const myPub = state.data.public[authSlot];
+      const myVault = state.data.vaults[authSlot];
+      const total = myVault.exactTotal || 0;
+      const remaining = Math.max(0, GOAL_AMOUNT - total);
+
+      document.getElementById("vaultOwnerBadge").textContent = `مساحة ${myPub.name}`;
+      document.getElementById("myExactTotal").textContent = `${formatNumber(total)} ر.س`;
+      document.getElementById("myRemainingText").textContent = remaining === 0
+        ? "مبروك! وصلتِ لهدف الـ 100,000 ريال"
+        : `المتبقي للوصول: ${formatNumber(remaining)} ر.س`;
+
+      document.getElementById("toggleHideExact").checked = !!myPub.hideExact;
+      document.getElementById("toggleHideFeed").checked = !!myPub.hideFeed;
+
+      // سجل العمليات الخاصة
+      const txListEl = document.getElementById("myTransactionsList");
+      const txs = myVault.transactions || [];
+      if (!txs.length) {
+        txListEl.innerHTML = `<div class="empty-state">لم تضيفي أي مبالغ بعد — ابدئي بأول دفعة الآن</div>`;
+      } else {
+        txListEl.innerHTML = txs.map(tx => `
+          <div class="tx-item">
+            <div>
+              <div>
+                <span class="tx-cat">${escapeHtml(tx.category)}</span>
+                <span style="font-size:0.75rem; color:var(--ink-muted);">${formatTimeAgo(tx.ts)}</span>
+              </div>
+              ${tx.note ? `<div class="tx-note">${escapeHtml(tx.note)}</div>` : ""}
+            </div>
+            <div class="tx-right">
+              <span class="tx-val num ${tx.type === "plus" ? "plus" : "minus"}">
+                ${tx.type === "plus" ? "+" : "-"}${formatNumber(tx.amount)} ر.س
+              </span>
+              <button type="button" class="del-btn" title="حذف" onclick="deleteTransaction('${tx.id}')">✕</button>
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    function renderSettings() {
+      const authSlot = getAuthenticatedSlot();
+      const msgEl = document.getElementById("settings-locked-msg");
+      const formEl = document.getElementById("settings-form");
+
+      if (!authSlot) {
+        msgEl.classList.remove("hidden");
+        formEl.classList.add("hidden");
+      } else {
+        msgEl.classList.add("hidden");
+        formEl.classList.remove("hidden");
+        const nameInput = document.getElementById("editDisplayName");
+        if (document.activeElement !== nameInput) {
+          nameInput.value = state.data.public[authSlot].name;
+        }
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    // دوال التفاعل العامة
+    window.switchTab = function(tab) {
+      ["arena", "vault", "settings"].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tab);
+        document.getElementById(`nav-${t}`).classList.toggle("active", t === tab);
+      });
+      renderAll();
+    };
+
+    window.selectLoginSlot = function(slot) {
+      state.selectedLoginSlot = slot;
+      document.querySelectorAll(".slot-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.slot === slot);
+      });
+      renderVault();
+    };
+
+    window.unlockVault = async function() {
+      const slot = state.selectedLoginSlot;
+      const pub = state.data.public[slot];
+      const vault = state.data.vaults[slot];
+      const pin = document.getElementById("loginPinInput").value.trim();
+
+      if (pin.length < 4) {
+        showToast("أدخلي رمزاً سرياً من 4 أرقام على الأقل");
+        return;
+      }
+
+      const pinHash = await hashPin(pin);
+
+      if (!pub.claimed) {
+        const nameVal = document.getElementById("loginNameInput").value.trim();
+        if (!nameVal) {
+          showToast("اكتبي اسمك أولاً");
+          return;
+        }
+        state.data.public[slot].name = nameVal;
+        state.data.public[slot].claimed = true;
+        state.data.vaults[slot].pinHash = pinHash;
+        state.session = { slot, pinHash };
+        localStorage.setItem(SESSION_KEY, JSON.stringify(state.session));
+        document.getElementById("loginPinInput").value = "";
+        await persistData();
+        showToast(`أهلاً بكِ يا ${nameVal}`);
+      } else {
+        if (vault.pinHash !== pinHash) {
+          showToast("الرمز السري غير صحيح");
+          return;
+        }
+        state.session = { slot, pinHash };
+        localStorage.setItem(SESSION_KEY, JSON.stringify(state.session));
+        document.getElementById("loginPinInput").value = "";
+        renderAll();
+        showToast("تم فتح مساحتك");
+      }
+    };
+
+    window.lockVault = function() {
+      state.session = null;
+      localStorage.removeItem(SESSION_KEY);
+      renderAll();
+      showToast("تم قفل الحساب");
+    };
+
+    window.openTxModal = function(type) {
+      if (!getAuthenticatedSlot()) return;
+      state.txType = type;
+      document.getElementById("txModalTitle").textContent = type === "plus" ? "إضافة مبلغ جديد" : "سحب أو تعديل مبلغ";
+      document.getElementById("quickChipsRow").classList.toggle("hidden", type !== "plus");
+      document.getElementById("txAmountInput").value = "";
+      document.getElementById("txNoteInput").value = "";
+      document.getElementById("txModal").classList.add("open");
+      setTimeout(() => document.getElementById("txAmountInput").focus(), 120);
+    };
+
+    window.closeModalOnBackdrop = function(e) {
+      if (e.target.id === "txModal") {
+        document.getElementById("txModal").classList.remove("open");
+      }
+    };
+
+    window.addQuickAmount = function(val) {
+      const input = document.getElementById("txAmountInput");
+      input.value = (Number(input.value) || 0) + val;
+    };
+
+    window.selectCategory = function(el) {
+      document.querySelectorAll(".cat-pill").forEach(p => p.classList.remove("active"));
+      el.classList.add("active");
+      state.txCategory = el.dataset.cat;
+    };
+
+    window.submitTransaction = async function() {
+      const slot = getAuthenticatedSlot();
+      if (!slot) return;
+
+      const amount = Number(document.getElementById("txAmountInput").value);
+      if (!amount || amount <= 0) {
+        showToast("أدخلي مبلغاً صحيحاً");
+        return;
+      }
+
+      const note = document.getElementById("txNoteInput").value.trim();
+      const now = Date.now();
+      const tx = {
+        id: "tx_" + now + "_" + Math.random().toString(36).slice(2, 6),
+        type: state.txType,
+        amount,
+        category: state.txCategory,
+        note,
+        ts: now
+      };
+
+      const vault = state.data.vaults[slot];
+      const pub = state.data.public[slot];
+      vault.transactions = [tx, ...(vault.transactions || [])];
+
+      // إعادة احتساب الرصيد الفعلي بدقة
+      const newTotal = Math.max(0, vault.transactions.reduce((acc, item) => {
+        return item.type === "plus" ? acc + item.amount : acc - item.amount;
+      }, 0));
+
+      vault.exactTotal = newTotal;
+      pub.total = newTotal;
+      pub.updatedAt = now;
+
+      // نشر تحديث عام بدون الملاحظة الخاصة إذا كان الإعداد مفعلاً
+      if (state.txType === "plus" && !pub.hideFeed) {
+        state.data.feed = [
+          {
+            playerName: pub.name,
+            category: state.txCategory,
+            amount,
+            hiddenAmount: !!pub.hideExact,
+            ts: now
+          },
+          ...(state.data.feed || [])
+        ].slice(0, 25);
+      }
+
+      document.getElementById("txModal").classList.remove("open");
+      await persistData();
+      showToast(state.txType === "plus" ? "تمت إضافة المبلغ بنجاح" : "تم تحديث الرصيد");
+    };
+
+    window.deleteTransaction = async function(txId) {
+      const slot = getAuthenticatedSlot();
+      if (!slot) return;
+      const vault = state.data.vaults[slot];
+      const pub = state.data.public[slot];
+
+      vault.transactions = (vault.transactions || []).filter(t => t.id !== txId);
+      const newTotal = Math.max(0, vault.transactions.reduce((acc, item) => {
+        return item.type === "plus" ? acc + item.amount : acc - item.amount;
+      }, 0));
+
+      vault.exactTotal = newTotal;
+      pub.total = newTotal;
+      pub.updatedAt = Date.now();
+
+      await persistData();
+      showToast("تم حذف العملية");
+    };
+
+    window.updatePrivacySettings = async function() {
+      const slot = getAuthenticatedSlot();
+      if (!slot) return;
+      state.data.public[slot].hideExact = document.getElementById("toggleHideExact").checked;
+      state.data.public[slot].hideFeed = document.getElementById("toggleHideFeed").checked;
+      await persistData();
+      showToast("تم تحديث إعدادات الخصوصية");
+    };
+
+    window.saveProfileChanges = async function() {
+      const slot = getAuthenticatedSlot();
+      if (!slot) return;
+
+      const newName = document.getElementById("editDisplayName").value.trim();
+      const newPin = document.getElementById("editNewPin").value.trim();
+
+      if (newName) {
+        state.data.public[slot].name = newName;
+      }
+
+      if (newPin) {
+        if (newPin.length < 4) {
+          showToast("الرمز السري يجب أن يكون 4 أرقام على الأقل");
+          return;
+        }
+        const newHash = await hashPin(newPin);
+        state.data.vaults[slot].pinHash = newHash;
+        state.session = { slot, pinHash: newHash };
+        localStorage.setItem(SESSION_KEY, JSON.stringify(state.session));
+        document.getElementById("editNewPin").value = "";
+      }
+
+      await persistData();
+      showToast("تم حفظ التعديلات");
+    };
+
+    initDataListener();
+  </script>
+</body>
+</html>
