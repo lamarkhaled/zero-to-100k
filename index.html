@@ -1754,7 +1754,8 @@
 
     const ALLOWED_EMAILS = [
       "lm6p12@gmail.com",
-      "ibrahimorlos@gamil.com"
+      "ibrahimorlos@gamil.com",
+      "ibrahimorlos@gmail.com"
     ];
 
     const PLUS_SOURCES = ["عمل حر", "مشروع", "ادخار", "استثمار", "راتب / مكافأة", "أخرى"];
@@ -1829,7 +1830,7 @@
       }[m]));
     }
 
-    function compressImageFile(file, maxDim = 920, quality = 0.72) {
+    function compressImageFile(file, maxDim = 800, quality = 0.68) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onerror = () => reject(new Error("Read failed"));
@@ -2217,7 +2218,6 @@
         ? getDisplayNameFor(friend.uid, friend.name)
         : "الطرف الثاني";
 
-      // تحديث شارة الموعد النهائي في الهيدر
       const deadlineBadge = document.getElementById("arenaDeadlineBadge");
       if (state.charter.deadline) {
         const daysLeft = Math.ceil((new Date(state.charter.deadline) - new Date()) / 86400000);
@@ -2318,7 +2318,6 @@
         headline.textContent = `${friendShownName} في الصدارة بفارق ${(friendPct - myPct).toFixed(1)}%`;
       }
 
-      // السجلان المنفصلان
       document.getElementById("myFeedHeading").textContent = `آخر عمليات ${myPub.name || "حسابي"}`;
       document.getElementById("friendFeedHeading").textContent = `آخر عمليات ${friendShownName}`;
 
@@ -2415,7 +2414,6 @@
         </div>
       `;
 
-      // حساب مؤشر السرعة والالتزام (Pace)
       const myExact = state.myVault.exactTotal || 0;
       const remaining = Math.max(0, GOAL_AMOUNT - myExact);
       if (state.charter.deadline) {
@@ -2449,7 +2447,7 @@
       await update(ref(db, "challenge100k/feed/charter"), {
         deadline,
         rules,
-        approvals: {} // إعادة تعيين الاعتماد عند تعديل البنود
+        approvals: {}
       });
       showToast("تم حفظ الميثاق وتحديث البنود");
     };
