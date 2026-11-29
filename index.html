@@ -1263,6 +1263,34 @@
       color: var(--ink-muted);
     }
 
+    /* مصاريف الشهر (تو دو ليست) */
+    .exp-add-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; }
+    .exp-add-grid .full { grid-column: 1 / -1; }
+    .exp-add-grid .todo-tag-select { max-width: none; width: 100%; }
+    .exp-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .exp-sum-cell { background: rgba(255,255,255,0.8); border: 1px solid rgba(17,17,17,0.07); border-radius: 12px; padding: 8px 6px; text-align: center; }
+    .exp-sum-label { font-size: 0.68rem; color: var(--ink-muted); }
+    .exp-sum-val { font-size: 0.9rem; font-weight: 700; }
+    .exp-group { margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(17,17,17,0.14); }
+    .exp-group-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .exp-group-name { font-weight: 700; font-size: 0.88rem; display: flex; align-items: center; gap: 6px; }
+    .exp-group-rem { font-size: 0.74rem; color: var(--ink-secondary); }
+    .exp-fund-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.76rem; color: var(--ink-secondary); margin-bottom: 6px; }
+    .exp-fund-input, .exp-amount-input { width: 84px; min-height: 34px; padding: 0 8px; border-radius: 9px; border: 1px solid rgba(17,17,17,0.14); background: #FFFFFF; font-family: inherit; font-size: 0.82rem; }
+    .exp-amount-input { width: 76px; }
+    .exp-item { flex-wrap: wrap; }
+    .exp-item .todo-left { flex: 1 1 130px; }
+    .exp-item .todo-tag-select { min-height: 34px; max-width: 98px; }
+    .del-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    /* محرر النسب الجديد */
+    .alloc-card-row { padding: 10px; border-radius: 14px; background: rgba(255,255,255,0.7); border: 1px solid rgba(17,17,17,0.08); margin-bottom: 8px; }
+    .alloc-card-row.is-challenge { border-color: rgba(21,128,61,0.35); background: rgba(21,128,61,0.05); }
+    .alloc-top { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: center; margin-bottom: 8px; }
+    .alloc-bottom { display: grid; grid-template-columns: 0.8fr 1.2fr auto; gap: 8px; align-items: end; }
+    .alloc-mini { display: flex; flex-direction: column; gap: 3px; font-size: 0.68rem; color: var(--ink-muted); }
+    .alloc-radio { display: flex; align-items: center; gap: 5px; font-size: 0.74rem; color: var(--ink-secondary); min-height: 40px; white-space: nowrap; cursor: pointer; }
+
     /* التايم لاين البصري */
     .timeline-wrapper {
       position: relative;
@@ -2410,39 +2438,38 @@
               </div>
             </div>
 
-            <!-- بطاقة مصاريف الشهر -->
+            <!-- بطاقة مصاريف الشهر (تو دو ليست) -->
             <div class="section-head">
               <div class="section-title">مصاريف الشهر</div>
               <span class="badge-tag" id="expenseMonthLabel">الشهر الحالي</span>
             </div>
             <div class="glass-card paper-note-corner">
               <p style="font-size: 0.78rem; color: var(--ink-secondary); margin-bottom: 10px;">
-                حدد إجمالي مصاريفك لهذا الشهر؛ عند اكتمالها سيظهر تنبيه لإعادة ضبط نسب التحدي.
+                أضف كل مصروف وحدّد تحت أي بند يندرج، وعلّمه ✓ عند دفعه. القائمة تتجدد كل شهر (تبقى المصاريف وتُصفّر العلامات).
               </p>
 
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
-                <div>
-                  <label class="input-label">إجمالي مصاريف الشهر (ر.س)</label>
-                  <input type="number" id="monthlyExpTargetInput" class="input-field num" style="min-height:40px;" placeholder="مثال: 2000" />
-                </div>
-                <div>
-                  <label class="input-label">المغطى حتى الآن (ر.س)</label>
-                  <input type="number" id="monthlyExpCoveredInput" class="input-field num" style="min-height:40px;" placeholder="0" />
-                </div>
+              <div class="exp-add-grid">
+                <input type="text" id="expTitleInput" class="todo-input full" placeholder="المصروف (مثال: إيجار، اشتراك، فاتورة)" maxlength="60" onkeydown="if(event.key==='Enter'){event.preventDefault(); addExpenseItem();}" />
+                <input type="number" id="expAmountInput" class="todo-input num" placeholder="المبلغ (ر.س)" inputmode="decimal" onkeydown="if(event.key==='Enter'){event.preventDefault(); addExpenseItem();}" />
+                <select id="expBucketSelect" class="todo-tag-select"></select>
+                <button type="button" class="btn btn-primary btn-sm full" onclick="addExpenseItem()">+ إضافة مصروف</button>
+              </div>
+
+              <div class="exp-summary">
+                <div class="exp-sum-cell"><div class="exp-sum-label">الإجمالي</div><div class="exp-sum-val num" id="expSumTotal">0</div></div>
+                <div class="exp-sum-cell"><div class="exp-sum-label">المدفوع</div><div class="exp-sum-val num" id="expSumPaid" style="color:var(--accent-green);">0</div></div>
+                <div class="exp-sum-cell"><div class="exp-sum-label">المتبقي</div><div class="exp-sum-val num" id="expSumRemain" style="color:var(--accent-amber);">0</div></div>
               </div>
 
               <div class="progress-track" style="margin-bottom:8px;">
                 <div class="progress-fill green" id="monthlyExpBar" style="width: 0%"></div>
               </div>
-              <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; color:var(--ink-secondary); margin-bottom:10px;">
-                <span id="monthlyExpStatusText">لم يُحدد سقف مصاريف بعد</span>
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; color:var(--ink-secondary);">
+                <span id="monthlyExpStatusText">لم تُضف مصاريف بعد</span>
                 <span class="num" id="monthlyExpPctText">0%</span>
               </div>
 
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-                <button type="button" class="btn btn-primary btn-sm" onclick="saveMonthlyExpenses()">حفظ المصاريف</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="markMonthlyExpensesComplete()">اكتملت المصاريف ✓</button>
-              </div>
+              <div id="expenseListContainer"></div>
             </div>
 
             <!-- محرر نسب تقسيم الدخل التلقائية -->
@@ -2452,7 +2479,7 @@
             </div>
             <div class="glass-card paper-note-corner" id="allocationEditorCard">
               <p style="font-size: 0.78rem; color: var(--ink-secondary); margin-bottom: 12px;">
-                تُستخدم هذه النسب لحساب حصة التحدي وبقية البنود تلقائياً عند إدخال أي مبلغ جديد.
+                كل شيء قابل للتعديل: سمِّ البنود وحدّد نسبة كل بند واختر أي بند يكون «بند التحدي». «الحد الأقصى الشهري» اختياري — إذا وصل البند لحده يتحول الباقي تلقائياً لبند التحدي.
               </p>
               <div id="allocEditorContainer"></div>
               <div style="display:flex; gap:8px; margin-top:10px;">
@@ -2922,7 +2949,8 @@
         transactions: [],
         friendNickname: "",
         allocations: JSON.parse(JSON.stringify(DEFAULT_ALLOCATIONS)),
-        monthlyExpenses: { monthKey: getCurrentMonthKey(), target: 0, covered: 0 },
+        expenseItems: [],
+        bucketFunds: {},
         banks: []
       },
       draftAllocations: JSON.parse(JSON.stringify(DEFAULT_ALLOCATIONS)),
@@ -3277,19 +3305,29 @@
           : JSON.parse(JSON.stringify(DEFAULT_ALLOCATIONS));
 
         const curMonth = getCurrentMonthKey();
-        const savedExp = val.monthlyExpenses || {};
-        const expObj = {
-          monthKey: curMonth,
-          target: Number(savedExp.target) || 0,
-          covered: savedExp.monthKey === curMonth ? (Number(savedExp.covered) || 0) : 0
-        };
+        const savedList = val.expenseList || {};
+        let expItems = Array.isArray(savedList.items)
+          ? savedList.items.filter(Boolean).map(i => ({
+              id: i.id || ("e_" + Date.now() + Math.random().toString(36).slice(2, 5)),
+              title: i.title || "مصروف",
+              amount: Number(i.amount) || 0,
+              bucketId: i.bucketId || "",
+              done: !!i.done
+            }))
+          : [];
+        if (savedList.monthKey && savedList.monthKey !== curMonth) {
+          expItems = expItems.map(i => ({ ...i, done: false }));
+        }
+        const savedFunds = val.bucketFunds || {};
+        const fundsObj = savedFunds.monthKey === curMonth ? (savedFunds.funds || {}) : {};
 
         state.myVault = {
           exactTotal: val.exactTotal || 0,
           transactions: val.transactions || [],
           friendNickname: val.friendNickname || "",
           allocations: allocs,
-          monthlyExpenses: expObj,
+          expenseItems: expItems,
+          bucketFunds: fundsObj,
           banks: normalizeBanksList(val.banks)
         };
         state.draftAllocations = JSON.parse(JSON.stringify(allocs));
@@ -4725,79 +4763,226 @@
       `;
     }
 
+    function getBucketFunds() {
+      return state.myVault.bucketFunds || {};
+    }
+
+    // تقسيم أي مبلغ على البنود مع احترام الحد الأقصى الشهري لكل بند (الفائض يروح لبند التحدي)
+    function computeSplit(gross) {
+      const allocs = state.myVault.allocations || DEFAULT_ALLOCATIONS;
+      const funds = getBucketFunds();
+      const challenge = allocs.find(a => a.isChallenge) || allocs[0];
+      let overflow = 0;
+      let othersSum = 0;
+      const rows = allocs.map(a => {
+        if (a === challenge) return { alloc: a, share: 0, amount: 0, capped: false };
+        const share = Math.round((gross * (Number(a.pct) || 0)) / 100);
+        let amount = share;
+        const cap = Number(a.cap) || 0;
+        if (cap > 0) {
+          const room = Math.max(0, cap - (Number(funds[a.id]) || 0));
+          if (share > room) {
+            amount = room;
+            overflow += share - room;
+          }
+        }
+        othersSum += amount;
+        return { alloc: a, share, amount, capped: amount < share };
+      });
+      const cRow = rows.find(r => r.alloc === challenge);
+      cRow.share = Math.round((gross * (Number(challenge.pct) || 0)) / 100);
+      cRow.amount = Math.max(0, gross - othersSum);
+      return { rows, challengeAmount: cRow.amount, overflow };
+    }
+
+    async function saveExpenseItems(items) {
+      if (!state.user) return;
+      await update(ref(db, `challenge100k/vaults/${state.user.uid}`), {
+        expenseList: { monthKey: getCurrentMonthKey(), items }
+      });
+    }
+
     function renderMonthlyExpensesCard() {
-      const exp = state.myVault.monthlyExpenses || { monthKey: getCurrentMonthKey(), target: 0, covered: 0 };
-      const targetInput = document.getElementById("monthlyExpTargetInput");
-      const coveredInput = document.getElementById("monthlyExpCoveredInput");
+      const items = state.myVault.expenseItems || [];
+      const allocs = state.myVault.allocations || DEFAULT_ALLOCATIONS;
+      const funds = getBucketFunds();
 
-      if (document.activeElement !== targetInput) {
-        targetInput.value = exp.target || "";
+      document.getElementById("expenseMonthLabel").textContent = getCurrentMonthKey();
+
+      const sel = document.getElementById("expBucketSelect");
+      const sig = allocs.map(a => a.id + "|" + a.label).join("~");
+      if (sel.dataset.sig !== sig) {
+        const prev = sel.value;
+        sel.innerHTML = allocs.map(a => `<option value="${escapeHtml(a.id)}">${escapeHtml(a.label)}</option>`).join("");
+        if (allocs.some(a => a.id === prev)) sel.value = prev;
+        sel.dataset.sig = sig;
       }
-      if (document.activeElement !== coveredInput) {
-        coveredInput.value = exp.covered || "";
-      }
 
-      document.getElementById("expenseMonthLabel").textContent = exp.monthKey;
+      const total = items.reduce((sum, i) => sum + i.amount, 0);
+      const paid = items.filter(i => i.done).reduce((sum, i) => sum + i.amount, 0);
+      const remaining = Math.max(0, total - paid);
+      const pct = total > 0 ? Math.min(100, (paid / total) * 100) : 0;
 
-      const isComplete = exp.target > 0 && exp.covered >= exp.target;
-      const pct = exp.target > 0 ? Math.min(100, (exp.covered / exp.target) * 100) : 0;
-
+      document.getElementById("expSumTotal").textContent = formatNumber(total);
+      document.getElementById("expSumPaid").textContent = formatNumber(paid);
+      document.getElementById("expSumRemain").textContent = formatNumber(remaining);
       document.getElementById("monthlyExpBar").style.width = `${pct}%`;
       document.getElementById("monthlyExpPctText").textContent = `${pct.toFixed(0)}%`;
 
       const statusText = document.getElementById("monthlyExpStatusText");
       const alertBanner = document.getElementById("monthlyExpenseCompleteAlert");
       const navDot = document.getElementById("navVaultAlertDot");
+      const allDone = items.length > 0 && items.every(i => i.done);
 
-      if (exp.target <= 0) {
-        statusText.textContent = "لم يُحدد سقف مصاريف بعد";
+      if (!items.length) {
+        statusText.textContent = "لم تُضف مصاريف بعد";
         alertBanner.classList.add("hidden");
         navDot.classList.add("hidden");
-      } else if (isComplete) {
-        statusText.textContent = `مكتملة (${formatNumber(exp.covered)} / ${formatNumber(exp.target)} ر.س) ✓`;
+      } else if (allDone) {
+        statusText.textContent = `اكتملت كل المصاريف (${formatNumber(total)} ر.س) ✓`;
         alertBanner.classList.remove("hidden");
         navDot.classList.remove("hidden");
         document.getElementById("monthlyExpenseAlertDesc").textContent =
-          `تمت تغطية مصاريف الشهر (${formatNumber(exp.target)} ر.س) — عدّل النسب لرفع حصة التحدي.`;
+          `تم دفع كل مصاريف الشهر (${formatNumber(total)} ر.س) — عدّل النسب لرفع حصة التحدي.`;
       } else {
-        const rem = exp.target - exp.covered;
-        statusText.textContent = `المتبقي لتغطية الشهر: ${formatNumber(rem)} ر.س`;
+        statusText.textContent = `المتبقي لدفع مصاريف الشهر: ${formatNumber(remaining)} ر.س`;
         alertBanner.classList.add("hidden");
         navDot.classList.add("hidden");
       }
+
+      const bucketOptions = (selectedId) => {
+        const known = allocs.some(a => a.id === selectedId);
+        return (known ? "" : `<option value="" selected>بدون بند</option>`) +
+          allocs.map(a => `<option value="${escapeHtml(a.id)}" ${a.id === selectedId ? "selected" : ""}>${escapeHtml(a.label)}</option>`).join("");
+      };
+
+      const itemHtml = (it) => `
+        <div class="todo-item exp-item ${it.done ? "done" : ""}">
+          <div class="todo-left" onclick="toggleExpenseItem('${it.id}')">
+            <div class="todo-checkbox">✓</div>
+            <div class="todo-text">${escapeHtml(it.title)}</div>
+          </div>
+          <input type="number" class="exp-amount-input num" value="${it.amount}" min="0" inputmode="decimal" onchange="editExpenseAmount('${it.id}', this.value)" />
+          <select class="todo-tag-select" onchange="setExpenseBucket('${it.id}', this.value)">${bucketOptions(it.bucketId)}</select>
+          <button type="button" class="del-btn" onclick="removeExpenseItem('${it.id}')">✕</button>
+        </div>
+      `;
+
+      const groupHtml = allocs.map(a => {
+        const bItems = items.filter(i => i.bucketId === a.id);
+        if (a.isChallenge && !bItems.length) return "";
+        const planned = bItems.reduce((sum, i) => sum + i.amount, 0);
+        const bPaid = bItems.filter(i => i.done).reduce((sum, i) => sum + i.amount, 0);
+        const bRem = Math.max(0, planned - bPaid);
+
+        let fundsHtml = "";
+        if (!a.isChallenge) {
+          const cap = Number(a.cap) || 0;
+          const target = cap > 0 ? cap : planned;
+          const funded = Number(funds[a.id]) || 0;
+          const toGo = Math.max(0, target - funded);
+          const fPct = target > 0 ? Math.min(100, (funded / target) * 100) : 0;
+          fundsHtml = `
+            <div class="exp-fund-row">
+              <label>المخصص من الدخل:
+                <input type="number" class="exp-fund-input num" value="${funded || ""}" placeholder="0" min="0" inputmode="decimal" onchange="setBucketFunded('${a.id}', this.value)" /> ر.س
+              </label>
+              <span>${target > 0
+                ? `${cap > 0 ? "الحد" : "المطلوب"}: <span class="num">${formatNumber(target)}</span> • ${toGo > 0 ? `باقي للوصول: <b class="num">${formatNumber(toGo)}</b> ر.س` : "تم الوصول ✓"}`
+                : "لا يوجد هدف — حدد حداً أقصى أو أضف مصاريف"}</span>
+            </div>
+            ${target > 0 ? `<div class="progress-track" style="margin-bottom:8px;"><div class="progress-fill green" style="width:${fPct}%"></div></div>` : ""}
+          `;
+        }
+
+        return `
+          <div class="exp-group">
+            <div class="exp-group-head">
+              <div class="exp-group-name">${escapeHtml(a.label)} <span class="badge-tag ${a.isChallenge ? "green" : ""}"><span class="num">${a.pct}%</span></span></div>
+              <span class="exp-group-rem">${bItems.length ? `متبقي للدفع: <span class="num">${formatNumber(bRem)}</span> ر.س` : "لا توجد مصاريف"}</span>
+            </div>
+            ${fundsHtml}
+            ${bItems.map(itemHtml).join("")}
+          </div>
+        `;
+      }).join("");
+
+      const orphans = items.filter(i => !allocs.some(a => a.id === i.bucketId));
+      const orphanHtml = orphans.length ? `
+        <div class="exp-group">
+          <div class="exp-group-head"><div class="exp-group-name">بدون بند</div></div>
+          ${orphans.map(itemHtml).join("")}
+        </div>` : "";
+
+      const emptyHtml = items.length ? "" : `<div class="empty-state" style="margin-top:10px;">لا توجد مصاريف — أضف أول مصروف من الأعلى</div>`;
+      document.getElementById("expenseListContainer").innerHTML = emptyHtml + groupHtml + orphanHtml;
     }
 
-    window.saveMonthlyExpenses = async function() {
+    window.addExpenseItem = async function() {
       if (!state.user) return;
-      const target = Math.max(0, Number(document.getElementById("monthlyExpTargetInput").value) || 0);
-      const covered = Math.max(0, Number(document.getElementById("monthlyExpCoveredInput").value) || 0);
-      const nextExp = { monthKey: getCurrentMonthKey(), target, covered };
-
-      await update(ref(db, `challenge100k/vaults/${state.user.uid}`), {
-        monthlyExpenses: nextExp
-      });
-
-      if (target > 0 && covered >= target) {
-        showToast("اكتملت مصاريف الشهر! يمكنك تعديل النسب الآن");
-      } else {
-        showToast("تم حفظ بيانات مصاريف الشهر");
-      }
-    };
-
-    window.markMonthlyExpensesComplete = async function() {
-      if (!state.user) return;
-      const target = Math.max(0, Number(document.getElementById("monthlyExpTargetInput").value) || 0);
-      if (target <= 0) {
-        showToast("أدخل إجمالي مصاريف الشهر أولاً");
-        document.getElementById("monthlyExpTargetInput").focus();
+      const titleEl = document.getElementById("expTitleInput");
+      const amountEl = document.getElementById("expAmountInput");
+      const title = titleEl.value.trim();
+      const amount = Number(amountEl.value);
+      if (!title) {
+        showToast("اكتب اسم المصروف");
+        titleEl.focus();
         return;
       }
-      const nextExp = { monthKey: getCurrentMonthKey(), target, covered: target };
+      if (!amount || amount <= 0) {
+        showToast("أدخل مبلغاً صحيحاً");
+        amountEl.focus();
+        return;
+      }
+      const allocs = state.myVault.allocations || DEFAULT_ALLOCATIONS;
+      const bucketId = document.getElementById("expBucketSelect").value || (allocs[0] && allocs[0].id) || "";
+      const items = [...(state.myVault.expenseItems || []), {
+        id: "e_" + Date.now() + Math.random().toString(36).slice(2, 5),
+        title,
+        amount,
+        bucketId,
+        done: false
+      }];
+      titleEl.value = "";
+      amountEl.value = "";
+      titleEl.focus();
+      await saveExpenseItems(items);
+    };
+
+    window.toggleExpenseItem = async function(id) {
+      const items = (state.myVault.expenseItems || []).map(i => i.id === id ? { ...i, done: !i.done } : i);
+      await saveExpenseItems(items);
+    };
+
+    window.editExpenseAmount = async function(id, val) {
+      const n = Number(val);
+      if (!n || n <= 0) {
+        showToast("أدخل مبلغاً صحيحاً");
+        renderMonthlyExpensesCard();
+        return;
+      }
+      const items = (state.myVault.expenseItems || []).map(i => i.id === id ? { ...i, amount: n } : i);
+      await saveExpenseItems(items);
+    };
+
+    window.setExpenseBucket = async function(id, bucketId) {
+      const items = (state.myVault.expenseItems || []).map(i => i.id === id ? { ...i, bucketId } : i);
+      await saveExpenseItems(items);
+    };
+
+    window.removeExpenseItem = async function(id) {
+      const items = (state.myVault.expenseItems || []).filter(i => i.id !== id);
+      await saveExpenseItems(items);
+    };
+
+    window.setBucketFunded = async function(bucketId, val) {
+      if (!state.user) return;
+      const n = Math.max(0, Number(val) || 0);
+      const nextFunds = { ...getBucketFunds(), [bucketId]: n };
       await update(ref(db, `challenge100k/vaults/${state.user.uid}`), {
-        monthlyExpenses: nextExp
+        bucketFunds: { monthKey: getCurrentMonthKey(), funds: nextFunds }
       });
-      showToast("تم تحديد المصاريف كمكتملة — عدّل النسب لرفع حصة التحدي");
-      scrollToAllocationEditor();
+      showToast("تم تحديث المخصص للبند");
     };
 
     window.scrollToAllocationEditor = function() {
@@ -4808,31 +4993,56 @@
       setTimeout(() => card.classList.remove("pulse-highlight"), 2200);
     };
 
+    function updateAllocSumBadge() {
+      const sum = (state.draftAllocations || []).reduce((acc, item) => acc + (Number(item.pct) || 0), 0);
+      const ok = Math.abs(sum - 100) < 0.001;
+      const badge = document.getElementById("allocSumBadge");
+      badge.textContent = `المجموع: ${Math.round(sum * 100) / 100}%`;
+      badge.className = `badge-tag ${ok ? "green" : "amber"}`;
+    }
+
     function renderAllocationEditor() {
       const container = document.getElementById("allocEditorContainer");
       const list = state.draftAllocations || [];
-      const sum = list.reduce((acc, item) => acc + (Number(item.pct) || 0), 0);
-
-      const badge = document.getElementById("allocSumBadge");
-      badge.textContent = `المجموع: ${sum}%`;
-      badge.className = `badge-tag ${sum === 100 ? "green" : "amber"}`;
+      updateAllocSumBadge();
 
       container.innerHTML = list.map((item, idx) => `
-        <div class="alloc-editor-row">
-          <input type="text" class="alloc-input" value="${escapeHtml(item.label)}" ${item.isChallenge ? "disabled" : ""} oninput="updateDraftAlloc(${idx}, 'label', this.value)" placeholder="اسم البند" />
-          <input type="number" class="alloc-input num" value="${item.pct}" min="0" max="100" oninput="updateDraftAlloc(${idx}, 'pct', this.value)" placeholder="%" />
-          ${item.isChallenge ? `<span style="width:28px; text-align:center; font-size:0.75rem; color:var(--ink-muted);">أساسي</span>` : `<button type="button" class="del-btn" onclick="removeAllocationRow(${idx})">✕</button>`}
+        <div class="alloc-card-row ${item.isChallenge ? "is-challenge" : ""}">
+          <div class="alloc-top">
+            <input type="text" class="alloc-input" value="${escapeHtml(item.label)}" oninput="updateDraftAlloc(${idx}, 'label', this.value)" placeholder="اسم البند" />
+            <button type="button" class="del-btn" onclick="removeAllocationRow(${idx})" ${item.isChallenge ? "disabled" : ""}>✕</button>
+          </div>
+          <div class="alloc-bottom">
+            <label class="alloc-mini"><span>النسبة %</span>
+              <input type="number" class="alloc-input num" value="${item.pct}" min="0" max="100" step="any" inputmode="decimal" oninput="updateDraftAlloc(${idx}, 'pct', this.value)" placeholder="%" />
+            </label>
+            <label class="alloc-mini"><span>حد أقصى شهري (ر.س)</span>
+              <input type="number" class="alloc-input num" value="${Number(item.cap) > 0 ? item.cap : ""}" min="0" inputmode="decimal" ${item.isChallenge ? "disabled" : ""} oninput="updateDraftAlloc(${idx}, 'cap', this.value)" placeholder="${item.isChallenge ? "—" : "بدون حد"}" />
+            </label>
+            <label class="alloc-radio">
+              <input type="radio" name="challengeAlloc" ${item.isChallenge ? "checked" : ""} onchange="setDraftChallenge(${idx})" />
+              <span>بند التحدي</span>
+            </label>
+          </div>
         </div>
       `).join("");
     }
 
     window.updateDraftAlloc = function(idx, field, val) {
-      if (!state.draftAllocations[idx]) return;
-      state.draftAllocations[idx][field] = field === "pct" ? Number(val) : val;
-      const sum = state.draftAllocations.reduce((acc, item) => acc + (Number(item.pct) || 0), 0);
-      const badge = document.getElementById("allocSumBadge");
-      badge.textContent = `المجموع: ${sum}%`;
-      badge.className = `badge-tag ${sum === 100 ? "green" : "amber"}`;
+      const row = state.draftAllocations[idx];
+      if (!row) return;
+      if (field === "pct") row.pct = Number(val) || 0;
+      else if (field === "cap") row.cap = val === "" ? 0 : Math.max(0, Number(val) || 0);
+      else row[field] = val;
+      updateAllocSumBadge();
+    };
+
+    window.setDraftChallenge = function(idx) {
+      state.draftAllocations.forEach((a, i) => {
+        a.isChallenge = i === idx;
+        if (i === idx) a.cap = 0;
+      });
+      renderAllocationEditor();
     };
 
     window.addAllocationRow = function() {
@@ -4840,13 +5050,17 @@
         id: "b_" + Date.now(),
         label: "بند جديد",
         pct: 0,
+        cap: 0,
         isChallenge: false
       });
       renderAllocationEditor();
     };
 
     window.removeAllocationRow = function(idx) {
-      if (state.draftAllocations[idx]?.isChallenge) return;
+      if (state.draftAllocations[idx]?.isChallenge) {
+        showToast("غيّر بند التحدي أولاً ثم احذف هذا البند");
+        return;
+      }
       state.draftAllocations.splice(idx, 1);
       renderAllocationEditor();
     };
@@ -4854,14 +5068,20 @@
     window.saveAllocationRules = async function() {
       if (!state.user) return;
       const sum = state.draftAllocations.reduce((acc, item) => acc + (Number(item.pct) || 0), 0);
-      if (sum !== 100) {
-        showToast(`يجب أن يكون مجموع النسب 100% (المجموع الحالي ${sum}%)`);
+      if (Math.abs(sum - 100) > 0.001) {
+        showToast(`يجب أن يكون مجموع النسب 100% (المجموع الحالي ${Math.round(sum * 100) / 100}%)`);
+        return;
+      }
+      if (state.draftAllocations.filter(a => a.isChallenge).length !== 1) {
+        showToast("اختر بند تحدي واحداً بالضبط");
         return;
       }
       const cleaned = state.draftAllocations.map(a => ({
-        ...a,
-        label: (a.label || "بند").trim(),
-        pct: Number(a.pct) || 0
+        id: a.id,
+        label: (a.label || "بند").trim() || "بند",
+        pct: Number(a.pct) || 0,
+        cap: a.isChallenge ? 0 : Math.max(0, Number(a.cap) || 0),
+        isChallenge: !!a.isChallenge
       }));
       await update(ref(db, `challenge100k/vaults/${state.user.uid}`), {
         allocations: cleaned
@@ -4963,18 +5183,15 @@
         out.innerHTML = "";
         return;
       }
-      const allocs = state.myVault.allocations || DEFAULT_ALLOCATIONS;
+      const split = computeSplit(val);
       out.innerHTML = `
         <div class="split-preview-card" style="margin-bottom:0;">
-          ${allocs.map(a => {
-            const share = (val * (Number(a.pct) || 0)) / 100;
-            return `
-              <div class="split-row-item ${a.isChallenge ? "highlight" : ""}">
-                <span>${escapeHtml(a.label)} (<span class="num">${a.pct}%</span>)</span>
-                <span class="num">${formatNumber(share)} ر.س</span>
-              </div>
-            `;
-          }).join("")}
+          ${split.rows.map(r => `
+            <div class="split-row-item ${r.alloc.isChallenge ? "highlight" : ""}">
+              <span>${escapeHtml(r.alloc.label)} (<span class="num">${r.alloc.pct}%</span>)${r.capped ? ` <span class="badge-tag amber">وصل للحد</span>` : ""}${r.alloc.isChallenge && split.overflow > 0 ? ` <span class="badge-tag green">+${formatNumber(split.overflow)} فائض</span>` : ""}</span>
+              <span class="num">${formatNumber(r.amount)} ر.س</span>
+            </div>
+          `).join("")}
         </div>
       `;
     };
@@ -5107,19 +5324,15 @@
       }
 
       box.classList.remove("hidden");
-      const allocs = state.myVault.allocations || DEFAULT_ALLOCATIONS;
-      const challengeRule = allocs.find(a => a.isChallenge) || allocs[0];
-      const challengeShare = Math.round((gross * (Number(challengeRule.pct) || 0)) / 100);
+      const split = computeSplit(gross);
+      const challengeShare = split.challengeAmount;
 
-      document.getElementById("liveSplitRows").innerHTML = allocs.map(a => {
-        const val = Math.round((gross * (Number(a.pct) || 0)) / 100);
-        return `
-          <div class="split-row-item ${a.isChallenge ? "highlight" : ""}">
-            <span>${escapeHtml(a.label)} (<span class="num">${a.pct}%</span>)</span>
-            <span class="num">${formatNumber(val)} ر.س</span>
-          </div>
-        `;
-      }).join("");
+      document.getElementById("liveSplitRows").innerHTML = split.rows.map(r => `
+        <div class="split-row-item ${r.alloc.isChallenge ? "highlight" : ""}">
+          <span>${escapeHtml(r.alloc.label)} (<span class="num">${r.alloc.pct}%</span>)${r.capped ? ` <span class="badge-tag amber">وصل للحد</span>` : ""}${r.alloc.isChallenge && split.overflow > 0 ? ` <span class="badge-tag green">+${formatNumber(split.overflow)} فائض</span>` : ""}</span>
+          <span class="num">${formatNumber(r.amount)} ر.س</span>
+        </div>
+      `).join("");
 
       document.getElementById("splitShareBtnAmt").textContent = formatNumber(challengeShare);
       document.getElementById("fullAmountBtnAmt").textContent = formatNumber(gross);
@@ -5176,12 +5389,12 @@
       let grossAmount = rawAmount;
       let splitPct = null;
       let nonChallengeRemainder = 0;
+      let splitInfo = null;
 
       if (state.txType === "plus" && state.depositMode === "split") {
-        const allocs = state.myVault.allocations || DEFAULT_ALLOCATIONS;
-        const challengeRule = allocs.find(a => a.isChallenge) || allocs[0];
-        splitPct = Number(challengeRule.pct) || 100;
-        finalDepositAmount = Math.round((rawAmount * splitPct) / 100);
+        splitInfo = computeSplit(rawAmount);
+        finalDepositAmount = splitInfo.challengeAmount;
+        splitPct = Number(((finalDepositAmount / rawAmount) * 100).toFixed(1));
         nonChallengeRemainder = Math.max(0, rawAmount - finalDepositAmount);
         if (finalDepositAmount <= 0) {
           showToast("حصة التحدي تساوي صفراً — عدّل النسبة أو اختر كامل المبلغ");
@@ -5242,25 +5455,20 @@
         }, 0));
 
         const curMonth = getCurrentMonthKey();
-        const exp = state.myVault.monthlyExpenses || { monthKey: curMonth, target: 0, covered: 0 };
-        let nextExp = {
-          monthKey: curMonth,
-          target: exp.target || 0,
-          covered: exp.monthKey === curMonth ? (exp.covered || 0) : 0
-        };
-        let justCompletedExpenses = false;
-        if (state.txType === "plus" && nonChallengeRemainder > 0 && nextExp.target > 0) {
-          const wasComplete = nextExp.covered >= nextExp.target;
-          nextExp.covered += nonChallengeRemainder;
-          if (!wasComplete && nextExp.covered >= nextExp.target) {
-            justCompletedExpenses = true;
-          }
+        const nextFunds = { ...getBucketFunds() };
+        if (state.txType === "plus" && splitInfo) {
+          splitInfo.rows.forEach(r => {
+            if (!r.alloc.isChallenge && r.amount > 0) {
+              nextFunds[r.alloc.id] = (Number(nextFunds[r.alloc.id]) || 0) + r.amount;
+            }
+          });
         }
+        const overflowAmt = splitInfo ? splitInfo.overflow : 0;
 
         await update(ref(db, `challenge100k/vaults/${uid}`), {
           exactTotal: newTotal,
           transactions: nextTxs,
-          monthlyExpenses: nextExp,
+          bucketFunds: { monthKey: curMonth, funds: nextFunds },
           banks: nextBanks
         });
 
@@ -5288,8 +5496,8 @@
             triggerCelebration(`🎉 إنجاز جديد: الوصول إلى ${formatNumber(crossedMilestone)} ر.س!`);
           } else if (overtookLead) {
             triggerCelebration("🔥 تم تجاوز الصدارة الآن!");
-          } else if (justCompletedExpenses) {
-            showToast("اكتملت مصاريف الشهر! عدّل النسب لرفع حصة التحدي");
+          } else if (overflowAmt > 0) {
+            showToast(`تمت إضافة ${formatNumber(finalDepositAmount)} ر.س للتحدي (منها ${formatNumber(overflowAmt)} فائض من بنود وصلت لحدها)`);
           } else {
             showToast(`تمت إضافة ${formatNumber(finalDepositAmount)} ر.س للتحدي`);
           }
